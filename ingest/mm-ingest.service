@@ -1,0 +1,12 @@
+[Unit]
+Description=MM transcripts: transcribe new YouTube talks on this laptop and publish them
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/share/mm-ours/repo/ingest/run.sh
+Nice=19
+CPUSchedulingPolicy=batch
+IOSchedulingClass=idle
+TimeoutStartSec=8h

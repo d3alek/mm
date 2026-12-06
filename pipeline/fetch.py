@@ -1,8 +1,10 @@
-"""Download the transcripts zip with a conditional GET on its ETag."""
+"""Download Miguel's transcripts zip with a conditional GET on its ETag, and our own ours.zip."""
 
 import os
 import urllib.error
 import urllib.request
+
+from . import ours
 
 URL = "https://downloads.miguelhx.com/MMTranscripts.zip"
 
@@ -31,6 +33,25 @@ def fetch(raw_dir: str, url: str = URL) -> bool:
     with open(etag_path, "w") as f:
         f.write((resp.headers.get("ETag") or "") + "\n")
     print(f"fetch: downloaded {os.path.getsize(zip_path)} bytes")
+    return True
+
+
+def fetch_ours(raw_dir: str, url: str = ours.RELEASE_URL) -> bool:
+    """Our transcripts (a few MB) from the GitHub release; False when there is no release yet."""
+    os.makedirs(raw_dir, exist_ok=True)
+    path = os.path.join(raw_dir, "ours.zip")
+    req = urllib.request.Request(url, headers={"User-Agent": "mm-pipeline"})
+    try:
+        resp = urllib.request.urlopen(req, timeout=120)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            print("fetch: no ours.zip release yet")
+            return False
+        raise
+    with resp, open(path + ".part", "wb") as out:
+        out.write(resp.read())
+    os.replace(path + ".part", path)
+    print(f"fetch: ours.zip {os.path.getsize(path)} bytes")
     return True
 
 

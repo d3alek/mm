@@ -7,7 +7,7 @@ PORT ?= 8000
 PARALLEL ?= 3
 export MM_RAW SITE_BASE CF_BEACON_TOKEN
 
-.PHONY: fetch records opus-pass data site embed serve clean
+.PHONY: fetch records opus-pass data site embed serve clean install-ingest test
 
 fetch:
 	$(PY) -m pipeline fetch
@@ -34,3 +34,14 @@ serve:
 
 clean:
 	rm -rf build dist
+
+# Laptop only: the daily job that transcribes new YouTube talks (ingest/run.sh). Needs gh auth, yt-dlp, ffmpeg, claude.
+MM_OURS ?= $(HOME)/.local/share/mm-ours
+install-ingest:
+	test -d $(MM_OURS)/repo/.git || git clone -q https://github.com/d3alek/mm.git $(MM_OURS)/repo
+	install -Dm644 -t $(HOME)/.config/systemd/user ingest/mm-ingest.service ingest/mm-ingest.timer
+	systemctl --user daemon-reload
+	systemctl --user enable --now mm-ingest.timer
+
+test:
+	$(PY) -m unittest discover -s tests -t .

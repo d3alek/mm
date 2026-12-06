@@ -73,6 +73,7 @@ jobs:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
         run: |
+          make test
           make fetch
           make site
 
