@@ -6,6 +6,7 @@ Runs on a home connection: YouTube asks datacenter IPs (GitHub Actions) to sign 
 import datetime
 import json
 import os
+import shutil
 import subprocess
 import zoneinfo
 
@@ -46,9 +47,11 @@ def metadata(video_id: str) -> dict:
 
 
 def download_audio(video_id: str, out_dir: str) -> str:
-    """Best audio stream as-is (~50 MB per hour); the caller deletes it."""
-    os.makedirs(out_dir, exist_ok=True)
+    """Best audio stream as-is (~50 MB per hour); the caller deletes it. A killed run leaves its file behind,
+    so the folder is emptied first: yt-dlp would take a leftover for a finished download."""
+    shutil.rmtree(out_dir, ignore_errors=True)
+    os.makedirs(out_dir)
     template = os.path.join(out_dir, f"{video_id}.%(ext)s")
-    out = _run(["-f", "bestaudio", "--no-playlist", "--no-part", "-o", template, "--print", "after_move:filepath",
+    out = _run(["-f", "bestaudio", "--no-playlist", "-o", template, "--print", "after_move:filepath",
                 f"https://www.youtube.com/watch?v={video_id}"], 3600)
     return out.strip().splitlines()[-1]

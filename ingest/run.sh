@@ -35,10 +35,10 @@ main() {
     echo "published ours.zip"
   fi
 
-  uv run -q python -m pipeline records --ours "$STORE/ours.zip" --build "$STORE/build" >/dev/null
+  uv run -q --extra transcribe python -m pipeline records --ours "$STORE/ours.zip" --build "$STORE/build" >/dev/null
   mapfile -t ids < <(python3 -c 'import json,sys; [print(t["id"]) for t in json.load(open(sys.argv[1]))["talks"] if "ours" in t["flags"]]' "$STORE/build/manifest.json")
   if [ ${#ids[@]} -gt 0 ]; then
-    uv run -q python -m pipeline opus-pass --build "$STORE/build" --ids "${ids[@]}" --parallel 2 || echo "opus-pass failed; committing what it wrote"
+    uv run -q --extra transcribe python -m pipeline opus-pass --build "$STORE/build" --ids "${ids[@]}" --parallel 2 || echo "opus-pass failed; committing what it wrote"
   fi
 
   git add pipeline/fixes
