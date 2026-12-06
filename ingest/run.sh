@@ -13,6 +13,8 @@ main() {
   export MM_OURS=$STORE MM_RAW=$STORE/raw
 
   mkdir -p "$STORE/log"
+  exec 9>"$STORE/lock"
+  flock -n 9 || { echo "another ingest run holds $STORE/lock"; exit 0; }
   exec > >(tee -a "$STORE/log/$(date +%F).log") 2>&1
   echo "== $(date -Is) mm ingest"
 
