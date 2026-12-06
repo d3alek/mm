@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 
-from . import fix, normalize, parse
+from . import fix, normalize, ours, parse
 
 LINKS_CSV = "links/links.csv"
 
@@ -65,10 +65,30 @@ def load_links(path: str = LINKS_CSV) -> dict[str, dict]:
     return links
 
 
-def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS_CSV) -> dict:
+def our_records(ours_zip: str, miguel: list[dict]) -> tuple[list[dict], int]:
+    """Records from ours.zip, minus talks Miguel has since published (his copy wins). Returns (records, dropped)."""
+    links = ours.read_links(ours_zip)
+    out, dropped = [], 0
+    for path, text in parse.iter_srt(ours_zip):
+        r = normalize.record(path, parse.parse_srt(text))
+        if any(m["path"] == path or ours.same_talk(r, m) for m in miguel):
+            dropped += 1
+            continue
+        link = links.get(path)
+        if link:
+            r["video"] = {**link, "match": "exact", "timestamps": True}
+        r["flags"] = sorted(r["flags"] + ["ours"])
+        r["id"] = hashlib.sha1(path.encode()).hexdigest()[:12]
+        out.append(r)
+    return out, dropped
+
+
+def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS_CSV,
+          ours_zip: str | None = None) -> dict:
     recs = [normalize.record(p, parse.parse_srt(t)) for p, t in parse.iter_srt(zip_path)]
     n_files = len(recs)
-    recs = dedupe(recs)
+    mine, ours_dropped = our_records(ours_zip, recs) if ours_zip and os.path.exists(ours_zip) else ([], 0)
+    recs = sorted(dedupe(recs) + mine, key=lambda r: r["id"])
     rules = fix.load()
     applied = skipped = 0
     for r in recs:
@@ -78,7 +98,7 @@ def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS
         skipped += n_skipped
     links = load_links(links_path)
     for r in recs:
-        r["video"] = next((links[k] for k in (r["id"], r["path"], *r["aliases"]) if k in links), None)
+        r["video"] = next((links[k] for k in (r["id"], r["path"], *r["aliases"]) if k in links), r["video"])
 
     rec_dir = os.path.join(out_dir, "records")
     os.makedirs(rec_dir, exist_ok=True)
@@ -95,7 +115,7 @@ def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS
     stats = {
         "srt_files": n_files,
         "records": len(recs),
-        "merged_duplicates": n_files - len(recs),
+        "merged_duplicates": n_files - (len(recs) - len(mine)),
         "duplicate_groups": sum(bool(r["aliases"]) for r in recs),
         "date_day": dated,
         "date_year_only": sum(r["date_precision"] == "year" for r in recs),
@@ -107,9 +127,12 @@ def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS
         "opus_edits": applied,
         "opus_edits_skipped": skipped,
         "video_links": sum(r["video"] is not None for r in recs),
+        "ours": len(mine),
+        "ours_dropped_as_miguels": ours_dropped,
     }
     manifest = {
-        "source": {"url": "https://downloads.miguelhx.com/MMTranscripts.zip", "etag": etag},
+        "source": {"url": "https://downloads.miguelhx.com/MMTranscripts.zip", "etag": etag,
+                   "ours": {"url": ours.RELEASE_URL, "talks": len(mine)}},
         "stats": stats,
         "talks": [{k: v for k, v in r.items() if k != "cues"} for r in recs],
     }

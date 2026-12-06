@@ -8,3 +8,5 @@ dependencies = []
 [project.optional-dependencies]
 # Semantic index (python -m pipeline embed); the site build itself needs only the stdlib.
 embed = ["numpy>=2.1", "onnxruntime>=1.20", "tokenizers>=0.20"]
+# Our own transcripts on the laptop (python -m pipeline ingest). PyAV 16 dropped an argument faster-whisper passes.
+transcribe = ["faster-whisper>=1.1", "av<16"]

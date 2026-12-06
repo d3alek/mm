@@ -88,7 +88,7 @@ def talk_page(r: dict, base: str, beacon: str) -> str:
 <div hidden data-pagefind-ignore>{"".join(f'<span data-pagefind-filter="{k}">{escape(v)}</span>' for k, v in filters)}<span data-pagefind-meta="date">{escape(r["date"] or "")}</span><span data-pagefind-sort="date">{escape(r["date"] or "0000")}</span></div>
 <p class="meta" data-pagefind-ignore>{" · ".join(escape(m) for m in meta)}{f' · <a href="{escape(watch)}" target="_blank" rel="noopener">Watch</a>' if watch else ""}</p>
 {f'<details class="aliases" data-pagefind-ignore><summary>Also published as</summary><ul>{aliases}</ul></details>' if aliases else ""}
-<p class="source" data-pagefind-ignore>Source file: {escape(r["path"])}</p>
+<p class="source" data-pagefind-ignore>{"Our own transcript of the YouTube video; not in Miguel's zip yet." if "ours" in r["flags"] else "Source file: " + escape(r["path"])}</p>
 {"".join(parts) or "<p><em>Empty transcript.</em></p>"}
 </main>"""
     return page(base, f"{r['title']} · {SITE_NAME}", body, beacon)
