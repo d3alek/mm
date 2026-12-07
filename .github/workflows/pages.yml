@@ -38,15 +38,18 @@ jobs:
       - id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
-      # The daily run only rebuilds when the zip changed since the deployed build.
+      # The daily run only rebuilds when Miguel's zip or ours.zip changed since the deployed build, so a
+      # laptop run that published ours.zip but died before pushing still reaches the site.
       - id: check
         if: github.event_name == 'schedule'
         env:
           ETAG: ${{ steps.etag.outputs.etag }}
           SITE: ${{ steps.pages.outputs.base_url }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          live=$(curl -sf "$SITE/source.json" | python3 -c 'import json,sys; print((json.load(sys.stdin).get("etag") or "").strip("\""))' || true)
-          if [ -n "$live" ] && [ "$live" = "$ETAG" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "unchanged: $ETAG"; fi
+          ours=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/ours" --jq '.assets[] | select(.name == "ours.zip") | .digest' 2>/dev/null | sed 's/^sha256://' || true)
+          live=$(curl -sf "$SITE/source.json" | python3 -c 'import json,sys; s = json.load(sys.stdin); print((s.get("etag") or "").strip("\""), (s.get("ours") or {}).get("sha256") or "")' || true)
+          if [ "$live" = "$ETAG $ours" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "unchanged: $ETAG $ours"; fi
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: steps.check.outputs.skip != 'true'
