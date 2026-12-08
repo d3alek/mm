@@ -24,7 +24,7 @@ main() {
   [ -d "$REPO/.git" ] || git clone -q "https://github.com/$GH_REPO.git" "$REPO"
   cd "$REPO"
   git checkout -q main
-  git pull -q --ff-only
+  git pull -q --rebase  # also carries a fixes commit a failed push left behind
 
   uv run -q --extra transcribe python -m pipeline fetch
   uv run -q --extra transcribe python -m pipeline ingest --limit "$LIMIT"
@@ -51,6 +51,7 @@ main() {
   git add pipeline/fixes
   if ! git diff --cached --quiet; then
     git commit -q -m "Opus fixes for our transcripts ($(git diff --cached --name-only | wc -l) talks)"
+    git pull -q --rebase origin main  # main may have moved during an hours-long run
     git push -q origin main
     echo "pushed fixes"
   elif [ -n "$published" ]; then
