@@ -18,6 +18,9 @@ main() {
   exec > >(tee -a "$STORE/log/$(date +%F).log") 2>&1
   echo "== $(date -Is) mm ingest"
 
+  # After a sleep the catch-up run starts before Wi-Fi is back (2026-12-08: "Could not resolve host").
+  for _ in $(seq 60); do curl -sfI -o /dev/null https://github.com && break; sleep 10; done
+
   [ -d "$REPO/.git" ] || git clone -q "https://github.com/$GH_REPO.git" "$REPO"
   cd "$REPO"
   git checkout -q main
