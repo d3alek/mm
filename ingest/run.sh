@@ -51,6 +51,7 @@ main() {
   git add pipeline/fixes
   if ! git diff --cached --quiet; then
     git commit -q -m "Opus fixes for our transcripts ($(git diff --cached --name-only | wc -l) talks)"
+    git pull -q --rebase origin main  # main may have moved during an hours-long run
     git push -q origin main
     echo "pushed fixes"
   elif [ -n "$published" ]; then
