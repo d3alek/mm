@@ -24,7 +24,7 @@ main() {
   [ -d "$REPO/.git" ] || git clone -q "https://github.com/$GH_REPO.git" "$REPO"
   cd "$REPO"
   git checkout -q main
-  git pull -q --ff-only
+  git pull -q --rebase  # also carries a fixes commit a failed push left behind
 
   uv run -q --extra transcribe python -m pipeline fetch
   uv run -q --extra transcribe python -m pipeline ingest --limit "$LIMIT"
