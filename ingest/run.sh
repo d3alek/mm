@@ -18,6 +18,9 @@ main() {
   exec > >(tee -a "$STORE/log/$(date +%F).log") 2>&1
   echo "== $(date -Is) mm ingest"
 
+  # After a sleep the catch-up run starts before Wi-Fi is back (2026-12-08: "Could not resolve host").
+  for _ in $(seq 60); do curl -sfI -o /dev/null https://github.com && break; sleep 10; done
+
   [ -d "$REPO/.git" ] || git clone -q "https://github.com/$GH_REPO.git" "$REPO"
   cd "$REPO"
   git checkout -q main
@@ -26,7 +29,8 @@ main() {
   uv run -q --extra transcribe python -m pipeline fetch
   uv run -q --extra transcribe python -m pipeline ingest --limit "$LIMIT"
 
-  published=
+  published=''
+  opus_failed=''
   if [ -f "$STORE/ours.zip" ] && ! cmp -s "$STORE/ours.zip" "$MM_RAW/ours.zip"; then
     gh release view ours -R "$GH_REPO" >/dev/null 2>&1 ||
       gh release create ours -R "$GH_REPO" --title "Our transcripts" \
@@ -40,7 +44,8 @@ main() {
   uv run -q --extra transcribe python -m pipeline records --ours "$STORE/ours.zip" --build "$STORE/build" >/dev/null
   mapfile -t ids < <(python3 -c 'import json,sys; [print(t["id"]) for t in json.load(open(sys.argv[1]))["talks"] if "ours" in t["flags"]]' "$STORE/build/manifest.json")
   if [ ${#ids[@]} -gt 0 ]; then
-    uv run -q --extra transcribe python -m pipeline opus-pass --build "$STORE/build" --ids "${ids[@]}" --parallel 2 || echo "opus-pass failed; committing what it wrote"
+    uv run -q --extra transcribe python -m pipeline opus-pass --build "$STORE/build" --ids "${ids[@]}" --parallel 2 ||
+      { opus_failed=1; echo "opus-pass failed; committing what it wrote"; }
   fi
 
   git add pipeline/fixes
@@ -53,6 +58,7 @@ main() {
     echo "dispatched the site build"
   fi
   echo "== $(date -Is) done"
+  [ -z "$opus_failed" ]  # a failed unit shows in `systemctl --user --failed`; the next run retries the chunks
 }
 
 main "$@"

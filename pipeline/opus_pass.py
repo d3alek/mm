@@ -44,9 +44,15 @@ PROMPT_SHA = hashlib.sha1(f"{MODEL}\0{SYSTEM}".encode()).hexdigest()
 
 LIMIT_RE = re.compile(r"usage limit|limit reached|hit your limit|out of (?:extra )?usage", re.I)
 RATE_RE = re.compile(r"rate.?limit|overloaded|\b429\b|\b529\b", re.I)
+# Retrying these cannot help: on 2026-12-06 a billing hold failed every call and the pass retried for a day.
+ACCOUNT_RE = re.compile(r"can't use your Claude subscription|payment is past due|not logged in|/login|invalid api key", re.I)
 
 
 class UsageLimit(Exception):
+    pass
+
+
+class AccountError(Exception):
     pass
 
 
@@ -239,6 +245,8 @@ class Runner:
             res = {"is_error": True, "result": (p.stdout + p.stderr)[-500:]}
         msg = str(res.get("result", ""))
         if res.get("is_error") or p.returncode:
+            if ACCOUNT_RE.search(msg):
+                raise AccountError(msg[:300])
             if LIMIT_RE.search(msg) and not RATE_RE.search(msg):
                 raise UsageLimit(msg)
             raise RuntimeError(msg[:300] or f"exit {p.returncode}")

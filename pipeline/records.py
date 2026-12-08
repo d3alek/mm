@@ -26,6 +26,14 @@ def _write_if_changed(path: str, data: str):
         f.write(data)
 
 
+def _sha256(path: str | None) -> str | None:
+    """Matches the `digest` GitHub reports for the release asset, so the daily check can compare them."""
+    if not path or not os.path.exists(path):
+        return None
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
 def dedupe(recs: list[dict]) -> list[dict]:
     """Merge exact text duplicates; the dated, shortest path wins, the rest become aliases."""
     groups = collections.defaultdict(list)
@@ -132,7 +140,7 @@ def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS
     }
     manifest = {
         "source": {"url": "https://downloads.miguelhx.com/MMTranscripts.zip", "etag": etag,
-                   "ours": {"url": ours.RELEASE_URL, "talks": len(mine)}},
+                   "ours": {"url": ours.RELEASE_URL, "talks": len(mine), "sha256": _sha256(ours_zip)}},
         "stats": stats,
         "talks": [{k: v for k, v in r.items() if k != "cues"} for r in recs],
     }
