@@ -141,7 +141,7 @@ def shell(base: str, title: str, body: str, beacon: str, scripts: str = "") -> s
 <link rel="stylesheet" href="{base}assets/bg.css">
 </head>
 <body class="bg">
-<header class="top"><a class="brand" href="{base}bg/">Рецепти</a><nav><a href="{PDF_URL}">PDF</a><a href="{base}recipes/" lang="en">English</a></nav></header>
+<header class="top"><a class="brand" href="{base}bg/">Рецепти</a><nav><a href="{base}">← Търсене</a><a href="{PDF_URL}">PDF</a><a href="{base}recipes/" lang="en">English</a></nav></header>
 {body}
 {scripts}{beacon}</body>
 </html>
