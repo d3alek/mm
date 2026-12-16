@@ -56,7 +56,7 @@ def page(base: str, title: str, body: str, beacon: str, head: str = "") -> str:
 <link rel="stylesheet" href="{base}assets/style.css">
 {head}</head>
 <body>
-<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}recipes/">Recipes</a><a href="{base}products/">Products</a><a href="{base}bg/" lang="bg">БГ</a></nav></header>
+<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}recipes/">Recipes</a><a href="{base}products/">Products</a><a href="{base}bg/" lang="bg">Рецепти</a></nav></header>
 {body}
 {beacon}</body>
 </html>
