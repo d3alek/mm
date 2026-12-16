@@ -8,7 +8,7 @@ PORT ?= 8000
 PARALLEL ?= 3
 export MM_RAW MM_SITE SITE_BASE CF_BEACON_TOKEN
 
-.PHONY: fetch site-fetch records opus-pass data site embed serve clean install-ingest test
+.PHONY: fetch site-fetch records opus-pass data site embed serve clean install-ingest test book
 
 fetch:
 	$(PY) -m pipeline fetch
@@ -33,6 +33,13 @@ site: records
 # Semantic index into dist/semantic (run after site, which wipes dist). Per-talk vectors cache in build/embed-cache.
 embed:
 	uv run --extra embed python -m pipeline embed $(EMBED_ARGS)
+
+# Bulgarian recipe book for a tablet into MM_BOOK (default data/book): Opus translations of new or changed
+# recipes (resumable), photos, then the PDF.
+book:
+	uv run python -m book translate --parallel $(PARALLEL)
+	uv run --extra book python -m book images
+	uv run --extra book python -m book pdf
 
 serve:
 	cd dist && $(PY) -m http.server $(PORT)
