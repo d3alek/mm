@@ -199,8 +199,9 @@ def doc_page(r: dict, base: str, beacon: str) -> str:
         meta.append(", ".join(r["categories"]))
     source = f'<a href="{escape(r["url"])}" target="_blank" rel="noopener">medicalmedium.com</a>'
     if r["kind"] == "product":
-        meta = [r["category"]]
-        note = (f'<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></p>'
+        meta = [r["category"]] + ([f"Brand: {r['brand']}"] if r.get("brand") else [])
+        found = (f'<p class="found">At the shop: {escape(r["shop_title"])}</p>' if r.get("shop_title") else "")
+        note = (f'{found}<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></p>'
                 f'<p class="source" data-pagefind-ignore>Listed on {source} ({escape(r["category"])}) as of {escape(r["checked"])}. '
                 f'Product lists change often: check the live list before buying.</p>')
     else:
@@ -283,12 +284,13 @@ def articles_page(articles: list[dict], base: str, beacon: str) -> str:
 def products_page(products: list[dict], base: str, beacon: str) -> str:
     rows = [
         f'<li data-c="{escape(r["category"])}"><a href="{doc_href(base, r)}">{escape(r["title"])}</a>'
-        f'<small>{escape(r["category"])} · <a class="inline" href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></small></li>'
+        f'<small>{escape(r["category"])} · <a class="inline" href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a>'
+        f'{" · " + escape(r["shop_title"]) if r.get("shop_title") else ""}</small></li>'
         for r in sorted(products, key=lambda r: (r["category"], r["title"].lower()))
     ]
     checked = max((r["checked"] for r in products), default="")
     intro = (f'<p class="hint">Medical Medium\'s preferred products, from the lists on medicalmedium.com as of {escape(checked)}. '
-             f'They change often; the shop links go where medicalmedium.com sends them.</p>\n')
+             f'They change often; the shop links go where medicalmedium.com sends them, and the product title after a link is what that shop showed when we last looked.</p>\n')
     selects = select("fc", "c", "category", "Categories", sorted({r["category"] for r in products}))
     return list_page(base, beacon, f"{len(products)} products", "Products", "products", "Filter names", selects, rows, intro)
 
