@@ -1,4 +1,4 @@
-"""Bulgarian recipe book for a tablet: python -m book translate | images | pdf.
+"""Bulgarian recipe book for a tablet: python -m book translate | images | pdf | publish.
 
 MM_SITE: the medicalmedium.com page store (make site-fetch). MM_BOOK: translations, photos, fonts and the PDF.
 """
@@ -18,6 +18,7 @@ def main():
     p = sub.add_parser("pdf", help="render the book")
     p.add_argument("--out")
     p.add_argument("--limit", type=int, help="first N recipes only, for a quick look")
+    sub.add_parser("publish", help="upload translations, small photos and the PDF as the recipes-bg release")
     a = ap.parse_args()
     store = mmsite.default_store()
     book = os.environ.get("MM_BOOK", "data/book")
@@ -27,6 +28,9 @@ def main():
     elif a.cmd == "images":
         from book import render
         render.fetch_images(store, book)
+    elif a.cmd == "publish":
+        from book import publish
+        publish.run(book)
     else:
         from book import render
         render.pdf(store, book, a.out or os.path.join(book, "recepti-medicinskiyat-medium.pdf"), a.limit)

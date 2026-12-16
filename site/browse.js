@@ -9,6 +9,14 @@
   q.value = params.get("q") || "";
   selects.forEach(function (s) { s.value = params.get(s.dataset.param) || ""; });
 
+  // Bulgarian lists (data-stem on #count): "картофи" also finds "картоф", "картофено"; "ябълки" finds "ябълка".
+  var ENDING = /(ове|еве|ите|ата|ята|ът|ят|та|то|те|и|а|я|о|е|у)$/;
+  function stem(w) {
+    if (!count.dataset.stem) return w;
+    var s = w.replace(ENDING, "");
+    return s.length >= 4 ? s : w;
+  }
+
   function has(li, key, value) {
     return ("|" + (li.dataset[key] || "") + "|").indexOf("|" + value + "|") !== -1;
   }
@@ -22,7 +30,7 @@
       });
       if (s.value && s.selectedOptions[0].hidden) s.value = "";
     });
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean).map(stem);
     var shown = 0;
     rows.forEach(function (li) {
       var text = li.textContent.toLowerCase();
@@ -31,7 +39,7 @@
       li.hidden = !ok;
       if (ok) shown++;
     });
-    count.textContent = shown + " of " + rows.length + " " + count.dataset.noun;
+    count.textContent = shown + " " + (count.dataset.of || "of") + " " + rows.length + " " + count.dataset.noun;
     var url = new URL(location.href);
     [["q", q.value]].concat(selects.map(function (s) { return [s.dataset.param, s.value]; })).forEach(function (kv) {
       if (kv[1]) url.searchParams.set(kv[0], kv[1]); else url.searchParams.delete(kv[0]);

@@ -3,14 +3,12 @@ per page, chapter lists and an alphabetical index with page numbers that link, a
 reader's contents panel.
 """
 import datetime as dt
-import html
 import io
-import json
 import os
-import re
 import time
 
 from book import source, translate
+from book.blocks import E, first_letter, recipe_body, sort_key
 from pipeline import mmsite
 
 IMG_W, IMG_H = 900, 600
@@ -63,80 +61,14 @@ def fetch_images(store: str, book: str, pause_s: float = 0.5):
 
 # ---------- HTML ----------
 
-E = html.escape
-BG_LETTERS = "абвгдежзийклмнопрстуфхцчшщъьюя"
-
-
-def sort_key(title: str) -> tuple:
-    t = re.sub(r"^[^\wа-яА-Я]+", "", title.lower())
-    return tuple(BG_LETTERS.index(c) if c in BG_LETTERS else 100 + ord(c) for c in t)
-
-
-def first_letter(title: str) -> str:
-    t = re.sub(r"^[^\wа-яА-Я]+", "", title)
-    c = t[:1].upper()
-    return c if c.lower() in BG_LETTERS else "#"
-
-
 def recipe_html(r: dict, t: dict, book: str, chapter_title: str) -> str:
-    bg = iter(t["blocks"])
-    parts = [f'<section class="recipe" id="r-{r["id"]}">']
-    parts.append(f'<div class="crumb"><a href="#ch-{t["chapter"]}">{E(chapter_title)}</a></div>')
+    parts = [f'<section class="recipe" id="r-{r["id"]}">',
+             f'<div class="crumb"><a href="#ch-{t["chapter"]}">{E(chapter_title)}</a></div>']
     img = image_path(book, r["id"])
     if os.path.exists(img):
         parts.append(f'<img class="photo" src="file://{E(os.path.abspath(img))}" alt="">')
     parts.append(f'<h2>{E(t["title"])}</h2>')
-    tags = [source.TAGS[c] for c in r["categories"] if c in source.TAGS]
-    if tags:
-        parts.append('<div class="tags">' + "".join(f"<span>{E(x)}</span>" for x in tags) + "</div>")
-    open_list = None  # "ul" | "ol"
-
-    def close():
-        nonlocal open_list
-        if open_list:
-            parts.append(f"</{open_list}>")
-            open_list = None
-
-    def want(kind):
-        nonlocal open_list
-        if open_list != kind:
-            close()
-            parts.append(f'<{kind} class="{"ings" if kind == "ul" else "steps"}">')
-            open_list = kind
-
-    later: list[str] = []
-    for role, _ in r["roles"]:
-        if role == "intro" and (parts[-1].startswith('<p class="intro">') or later):
-            later.append(E(next(bg)))
-            continue
-        if role == "ing_head":
-            close()
-            parts.append('<h3 class="ing-head">Продукти</h3>')
-            continue
-        if role == "dir_head":
-            close()
-            parts.append('<h3 class="dir-head">Приготвяне</h3>')
-            continue
-        text = E(next(bg))
-        if role == "intro":
-            close()
-            parts.append(f'<p class="intro">{text}</p>')
-        elif role == "sub":
-            close()
-            parts.append(f'<h4>{text}</h4>')
-        elif role == "ing":
-            want("ul")
-            parts.append(f"<li>{text}</li>")
-        elif role == "step":
-            want("ol")
-            parts.append(f"<li>{text}</li>")
-        else:
-            close()
-            parts.append(f'<p class="note">{text}</p>')
-    close()
-    if later:
-        parts.append('<h3 class="more">Още за рецептата</h3>')
-        parts.extend(f'<p class="intro">{t}</p>' for t in later)
+    parts.append(recipe_body(r, t))
     parts.append(f'<p class="source">Оригинал: <a href="{E(r["url"])}">{E(r["url"].removeprefix("https://www."))}</a></p>')
     parts.append("</section>")
     return "\n".join(parts)

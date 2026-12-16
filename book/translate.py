@@ -11,6 +11,7 @@ import subprocess
 import sys
 import threading
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from book import source
@@ -39,6 +40,23 @@ def cached(book: str, r: dict) -> dict | None:
     except (OSError, ValueError):
         return None
     return t if t.get("src") == src_hash(r) else None
+
+
+def from_zip(path: str) -> dict[str, dict]:
+    """id -> translation from the published zip (bg/<id>.json files)."""
+    out = {}
+    with zipfile.ZipFile(path) as z:
+        for name in z.namelist():
+            if name.startswith("bg/") and name.endswith(".json"):
+                t = json.loads(z.read(name))
+                out[t["id"]] = t
+    return out
+
+
+def current(r: dict, translations: dict[str, dict]) -> dict | None:
+    """The translation of r if it was made from r's current English text."""
+    t = translations.get(r["id"])
+    return t if t and t.get("src") == src_hash(r) else None
 
 
 def batches(todo: list[dict], words: int = BATCH_WORDS) -> list[list[dict]]:

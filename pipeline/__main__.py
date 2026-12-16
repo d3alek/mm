@@ -33,6 +33,7 @@ def main():
     if a.step == "fetch":
         fetch.fetch(a.raw)
         fetch.fetch_ours(a.raw)
+        fetch.fetch_recipes_bg(a.raw)
     elif a.step == "site-fetch":
         print(json.dumps(mmsite.fetch(a.site, a.budget_min * 60, a.limit), indent=1))
     elif a.step == "site-digest":

@@ -8,7 +8,7 @@ PORT ?= 8000
 PARALLEL ?= 3
 export MM_RAW MM_SITE SITE_BASE CF_BEACON_TOKEN
 
-.PHONY: fetch site-fetch records opus-pass data site embed serve clean install-ingest test book
+.PHONY: fetch site-fetch records opus-pass data site embed serve clean install-ingest test book book-publish
 
 fetch:
 	$(PY) -m pipeline fetch
@@ -35,11 +35,14 @@ embed:
 	uv run --extra embed python -m pipeline embed $(EMBED_ARGS)
 
 # Bulgarian recipe book for a tablet into MM_BOOK (default data/book): Opus translations of new or changed
-# recipes (resumable), photos, then the PDF.
+# recipes (resumable), photos, then the PDF. book-publish uploads them as the recipes-bg release the site's /bg/ is built from.
 book:
 	uv run python -m book translate --parallel $(PARALLEL)
 	uv run --extra book python -m book images
 	uv run --extra book python -m book pdf
+
+book-publish:
+	uv run --extra book python -m book publish
 
 serve:
 	cd dist && $(PY) -m http.server $(PORT)
