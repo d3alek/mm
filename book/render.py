@@ -100,7 +100,7 @@ def document(store: str, book: str, limit: int | None = None) -> str:
     css = open(os.path.join(os.path.dirname(__file__), "book.css"), encoding="utf-8").read()
     fonts = os.path.abspath(os.path.join(book, "fonts"))
     css = css.replace("FONTS", "file://" + fonts)
-    out = [f'<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><title>Рецепти на Медицинския медиум</title>'
+    out = [f'<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><title>Рецепти на Лечителя медиум</title>'
            f'<meta name="author" content="medicalmedium.com, превод на български"><style>{css}</style></head><body>']
 
     cover_imgs = [image_path(book, r["id"]) for r, _ in entries if os.path.exists(image_path(book, r["id"]))]
@@ -108,12 +108,12 @@ def document(store: str, book: str, limit: int | None = None) -> str:
     out.append('<section class="cover">')
     if picks:
         out.append('<div class="mosaic">' + "".join(f'<img src="file://{E(os.path.abspath(p))}" alt="">' for p in picks) + "</div>")
-    out.append(f'<h1 class="title">Рецепти на Медицинския медиум</h1>'
+    out.append(f'<h1 class="title">Рецепти на Лечителя медиум</h1>'
                f'<p class="sub">{len(entries)} рецепти от medicalmedium.com, преведени на български</p>'
                f'<p class="date">{today.day}.{today.month:02d}.{today.year}</p></section>')
 
     out.append('<section class="front"><h1 class="plain">Как да четете книгата</h1>'
-               '<p>Рецептите са от сайта на Медицинския медиум (Anthony William), medicalmedium.com. '
+               '<p>Рецептите са от сайта на Лечителя медиум (Anthony William), medicalmedium.com. '
                'Преведени са на български автоматично, с изкуствен интелект, затова някои думи може да звучат '
                'необичайно. Под всяка рецепта има връзка към оригинала на английски.</p>'
                '<p>Докоснете име в съдържанието или в азбучния указател, за да отидете на рецептата. '
