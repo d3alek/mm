@@ -242,7 +242,7 @@ def index_page(entries, cats, base, beacon, thumbs) -> str:
         sections.append(f'<section>{heading}<ul class="tiles">{"".join(tiles)}</ul></section>')
     cards = [card(r, t, base, thumbs) for r, t in sorted(entries, key=lambda rt: sort_key(rt[1]["title"]))]
     body = f"""<main class="browse bg-index">
-<h1>Рецепти на Медицинския медиум</h1>
+<h1>Рецепти на Лечителя медиум</h1>
 {search_form("Търсете: име или продукт, напр. картофи чесън", tag_select=False)}
 {recipe_list(cards, gated=True)}
 <div id="cats">
@@ -251,7 +251,7 @@ def index_page(entries, cats, base, beacon, thumbs) -> str:
 ч. л. = 5 мл. Цялата книга за таблет: <a href="{PDF_URL}">PDF</a>.</p>
 </div>
 </main>"""
-    return shell(base, "Рецепти на Медицинския медиум", body, beacon, f'<script src="{base}assets/browse.js" defer></script>\n')
+    return shell(base, "Рецепти на Лечителя медиум", body, beacon, f'<script src="{base}assets/browse.js" defer></script>\n')
 
 
 def category_page(name: str, rts, base, beacon, thumbs, note: str = "") -> str:

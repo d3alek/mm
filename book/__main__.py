@@ -32,8 +32,8 @@ def main():
         from book import publish
         publish.run(book)
     else:
-        from book import render
-        render.pdf(store, book, a.out or os.path.join(book, "recepti-medicinskiyat-medium.pdf"), a.limit)
+        from book import publish, render
+        render.pdf(store, book, a.out or os.path.join(book, publish.PDF_NAME), a.limit)
 
 
 main()
