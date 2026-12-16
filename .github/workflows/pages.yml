@@ -106,7 +106,7 @@ jobs:
           make fetch
           make site
 
-      # Per-talk vectors keyed by model + cue text; only changed talks are re-embedded.
+      # Per-talk (and per-page) vectors keyed by model + cue text; only changed ones are re-embedded.
       # A cold start embeds the whole corpus (~50 min), so the cache is saved even when the job fails.
       # Restored on skipped daily runs too: GitHub evicts a cache unused for 7 days.
       - id: embed-cache
@@ -115,9 +115,9 @@ jobs:
           path: |
             build/embed-cache
             ~/.cache/mm-embed
-          key: embed-v1-${{ hashFiles('build/records/*.json') }}-
+          key: embed-v1-${{ hashFiles('build/records/*.json', 'build/pages/*.json') }}-
           restore-keys: |
-            embed-v1-${{ hashFiles('build/records/*.json') }}-
+            embed-v1-${{ hashFiles('build/records/*.json', 'build/pages/*.json') }}-
             embed-v1-
 
       - name: Semantic index
@@ -132,12 +132,12 @@ jobs:
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: >-
           always() && steps.check.outputs.skip != 'true' && hashFiles('build/embed-cache/*.npy') != '' &&
-          !startsWith(steps.embed-cache.outputs.cache-matched-key, format('embed-v1-{0}-', hashFiles('build/records/*.json')))
+          !startsWith(steps.embed-cache.outputs.cache-matched-key, format('embed-v1-{0}-', hashFiles('build/records/*.json', 'build/pages/*.json')))
         with:
           path: |
             build/embed-cache
             ~/.cache/mm-embed
-          key: embed-v1-${{ job.status == 'success' && '' || 'partial-' }}${{ hashFiles('build/records/*.json') }}-${{ github.run_id }}
+          key: embed-v1-${{ job.status == 'success' && '' || 'partial-' }}${{ hashFiles('build/records/*.json', 'build/pages/*.json') }}-${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: steps.check.outputs.skip != 'true'
