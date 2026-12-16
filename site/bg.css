@@ -1,0 +1,26 @@
+/* The Bulgarian recipes (/bg/): larger type and photo cards for a tablet. */
+body.bg { font-size: 19px; }
+.bg .filters input, .bg .filters select { font-size: 1.05rem; padding: 10px 12px; }
+.cards li { padding: 0; }
+.cards li a { display: flex; gap: 14px; align-items: center; padding: 10px 0; text-decoration: none; color: var(--fg); }
+.cards img, .cards .noimg { flex: 0 0 120px; width: 120px; height: 80px; object-fit: cover; border-radius: 6px; background: var(--line); }
+.cards b { display: block; font-weight: 600; line-height: 1.3; }
+.cards small { display: block; margin-top: 2px; font-size: 0.85rem; }
+.recipe-bg .crumb { margin: 1rem 0 0; font-size: 0.9rem; }
+.recipe-bg .crumb a { text-decoration: none; }
+.recipe-bg h1 { font-size: 1.8rem; }
+.recipe-bg .tags { margin: 0 0 1rem; }
+.recipe-bg .tags span { display: inline-block; font-size: 0.8rem; padding: 2px 10px; margin: 0 6px 6px 0; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.recipe-bg h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 1.6rem 0 0.5rem; }
+.recipe-bg h4 { font-size: 1rem; margin: 1rem 0 0.3rem; }
+.recipe-bg ul.ings { list-style: none; padding: 12px 16px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+.recipe-bg ul.ings li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.recipe-bg ul.ings li:last-child { border-bottom: 0; }
+.recipe-bg ol.steps { padding-left: 1.6rem; }
+.recipe-bg ol.steps li { margin: 0 0 0.7rem; }
+.recipe-bg ol.steps li::marker { font-weight: 700; color: var(--accent); }
+.recipe-bg .intro { color: var(--fg); }
+.recipe-bg .note { font-style: italic; }
+.recipe-bg .source { margin-top: 2rem; }
+.recipe-bg .lead { width: 100%; max-height: 55vh; object-fit: cover; }

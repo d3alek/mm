@@ -63,7 +63,7 @@ jobs:
       - id: site
         run: echo "sha256=$(python3 -m pipeline site-digest)" >> "$GITHUB_OUTPUT"
 
-      # The daily run only rebuilds when Miguel's zip, ours.zip or the medicalmedium.com pages changed since
+      # The daily run only rebuilds when Miguel's zip, ours.zip, recipes-bg.zip or the medicalmedium.com pages changed since
       # the deployed build, so a laptop run that published ours.zip but died before pushing still reaches the site.
       - id: check
         if: github.event_name == 'schedule'
@@ -74,8 +74,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ours=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/ours" --jq '.assets[] | select(.name == "ours.zip") | .digest' 2>/dev/null | sed 's/^sha256://' || true)
-          live=$(curl -sf "$SITE/source.json" | python3 -c 'import json,sys; s = json.load(sys.stdin); print((s.get("etag") or "").strip("\""), (s.get("ours") or {}).get("sha256") or "", (s.get("site") or {}).get("sha256") or "")' || true)
-          if [ "$live" = "$ETAG $ours $SITE_SHA" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "unchanged: $ETAG $ours $SITE_SHA"; fi
+          bg=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/recipes-bg" --jq '.assets[] | select(.name == "recipes-bg.zip") | .digest' 2>/dev/null | sed 's/^sha256://' || true)
+          live=$(curl -sf "$SITE/source.json" | python3 -c 'import json,sys; s = json.load(sys.stdin); print((s.get("etag") or "").strip("\""), (s.get("ours") or {}).get("sha256") or "", (s.get("site") or {}).get("sha256") or "", (s.get("recipes_bg") or {}).get("sha256") or "")' || true)
+          if [ "$live" = "$ETAG $ours $SITE_SHA $bg" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "unchanged: $ETAG $ours $SITE_SHA $bg"; fi
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: steps.check.outputs.skip != 'true'

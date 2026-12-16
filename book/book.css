@@ -1,0 +1,79 @@
+@font-face { font-family: Body; src: url(FONTS/NotoSans-Regular.ttf); }
+@font-face { font-family: Body; font-weight: 600; src: url(FONTS/NotoSans-SemiBold.ttf); }
+@font-face { font-family: Body; font-weight: bold; src: url(FONTS/NotoSans-Bold.ttf); }
+@font-face { font-family: Body; font-style: italic; src: url(FONTS/NotoSans-Italic.ttf); }
+@font-face { font-family: Display; src: url(FONTS/NotoSerif-Regular.ttf); }
+@font-face { font-family: Display; font-weight: bold; src: url(FONTS/NotoSerif-Bold.ttf); }
+@font-face { font-family: Display; font-style: italic; src: url(FONTS/NotoSerif-Italic.ttf); }
+
+:root { --ink: #2b2620; --soft: #6f665b; --leaf: #3f6b3a; --cream: #f7f2e8; --line: #e3dccd; }
+
+@page {
+  size: 150mm 210mm;
+  margin: 13mm 12mm 15mm 12mm;
+  @bottom-center { content: counter(page); font: 9pt Body; color: #9a9184; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+@page front { @bottom-center { content: none; } }
+
+html { font-family: Body; font-size: 12.5pt; line-height: 1.45; color: var(--ink); }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2 { font-family: Display; font-weight: bold; line-height: 1.15; }
+h3, h4, .letter { bookmark-level: none; }
+
+/* cover */
+.cover { page: cover; height: 210mm; background: var(--cream); display: block; break-after: page; }
+.mosaic { display: flex; flex-wrap: wrap; height: 120mm; overflow: hidden; }
+.mosaic img { width: 50mm; height: 60mm; object-fit: cover; }
+h1.title { bookmark-level: none; font-size: 30pt; margin: 14mm 12mm 4mm; color: var(--leaf); }
+.cover .sub { margin: 0 12mm; font-size: 13pt; color: var(--soft); }
+.cover .date { margin: 8mm 12mm 0; font-size: 10pt; color: var(--soft); }
+
+/* front matter */
+.front, .contents { page: front; break-before: page; }
+h1.plain { font-size: 20pt; color: var(--leaf); margin: 0 0 5mm; }
+.front h3 { font-size: 13pt; margin: 6mm 0 2mm; color: var(--leaf); }
+.front p { margin: 0 0 3mm; }
+.small { font-size: 10.5pt; color: var(--soft); }
+table.measures { border-collapse: collapse; margin: 0 0 2mm; }
+table.measures td { padding: 1.2mm 6mm 1.2mm 0; border-bottom: 0.5pt solid var(--line); }
+table.measures td:last-child { font-weight: 600; }
+
+/* lists of recipes with page numbers */
+ul.toc { list-style: none; padding: 0; margin: 0; }
+ul.toc li { margin: 0; padding: 1.4mm 0; border-bottom: 0.4pt solid var(--line); font-size: 11.5pt; break-inside: avoid; }
+ul.toc li.big { font-size: 13pt; font-weight: 600; padding: 2.5mm 0; }
+ul.toc a::after { content: leader(' ') target-counter(attr(href url), page); color: var(--soft); font-weight: normal; }
+
+/* chapters */
+.chapter { break-before: page; }
+.chapter h1 { font-size: 24pt; color: var(--leaf); margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: 2pt solid var(--leaf); }
+
+/* recipes */
+.recipe { break-before: page; }
+.crumb { font-size: 9.5pt; color: var(--leaf); letter-spacing: 0.02em; margin-bottom: 2mm; }
+.crumb a::before { content: "↑ "; }
+img.photo { display: block; width: 100%; height: 72mm; object-fit: cover; border-radius: 2mm; margin-bottom: 4mm; }
+.recipe h2 { font-size: 21pt; margin: 0 0 2.5mm; color: var(--ink); }
+.tags { margin: 0 0 3mm; line-height: 2; }
+.tags span { display: inline-block; font-size: 9pt; line-height: 1.3; padding: 0.6mm 2.2mm; margin-right: 1.2mm;
+             border-radius: 3mm; background: #e6eedf; color: var(--leaf); }
+p.intro { font-family: Display; font-size: 11.5pt; color: #4a443b; margin: 0 0 2.5mm; text-align: left; }
+h3 { font-size: 14pt; color: var(--leaf); margin: 5mm 0 2mm; break-after: avoid; text-transform: uppercase;
+     letter-spacing: 0.06em; font-weight: bold; }
+h4 { font-size: 12.5pt; margin: 3.5mm 0 1.5mm; break-after: avoid; font-weight: 600; }
+ul.ings { list-style: none; padding: 3mm 4mm; margin: 0 0 2mm; background: var(--cream); border-radius: 2mm; }
+ul.ings li { padding: 1mm 0 1mm 6mm; position: relative; break-inside: avoid; }
+ul.ings li::before { content: "●"; color: var(--leaf); font-size: 7pt; position: absolute; left: 0; top: 2.2mm; }
+h4 + ul.ings { margin-top: 0; }
+ol.steps { padding-left: 7mm; margin: 0 0 2mm; }
+ol.steps li { margin: 0 0 2.5mm; padding-left: 1mm; }
+ol.steps li::marker { font-weight: bold; color: var(--leaf); }
+p.note { font-style: italic; margin: 2mm 0; }
+p.source { font-size: 8.5pt; color: #9a9184; margin-top: 5mm; break-before: avoid; }
+
+/* index */
+.index { break-before: page; }
+.index h1 { font-size: 24pt; color: var(--leaf); margin: 0 0 3mm; }
+.letter { font-family: Display; font-size: 16pt; color: var(--leaf); margin: 5mm 0 1mm; break-after: avoid; }

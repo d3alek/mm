@@ -1,4 +1,4 @@
-"""Download Miguel's transcripts zip with a conditional GET on its ETag, and our own ours.zip."""
+"""Download Miguel's transcripts zip with a conditional GET on its ETag, our own ours.zip and the Bulgarian recipes."""
 
 import os
 import urllib.error
@@ -38,20 +38,30 @@ def fetch(raw_dir: str, url: str = URL) -> bool:
 
 def fetch_ours(raw_dir: str, url: str = ours.RELEASE_URL) -> bool:
     """Our transcripts (a few MB) from the GitHub release; False when there is no release yet."""
+    return fetch_asset(raw_dir, url, "ours.zip")
+
+
+def fetch_recipes_bg(raw_dir: str) -> bool:
+    """The Bulgarian recipe translations and thumbnails (python -m book publish); False when not published yet."""
+    from book.publish import ZIP_URL
+    return fetch_asset(raw_dir, ZIP_URL, "recipes-bg.zip")
+
+
+def fetch_asset(raw_dir: str, url: str, name: str) -> bool:
     os.makedirs(raw_dir, exist_ok=True)
-    path = os.path.join(raw_dir, "ours.zip")
+    path = os.path.join(raw_dir, name)
     req = urllib.request.Request(url, headers={"User-Agent": "mm-pipeline"})
     try:
         resp = urllib.request.urlopen(req, timeout=120)
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            print("fetch: no ours.zip release yet")
+            print(f"fetch: no {name} release yet")
             return False
         raise
     with resp, open(path + ".part", "wb") as out:
         out.write(resp.read())
     os.replace(path + ".part", path)
-    print(f"fetch: ours.zip {os.path.getsize(path)} bytes")
+    print(f"fetch: {name} {os.path.getsize(path)} bytes")
     return True
 
 

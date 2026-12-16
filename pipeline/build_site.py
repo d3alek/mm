@@ -56,7 +56,7 @@ def page(base: str, title: str, body: str, beacon: str, head: str = "") -> str:
 <link rel="stylesheet" href="{base}assets/style.css">
 {head}</head>
 <body>
-<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}recipes/">Recipes</a><a href="{base}products/">Products</a></nav></header>
+<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}recipes/">Recipes</a><a href="{base}products/">Products</a><a href="{base}bg/" lang="bg">БГ</a></nav></header>
 {body}
 {beacon}</body>
 </html>
@@ -315,6 +315,10 @@ def build(build_dir: str, dist: str, base: str, cf_token: str) -> int:
     write(os.path.join(dist, "recipes", "index.html"), recipes_page([d for d in docs if d["kind"] == "recipe"], base, beacon))
     write(os.path.join(dist, "products", "index.html"), products_page([d for d in docs if d["kind"] == "product"], base, beacon))
     write(os.path.join(dist, "index.html"), search_page(talks, docs, base, beacon))
+    bg_zip = os.path.join(os.environ.get("MM_RAW", "data/raw"), "recipes-bg.zip")
+    if os.path.exists(bg_zip):
+        from book import web
+        manifest["source"]["recipes_bg"] = web.build(mmsite.default_store(), bg_zip, dist, base, beacon, write)
     write(os.path.join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n")
     write(os.path.join(dist, "source.json"), json.dumps(manifest["source"], sort_keys=True) + "\n")
     return len(talks)
