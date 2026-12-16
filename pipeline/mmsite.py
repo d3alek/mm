@@ -137,6 +137,13 @@ class Client:
         self.host = None
 
     def __call__(self, url: str) -> tuple[int, bytes]:
+        status, location, body = self.request(url)
+        if status in (301, 302, 303, 307, 308) and location:
+            return self(urllib.parse.urljoin(url, location))
+        return status, body
+
+    def request(self, url: str, user_agent: str = USER_AGENT) -> tuple[int, str | None, bytes]:
+        """One GET, redirects not followed: (status, Location, body)."""
         parts = urllib.parse.urlsplit(url)
         target = parts.path + (f"?{parts.query}" if parts.query else "")
         for attempt in (1, 2):
@@ -147,7 +154,8 @@ class Client:
                 self.conn = http.client.HTTPSConnection(parts.netloc, timeout=self.timeout)
                 self.host = parts.netloc
             try:
-                self.conn.request("GET", target, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
+                self.conn.request("GET", target, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip",
+                                                          "Accept-Language": "en-US,en;q=0.9"})
                 r = self.conn.getresponse()
                 body = r.read()
             except (OSError, http.client.HTTPException):
@@ -161,14 +169,140 @@ class Client:
                 self.conn = None
             if r.getheader("Content-Encoding") == "gzip":
                 body = gzip.decompress(body)
-            if r.status in (301, 302, 303, 307, 308) and r.getheader("Location"):
-                return self(urllib.parse.urljoin(url, r.getheader("Location")))
-            return r.status, body
+            return r.status, r.getheader("Location"), body
         raise AssertionError("unreachable")
 
 
-def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=None, now=None) -> dict:
-    """Bring the store up to date within budget_s seconds. Safe to stop at any point and rerun."""
+# ---------- shop links → the shop's product title ----------
+# A product tile has only a name ("Spearmint Tea"); the brand is behind its shop link. Most links are
+# geni.us redirects to Amazon: either a search whose keywords are the full product title, or a
+# product page (/dp/<ASIN>) whose title we read from amazon.com. Amazon answers bots with a captcha
+# now and then, so a blocked lookup is retried on a later run.
+
+SHOP_GAP_S = 5  # geni.us answers 429 to a request every second or so
+SHOP_MAX_AGE_DAYS = 60
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+AMAZON = re.compile(r"^https?://(?:www\.|smile\.)?amazon\.[a-z.]+/", re.I)
+ASIN = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})")
+
+
+def from_location(location: str) -> tuple[str | None, str | None]:
+    """(title, ASIN) a redirect target gives away: Amazon search keywords, or the product id."""
+    if not AMAZON.match(location):
+        return None, None
+    q = urllib.parse.parse_qs(urllib.parse.urlsplit(location).query)
+    words = (q.get("field-keywords") or q.get("k") or [""])[0].strip()
+    m = ASIN.search(location)
+    return (re.sub(r"\s+", " ", words) or None), (m.group(1) if m else None)
+
+
+def _text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def amazon_title(html: str) -> tuple[str | None, str | None]:
+    """(title, brand) from an amazon.com product page; (None, None) for a captcha or other page."""
+    t = re.search(r"<title>\s*(?:Amazon\.com\s*:\s*)?(.*?)\s*</title>", html, re.S)
+    if not t or "captcha" in html[:20000].lower():
+        return None, None
+    title = re.sub(r"\s*:\s*[^:]*$", "", _text(t.group(1))).strip()
+    brand = None
+    row = re.search(r'po-brand".*?</td>\s*<td[^>]*>(.*?)</td>', html, re.S)  # the "Brand" row of the details table
+    if row:
+        brand = _text(row.group(1))
+    else:
+        byline = re.search(r'<a[^>]*id="bylineInfo"[^>]*>(.*?)</a>', html, re.S)  # "Visit the X Store" / "Brand: X"
+        m = re.match(r"^(?:Visit the (.+) Store|Brand: (.+))$", _text(byline.group(1))) if byline else None
+        brand = (m.group(1) or m.group(2)).strip() if m else None
+    return (title or None), (brand or None)
+
+
+def shop_due(entry: dict | None, today: dt.date) -> bool:
+    if not entry:
+        return True
+    age = (today - dt.date.fromisoformat(entry["checked"][:10])).days
+    retry = not entry.get("title") and bool(entry.get("asin")) and not entry.get("gone")
+    return age >= SHOP_MAX_AGE_DAYS or (retry and age >= 1)
+
+
+def resolve_shops(state: dict, links: list[str], budget_s: float, client, now: dt.datetime, save=lambda: None) -> dict:
+    """Fill state["shops"][link] = {checked, target, title, brand, asin, gone} for due links, within budget_s.
+    A link whose redirect is already known and only lacks the Amazon title skips the redirect service."""
+    shops = state.setdefault("shops", {})
+    for link in [k for k in shops if k not in links]:
+        del shops[link]
+    due = sorted((shops.get(k, {}).get("checked", ""), k) for k in links if shop_due(shops.get(k), now.date()))
+    stats = {"due": len(due), "resolved": 0, "titled": 0, "amazon_gone": 0, "amazon_blocked": False,
+             "redirects_limited": None, "stopped": None}
+    t0 = time.monotonic()
+
+    def amazon(asin: str) -> tuple[str | None, str | None, bool]:
+        """(title, brand, gone); marks Amazon blocked for the rest of the run when it refuses."""
+        time.sleep(SHOP_GAP_S)
+        try:
+            st, _, html = client.request(f"https://www.amazon.com/dp/{asin}", BROWSER_UA)
+        except Exception:
+            st, html = 0, b""
+        if st in (404, 410):
+            stats["amazon_gone"] += 1  # no longer sold; the link stays as medicalmedium.com has it
+            return None, None, True
+        title, brand = amazon_title(html.decode("utf-8", "replace")) if st == 200 else (None, None)
+        if not title:
+            stats["amazon_blocked"] = True
+            print(f"site-fetch: amazon.com refused /dp/{asin} (HTTP {st}); retrying product pages next run")
+        return title, brand, False
+
+    for _, link in due:
+        if time.monotonic() - t0 > budget_s:
+            stats["stopped"] = "budget"
+            break
+        known = shops.get(link)
+        if known and known.get("asin") and not known.get("title") and not known.get("gone") \
+                and not shop_due({"checked": known["checked"]}, now.date()):
+            entry = dict(known)  # only the Amazon title is missing
+        else:
+            if stats["redirects_limited"]:
+                continue
+            time.sleep(SHOP_GAP_S)
+            try:
+                status, location, body = client.request(link, BROWSER_UA)
+            except Exception as e:
+                print(f"site-fetch: shop {link}: {e}")
+                continue
+            if status == 429:
+                stats["redirects_limited"] = urllib.parse.urlsplit(link).netloc
+                continue
+            if not location and status != 200:
+                continue  # the link itself failed; try again next run
+            target = urllib.parse.urljoin(link, location) if location else link
+            title, asin = from_location(target) if location else (None, None)
+            if location and not title and not AMAZON.match(target):
+                try:  # another shop: its page title
+                    st, html = client(target)
+                    m = re.search(r"<title>\s*(.*?)\s*</title>", html.decode("utf-8", "replace"), re.S) if st == 200 else None
+                    title = _text(m.group(1)) if m else None
+                except Exception:
+                    pass
+            entry = {"target": target, "title": title, "brand": None, "asin": asin, "gone": False}
+        if entry["asin"] and not entry["title"]:
+            if stats["amazon_blocked"]:
+                if known:
+                    continue  # keep the old entry and its date: retried next run
+            else:
+                entry["title"], entry["brand"], entry["gone"] = amazon(entry["asin"])
+        entry["checked"] = now.isoformat(timespec="seconds")
+        shops[link] = entry
+        stats["resolved"] += 1
+        stats["titled"] += bool(entry["title"])
+        if stats["resolved"] % 25 == 0:
+            save()
+    return stats
+
+
+def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=None, now=None,
+          shop_budget_s: float = 900, shop_client=None) -> dict:
+    """Bring the store up to date within budget_s seconds, then spend up to shop_budget_s on shop links.
+    Safe to stop at any point and rerun."""
     now = now or dt.datetime.now(dt.timezone.utc)
     getter = getter or Client()
     state = load_state(store)
@@ -249,7 +383,19 @@ def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=N
     save_state(store, state)
     stats["pages"] = len(pages)
     stats["left"] = sum(1 for p, m in listed.items() if due(p, m, pages.get(p), now.date()))
+    if shop_budget_s > 0:
+        stats["shops"] = resolve_shops(state, product_links(store, state), shop_budget_s, shop_client or Client(), now,
+                                       save=lambda: save_state(store, state))
+        save_state(store, state)
     return stats
+
+
+def product_links(store: str, state: dict) -> list[str]:
+    links = set()
+    for path in state["pages"]:
+        if path.split("/", 1)[0] == PRODUCTS and os.path.exists(html_file(store, path)):
+            links.update(p["shop"] for p in products(path, read(store, path)))
+    return sorted(links)
 
 
 # ---------- HTML → blocks ----------
@@ -568,6 +714,10 @@ def documents(store: str) -> tuple[list[dict], dict]:
         if head == PRODUCTS:
             for p in products(path, html):
                 p["checked"] = entry["fetched"][:10]
+                shop = state.get("shops", {}).get(p["shop"]) or {}
+                p["shop_title"], p["brand"] = shop.get("title"), shop.get("brand")
+                if p["shop_title"]:
+                    p["blocks"].append(("p", (f"{p['brand']}: " if p["brand"] else "") + p["shop_title"]))
                 docs.append(p)
         elif head == CATEGORIES:
             c = category(path, html)
