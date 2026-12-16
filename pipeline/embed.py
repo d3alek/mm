@@ -4,8 +4,11 @@ Needs the `embed` extra (onnxruntime, tokenizers, numpy): `uv run --extra embed 
 Vectors are cached per talk in build/embed-cache/<key>.npy, keyed by model, chunking and cue text,
 so a rebuild only embeds talks whose text changed.
 
+medicalmedium.com pages (build/pages) are chunked the same way, their text blocks standing in for cues:
+start and end are then block indices, and their table rows end with "w".
+
 Browser files (all row-aligned, N chunks):
-  meta.json   model, query prefix, talk table [id, title, date, platform, series, year, provider, url]
+  meta.json   model, query prefix, talk table [id, title, date, platform, series, year, provider, url(, "w")]
   chunks.bin  Uint16 talk[N] | Uint16 start_s[N] | Uint16 end_s[N]
   bin.bin     N × 48 B sign bits (dim 8j+k → byte j, bit 7-k), for the Hamming scan
   i8.bin      N × 384 int8, each row scaled to max |127|, for re-ranking
@@ -123,6 +126,8 @@ def cache_key(r: dict) -> str:
 
 
 def talk_row(r: dict) -> list:
+    if r.get("kind"):
+        return [r["id"], r["title"], r["date"] or "", platform_name(r), r["series"], year(r), None, None, "w"]
     video = r["video"]
     provider = url = None
     if video and video.get("timestamps", True) and video.get("provider") in AT_TIME:
@@ -141,10 +146,11 @@ def build(build_dir: str, dist: str, threads: int) -> dict:
     talks, spans, vecs, used = [], [], [], set()
     embedded = cached = 0
     t_embed = 0.0
-    for t in manifest["talks"]:
+    entries = [("records", t) for t in manifest["talks"]] + [("pages", t) for t in manifest.get("pages", [])]
+    for folder, t in entries:
         if "empty" in t["flags"]:
             continue
-        with open(os.path.join(build_dir, "records", t["id"] + ".json"), encoding="utf-8") as f:
+        with open(os.path.join(build_dir, folder, t["id"] + ".json"), encoding="utf-8") as f:
             r = json.load(f)
         ps = passages(r)
         if not ps:

@@ -1,38 +1,43 @@
+// List pages (talks, articles, recipes, products): filter rows by words and by <select data-key>,
+// matching the select's value against the row's data-<key> ("|"-separated for several values).
 (function () {
   var q = document.getElementById("q");
-  var fp = document.getElementById("fp");
-  var fs = document.getElementById("fs");
-  var fy = document.getElementById("fy");
   var count = document.getElementById("count");
+  var selects = Array.prototype.slice.call(document.querySelectorAll("select[data-key]"));
   var rows = Array.prototype.slice.call(document.querySelectorAll("#list li"));
   var params = new URLSearchParams(location.search);
   q.value = params.get("q") || "";
-  fp.value = params.get("platform") || "";
-  fs.value = params.get("series") || "";
-  fy.value = params.get("year") || "";
+  selects.forEach(function (s) { s.value = params.get(s.dataset.param) || ""; });
+
+  function has(li, key, value) {
+    return ("|" + (li.dataset[key] || "") + "|").indexOf("|" + value + "|") !== -1;
+  }
 
   function apply() {
-    var p = fp.value, s = fs.value, y = fy.value;
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    Array.prototype.forEach.call(fs.options, function (o) {
-      o.hidden = !!(p && o.value && o.dataset.p !== p);
+    selects.forEach(function (s) {
+      var parent = s.dataset.parent && document.getElementById(s.dataset.parent);
+      if (!parent) return;
+      Array.prototype.forEach.call(s.options, function (o) {
+        o.hidden = !!(parent.value && o.value && o.dataset.p !== parent.value);
+      });
+      if (s.value && s.selectedOptions[0].hidden) s.value = "";
     });
-    if (s && fs.selectedOptions[0].hidden) { fs.value = ""; s = ""; }
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
     rows.forEach(function (li) {
       var text = li.textContent.toLowerCase();
-      var ok = (!p || li.dataset.p === p) && (!s || li.dataset.s === s) && (!y || li.dataset.y === y) &&
+      var ok = selects.every(function (s) { return !s.value || has(li, s.dataset.key, s.value); }) &&
         words.every(function (w) { return text.indexOf(w) !== -1; });
       li.hidden = !ok;
       if (ok) shown++;
     });
-    count.textContent = shown + " of " + rows.length + " talks";
+    count.textContent = shown + " of " + rows.length + " " + count.dataset.noun;
     var url = new URL(location.href);
-    [["q", q.value], ["platform", p], ["series", s], ["year", y]].forEach(function (kv) {
+    [["q", q.value]].concat(selects.map(function (s) { return [s.dataset.param, s.value]; })).forEach(function (kv) {
       if (kv[1]) url.searchParams.set(kv[0], kv[1]); else url.searchParams.delete(kv[0]);
     });
     history.replaceState(null, "", url);
   }
-  [q, fp, fs, fy].forEach(function (e) { e.addEventListener("input", apply); });
+  [q].concat(selects).forEach(function (e) { e.addEventListener("input", apply); });
   apply();
 })();

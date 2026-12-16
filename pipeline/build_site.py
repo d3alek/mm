@@ -5,6 +5,8 @@ import os
 import shutil
 from html import escape
 
+from . import mmsite
+
 SECTION_S = 30
 SITE_NAME = "MM Transcripts"
 STATIC = os.path.join(os.path.dirname(__file__), "..", "site")
@@ -54,7 +56,7 @@ def page(base: str, title: str, body: str, beacon: str, head: str = "") -> str:
 <link rel="stylesheet" href="{base}assets/style.css">
 {head}</head>
 <body>
-<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Browse</a></nav></header>
+<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}recipes/">Recipes</a><a href="{base}products/">Products</a></nav></header>
 {body}
 {beacon}</body>
 </html>
@@ -94,19 +96,28 @@ def talk_page(r: dict, base: str, beacon: str) -> str:
     return page(base, f"{r['title']} · {SITE_NAME}", body, beacon)
 
 
-def filter_selects(talks: list[dict]) -> str:
-    def options(values):
-        return "".join(f'<option value="{escape(v)}">{escape(v)}</option>' for v in values)
+def select(id_: str, key: str, param: str, label: str, values, parent: str | None = None) -> str:
+    """A filter <select>; browse.js matches option values against each row's data-<key> ("|"-separated)."""
+    opts = []
+    for v in values:
+        value, text, p = (v, v, None) if isinstance(v, str) else v
+        dp = f' data-p="{escape(p)}"' if p else ""
+        opts.append(f'<option value="{escape(value)}"{dp}>{escape(text)}</option>')
+    dparent = f' data-parent="{parent}"' if parent else ""
+    return (f'<select id="{id_}" data-key="{key}" data-param="{param}"{dparent} aria-label="{escape(label)}">'
+            f'<option value="">All {escape(label.lower())}</option>{"".join(opts)}</select>')
 
+
+def filter_selects(talks: list[dict]) -> str:
     platforms = sorted({platform_name(r) for r in talks})
     series = sorted({(platform_name(r), r["series"]) for r in talks})
     years = sorted({year(r) for r in talks}, reverse=True)
-    series_opts = "".join(
-        f'<option value="{escape(s)}" data-p="{escape(p)}">{escape(s if s == p else f"{p} · {s}")}</option>' for p, s in series
-    )
-    return f"""<select id="fp" aria-label="Platform"><option value="">All platforms</option>{options(platforms)}</select>
-<select id="fs" aria-label="Series"><option value="">All series</option>{series_opts}</select>
-<select id="fy" aria-label="Year"><option value="">All years</option>{options(years)}</select>"""
+    series_opts = [(s, s if s == p else f"{p} · {s}", p) for p, s in series]
+    return "\n".join([
+        select("fp", "p", "platform", "Sources", platforms),
+        select("fs", "s", "series", "Series", series_opts, parent="fp"),
+        select("fy", "y", "year", "Years", years),
+    ])
 
 
 def browse_page(talks: list[dict], base: str, beacon: str) -> str:
@@ -121,28 +132,143 @@ def browse_page(talks: list[dict], base: str, beacon: str) -> str:
             f'<li data-p="{escape(platform_name(r))}" data-s="{escape(r["series"])}" data-y="{year(r)}">'
             f'<a href="{base}t/{r["id"]}/">{escape(r["title"])}</a><small>{escape(" · ".join(bits))}</small></li>'
         )
+    return list_page(base, beacon, f"Browse {len(talks)} talks", "Talks", "talks", "Filter titles",
+                     filter_selects(talks), rows)
+
+
+def list_page(base: str, beacon: str, heading: str, title: str, noun: str, placeholder: str, selects: str,
+              rows: list[str], intro: str = "") -> str:
     body = f"""<main class="browse">
-<h1>Browse {len(talks)} talks</h1>
-<form class="filters" onsubmit="return false">
-<input id="q" type="search" placeholder="Filter titles" aria-label="Filter titles">
-{filter_selects(talks)}
+<h1>{escape(heading)}</h1>
+{intro}<form class="filters" onsubmit="return false">
+<input id="q" type="search" placeholder="{escape(placeholder)}" aria-label="{escape(placeholder)}">
+{selects}
 </form>
-<p id="count" class="count"></p>
+<p id="count" class="count" data-noun="{escape(noun)}"></p>
 <ul id="list" class="list">
 {chr(10).join(rows)}
 </ul>
 </main>
 <script src="{base}assets/browse.js" defer></script>"""
-    return page(base, f"Browse · {SITE_NAME}", body, beacon)
+    return page(base, f"{title} · {SITE_NAME}", body, beacon)
 
 
-def search_page(talks: list[dict], base: str, beacon: str) -> str:
+# ---------- medicalmedium.com pages ----------
+
+def doc_href(base: str, r: dict) -> str:
+    return f"{base}w/{r['id']}/"
+
+
+def doc_blocks(cues: list[dict]) -> str:
+    out, in_list = [], False
+    for c in cues:
+        k, text, i = c["k"], escape(c["text"]), c["t"]
+        if k == "li" and not in_list:
+            out.append("<ul>")
+            in_list = True
+        elif k != "li" and in_list:
+            out.append("</ul>")
+            in_list = False
+        if k == "li":
+            out.append(f'<li id="p{i}">{text}</li>')
+        elif k == "h" or mmsite.ING.match(c["text"]) or mmsite.DIR.match(c["text"]):
+            out.append(f'<h2 id="p{i}">{text}</h2>')
+        else:
+            out.append(f'<p id="p{i}">{text}</p>')
+    if in_list:
+        out.append("</ul>")
+    return "\n".join(out)
+
+
+def doc_page(r: dict, base: str, beacon: str) -> str:
+    filters = [("platform", platform_name(r)), ("series", r["series"]), ("year", year(r))]
+    filters += [("category", c) for c in r["categories"]]
+    meta = [r["series"]] + ([r["date"]] if r["date"] else [])
+    if r["kind"] == "recipe" and r["categories"]:
+        meta.append(", ".join(r["categories"]))
+    source = f'<a href="{escape(r["url"])}" target="_blank" rel="noopener">medicalmedium.com</a>'
+    if r["kind"] == "product":
+        meta = [r["category"]]
+        note = (f'<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></p>'
+                f'<p class="source" data-pagefind-ignore>Listed on {source} ({escape(r["category"])}) as of {escape(r["checked"])}. '
+                f'Product lists change often: check the live list before buying.</p>')
+    else:
+        note = f'<p class="source" data-pagefind-ignore>From {source}, fetched {escape(r["checked"])}.</p>'
+    img = (f'<img class="lead" src="{escape(r["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+           if r.get("image") else "")
+    body = f"""<main class="doc" data-pagefind-body>
+<h1>{escape(r["title"])}</h1>
+<div hidden data-pagefind-ignore>{"".join(f'<span data-pagefind-filter="{k}">{escape(v)}</span>' for k, v in filters)}<span data-pagefind-meta="date">{escape(r["date"] or "")}</span><span data-pagefind-sort="date">{escape(r["date"] or "0000")}</span></div>
+<p class="meta"{"" if r["kind"] == "product" else " data-pagefind-ignore"}>{" · ".join(escape(m) for m in meta)}</p>
+{img}
+{doc_blocks(r["cues"]) if r["kind"] != "product" else ""}
+{note}
+</main>"""
+    return page(base, f"{r['title']} · {SITE_NAME}", body, beacon)
+
+
+def recipes_page(recipes: list[dict], base: str, beacon: str) -> str:
+    rows = []
+    for r in sorted(recipes, key=lambda r: r["title"].lower()):
+        labels = sorted({c.split(" › ")[-1] for c in r["categories"]})
+        bits = ([", ".join(labels)] if labels else []) + ([r["date"]] if r["date"] else [])
+        ings = escape(" ".join(r.get("ingredients") or []))
+        rows.append(
+            f'<li data-c="{escape("|".join(r["categories"]))}" data-y="{year(r)}">'
+            f'<a href="{doc_href(base, r)}">{escape(r["title"])}</a><small>{escape(" · ".join(bits))}</small>'
+            f'<span hidden>{ings}</span></li>')
+    groups: dict[str, list[str]] = {}
+    for c in sorted({c for r in recipes for c in r["categories"]}):
+        group, _, label = c.rpartition(" › ")
+        groups.setdefault(group, []).append(c)
+    opts = []
+    for group, cats in sorted(groups.items(), key=lambda g: (g[0] == "", g[0])):
+        inner = "".join(f'<option value="{escape(c)}">{escape(c.split(" › ")[-1])}</option>' for c in cats)
+        opts.append(f'<optgroup label="{escape(group or "More")}">{inner}</optgroup>')
+    cat_select = (f'<select id="fc" data-key="c" data-param="category" aria-label="Category">'
+                  f'<option value="">All categories</option>{"".join(opts)}</select>')
+    years = sorted({year(r) for r in recipes}, reverse=True)
+    selects = cat_select + "\n" + select("fy", "y", "year", "Years", years)
+    return list_page(base, beacon, f"{len(recipes)} recipes", "Recipes", "recipes", "Title or ingredients, e.g. potato garlic",
+                     selects, rows)
+
+
+def articles_page(articles: list[dict], base: str, beacon: str) -> str:
+    articles = sorted(articles, key=lambda r: r["title"].lower())
+    articles.sort(key=lambda r: r["date"] or "", reverse=True)
+    rows = [
+        f'<li data-s="{escape(r["series"])}" data-y="{year(r)}"><a href="{doc_href(base, r)}">{escape(r["title"])}</a>'
+        f'<small>{escape(" · ".join([r["series"]] + ([r["date"]] if r["date"] else [])))}</small></li>'
+        for r in articles
+    ]
+    series = sorted({r["series"] for r in articles})
+    years = sorted({year(r) for r in articles}, reverse=True)
+    selects = select("fs", "s", "series", "Sections", series) + "\n" + select("fy", "y", "year", "Years", years)
+    return list_page(base, beacon, f"{len(articles)} articles", "Articles", "articles", "Filter titles", selects, rows)
+
+
+def products_page(products: list[dict], base: str, beacon: str) -> str:
+    rows = [
+        f'<li data-c="{escape(r["category"])}"><a href="{doc_href(base, r)}">{escape(r["title"])}</a>'
+        f'<small>{escape(r["category"])} · <a class="inline" href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></small></li>'
+        for r in sorted(products, key=lambda r: (r["category"], r["title"].lower()))
+    ]
+    checked = max((r["checked"] for r in products), default="")
+    intro = (f'<p class="hint">Medical Medium\'s preferred products, from the lists on medicalmedium.com as of {escape(checked)}. '
+             f'They change often; the shop links go where medicalmedium.com sends them.</p>\n')
+    selects = select("fc", "c", "category", "Categories", sorted({r["category"] for r in products}))
+    return list_page(base, beacon, f"{len(products)} products", "Products", "products", "Filter names", selects, rows, intro)
+
+
+def search_page(talks: list[dict], docs: list[dict], base: str, beacon: str) -> str:
+    n = {k: sum(d["kind"] == k for d in docs) for k in ("article", "recipe", "product")}
+    what = f"{len(talks)} talks" + (f", {n['article']} articles, {n['recipe']} recipes and {n['product']} products" if docs else "")
     body = f"""<main class="search">
-<h1>Search {len(talks)} talks</h1>
+<h1>Search {what}</h1>
 <form class="filters" role="search" onsubmit="return false">
 <input id="q" type="search" placeholder="Ask a question or type words" aria-label="Search" autocomplete="off">
 <div class="modes" role="group" aria-label="Search mode"><button type="button" data-mode="meaning" aria-pressed="true">Meaning</button><button type="button" data-mode="words" aria-pressed="false">Words</button></div>
-{filter_selects(talks)}
+{filter_selects(talks + docs)}
 </form>
 <p class="hint" id="hint"></p>
 <p class="count" id="status" aria-live="polite"></p>
@@ -167,6 +293,7 @@ def write(path: str, text: str):
 
 
 def build(build_dir: str, dist: str, base: str, cf_token: str) -> int:
+    """Writes the site; returns the number of talk pages."""
     base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
     beacon = beacon_tag(cf_token)
     with open(os.path.join(build_dir, "manifest.json"), encoding="utf-8") as f:
@@ -177,8 +304,17 @@ def build(build_dir: str, dist: str, base: str, cf_token: str) -> int:
     for t in talks:
         with open(os.path.join(build_dir, "records", t["id"] + ".json"), encoding="utf-8") as f:
             write(os.path.join(dist, "t", t["id"], "index.html"), talk_page(json.load(f), base, beacon))
+    docs = []
+    for d in manifest.get("pages", []):
+        with open(os.path.join(build_dir, "pages", d["id"] + ".json"), encoding="utf-8") as f:
+            r = json.load(f)
+        write(os.path.join(dist, "w", r["id"], "index.html"), doc_page(r, base, beacon))
+        docs.append(r)
     write(os.path.join(dist, "browse", "index.html"), browse_page(talks, base, beacon))
-    write(os.path.join(dist, "index.html"), search_page(talks, base, beacon))
+    write(os.path.join(dist, "articles", "index.html"), articles_page([d for d in docs if d["kind"] == "article"], base, beacon))
+    write(os.path.join(dist, "recipes", "index.html"), recipes_page([d for d in docs if d["kind"] == "recipe"], base, beacon))
+    write(os.path.join(dist, "products", "index.html"), products_page([d for d in docs if d["kind"] == "product"], base, beacon))
+    write(os.path.join(dist, "index.html"), search_page(talks, docs, base, beacon))
     write(os.path.join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n")
     write(os.path.join(dist, "source.json"), json.dumps(manifest["source"], sort_keys=True) + "\n")
     return len(talks)

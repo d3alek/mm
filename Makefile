@@ -1,16 +1,21 @@
-# MM_RAW: dir holding MMTranscripts.zip (+ etag.txt). SITE_BASE: URL path prefix.
+# MM_RAW: dir holding MMTranscripts.zip (+ etag.txt). MM_SITE: medicalmedium.com page store. SITE_BASE: URL path prefix.
 MM_RAW ?= data/raw
+MM_SITE ?= data/site
 SITE_BASE ?= /
 PAGEFIND ?= npx -y pagefind@1.5.2
 PY ?= python3
 PORT ?= 8000
 PARALLEL ?= 3
-export MM_RAW SITE_BASE CF_BEACON_TOKEN
+export MM_RAW MM_SITE SITE_BASE CF_BEACON_TOKEN
 
-.PHONY: fetch records opus-pass data site embed serve clean install-ingest test
+.PHONY: fetch site-fetch records opus-pass data site embed serve clean install-ingest test
 
 fetch:
 	$(PY) -m pipeline fetch
+
+# New, changed and due pages of medicalmedium.com into MM_SITE (SITE_FETCH_ARGS e.g. --budget-min 70 --limit 50).
+site-fetch:
+	$(PY) -m pipeline site-fetch $(SITE_FETCH_ARGS)
 
 records:
 	$(PY) -m pipeline records

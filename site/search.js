@@ -1,5 +1,6 @@
 // Home page search. "Words" = Pagefind keyword search; "Meaning" = Pagefind fused (RRF) with
 // bge-small vector search over ~90 s passages (index in semantic/, query embedded in the browser).
+// Talks live at t/<id>/ (sections #t<second>), medicalmedium.com pages at w/<id>/ (blocks #p<index>).
 const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.2.0/dist/transformers.min.js";
 const SECTION_S = 30;
 const KW_PAGES = 8; // Pagefind talks per batch; each costs one fragment fetch (the full talk text), the slowest step
@@ -18,8 +19,8 @@ const hint = $("hint"), status = $("status"), list = $("results"), more = $("mor
 const modeButtons = Array.from(document.querySelectorAll("[data-mode]"));
 const params = new URLSearchParams(location.search);
 const HINTS = {
-  meaning: "Finds passages about what you ask, even in other words, mixed with exact word matches. Each result links to its moment in the talk.",
-  words: "Exact words. Phrases in quotes match exactly. Results link to the 30-second section where the words occur.",
+  meaning: "Finds passages about what you ask, even in other words, mixed with exact word matches, in talks and in medicalmedium.com articles, recipes and products. Talk results link to their moment in the talk.",
+  words: "Exact words. Phrases in quotes match exactly. Talk results link to the 30-second section where the words occur.",
 };
 
 let mode = params.get("mode") === "words" ? "words" : "meaning";
@@ -48,9 +49,11 @@ function filters() {
 }
 
 function parseUrl(url) {
-  const m = /\/t\/([0-9a-f]+)\/(?:#t(\d+))?/.exec(url);
-  return m && { talk: m[1], sec: m[2] == null ? null : +m[2] };
+  const m = /\/([tw])\/([0-9a-f]+)\/(?:#[tp](\d+))?/.exec(url);
+  return m && { talk: m[2], doc: m[1] === "w", sec: m[3] == null ? null : +m[3] };
 }
+
+const pageUrl = (id, doc) => `${base}${doc ? "w" : "t"}/${id}/`;
 
 // One Pagefind query, paged: next() returns the passages of the next KW_PAGES talks.
 async function keywordSearch(query) {
@@ -67,6 +70,7 @@ async function keywordSearch(query) {
         const where = parseUrl(p.url);
         if (!where) continue;
         const info = { title: p.meta.title, date: p.meta.date || "", series: (p.filters.series || [])[0] || "" };
+        if (where.doc) { out.push({ talk: where.talk, doc: true, start: null, end: null, excerpt: p.excerpt, info }); continue; }
         const subs = (p.sub_results || [])
           .map((s) => ({ s, at: parseUrl(s.url) }))
           .filter((x) => x.at && x.at.sec != null)
@@ -155,7 +159,7 @@ function vectorSearch(ix, qv) {
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, SEM_KEEP).map(({ i, score }) => {
     const t = ix.m.talks[ix.talk[i]];
-    return { talk: t[0], start: ix.start[i], end: ix.end[i], score };
+    return { talk: t[0], doc: t[8] === "w", start: ix.start[i], end: ix.end[i], score };
   });
 }
 
@@ -176,7 +180,7 @@ function groupByTalk(items) {
   const talks = new Map();
   for (const it of items) {
     let g = talks.get(it.talk);
-    if (!g) talks.set(it.talk, (g = { talk: it.talk, info: it.info, passages: [] }));
+    if (!g) talks.set(it.talk, (g = { talk: it.talk, doc: !!it.doc, info: it.info, passages: [] }));
     g.info ??= it.info;
     if (g.passages.length >= PASSAGES_PER_TALK) continue;
     const s = it.start ?? 0, e = it.end ?? 0;
@@ -186,12 +190,14 @@ function groupByTalk(items) {
   return Array.from(talks.values());
 }
 
-// ---------- Snippets from talk pages ----------
+// ---------- Snippets from talk and article pages ----------
+// Talk sections are keyed by second (h3#t<sec> + its paragraph), article blocks by index (#p<i>).
 const pages = new Map();
-function sections(talk) {
+function sections(talk, isDoc) {
   if (!pages.has(talk)) {
-    pages.set(talk, fetch(`${base}t/${talk}/`).then((r) => r.text()).then((html) => {
+    pages.set(talk, fetch(pageUrl(talk, isDoc)).then((r) => r.text()).then((html) => {
       const doc = new DOMParser().parseFromString(html, "text/html");
+      if (isDoc) return Array.from(doc.querySelectorAll("main [id^=p]")).map((e) => ({ sec: +e.id.slice(1), text: e.textContent }));
       return Array.from(doc.querySelectorAll("main h3[id^=t]")).map((h) => ({
         sec: +h.id.slice(1),
         text: h.nextElementSibling ? h.nextElementSibling.textContent : "",
@@ -212,8 +218,8 @@ function stem(w) {
 // The SNIPPET_WORDS-word window of the passage with the most query words, query words marked.
 // Returns the section second of the window's first query word, so links land where the words are.
 async function fillSnippet(el, p, query) {
-  const secs = await sections(p.talk);
-  const from = Math.floor(p.start / SECTION_S) * SECTION_S;
+  const secs = await sections(p.talk, p.doc);
+  const from = p.doc ? p.start : Math.floor(p.start / SECTION_S) * SECTION_S;
   const words = [], wordSec = [];
   for (const s of secs) {
     if (s.sec < from || s.sec >= p.end) continue;
@@ -264,15 +270,19 @@ function el(tag, attrs, ...kids) {
 function renderTalk(g, query, talkMeta) {
   const t = talkMeta && talkMeta.get(g.talk);
   const title = t ? t[1] : g.info?.title || g.talk;
-  const sub = t ? [t[2] || "Undated", t[4]] : [g.info?.date || "Undated", g.info?.series].filter(Boolean);
+  const sub = t ? [t[2] || (g.doc ? "" : "Undated"), t[4]].filter(Boolean) : [g.info?.date || (g.doc ? "" : "Undated"), g.info?.series].filter(Boolean);
   const li = el("li", { className: "hit" },
-    el("a", { className: "hit-title", href: `${base}t/${g.talk}/` }, title),
+    el("a", { className: "hit-title", href: pageUrl(g.talk, g.doc) }, title),
     el("small", {}, sub.join(" · ")));
   const ul = el("ul", { className: "passages" });
   for (const p of g.passages) {
     const row = el("li");
     let pointAt = () => {};
-    if (p.start != null) {
+    if (p.start != null && g.doc) {
+      const ts = row.appendChild(el("a", { className: "ts", title: "Go to this passage" }, "¶"));
+      pointAt = (block) => { ts.href = `${pageUrl(g.talk, true)}#p${block}`; };
+      pointAt(p.start);
+    } else if (p.start != null) {
       const ts = row.appendChild(el("a", { className: "ts" }));
       const watch = t && t[6] && AT_TIME[t[6]]
         ? row.appendChild(el("a", { className: "watch", target: "_blank", rel: "noopener", title: "Watch from here" }, "▶"))
@@ -337,7 +347,7 @@ async function search() {
     const kw = await kwP;
     let items = await kw.next();
     if (!live()) return;
-    const draw = () => paint(groupByTalk(items), tm, query, `${kw.total} talks contain these words`);
+    const draw = () => paint(groupByTalk(items), tm, query, `${kw.total} talks and pages contain these words`);
     draw();
     showMore = async () => { items = items.concat(await kw.next()); if (live()) { draw(); more.hidden = kw.done; } };
     more.hidden = kw.done;
@@ -381,7 +391,7 @@ async function search() {
   if (!live()) return;
   const groups = groupByTalk(fuse(sem, kw));
   let n = PAGE_TALKS;
-  const draw = () => paint(groups.slice(0, n), tm, query, `${groups.length} talks match`);
+  const draw = () => paint(groups.slice(0, n), tm, query, `${groups.length} talks and pages match`);
   draw();
   showMore = () => { n += PAGE_TALKS; draw(); more.hidden = n >= groups.length; };
   more.hidden = n >= groups.length;

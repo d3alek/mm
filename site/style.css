@@ -59,3 +59,9 @@ mark { background: var(--mark); color: inherit; }
 .passages .ts { font-variant-numeric: tabular-nums; text-decoration: none; margin-right: 6px; }
 .passages .watch { text-decoration: none; margin-right: 6px; font-size: 0.85rem; }
 .more { font: inherit; margin: 16px 0; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--accent); cursor: pointer; }
+.doc h2 { font-size: 1.15rem; margin: 1.4rem 0 0.3rem; scroll-margin-top: 8px; }
+.doc p, .doc ul { margin: 0 0 0.8rem; }
+.doc :target { background: var(--mark); }
+.doc .lead { display: block; max-width: 100%; height: auto; margin: 12px 0; border-radius: 6px; }
+.doc .shop a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.list li a.inline { display: inline; }

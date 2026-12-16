@@ -69,3 +69,13 @@ None of these tolerate typos except MiniSearch, so the glossary is required, not
 1. Audience: just me / a few people (private, Cloudflare Access) or public (snippets-only, Worker + D1)?
 2. v1 scope: keyword search only, or include semantic + MCP straight away?
 3. Video deep links: worth the matching step in v1, or show timestamps only?
+
+## medicalmedium.com pages (added 2026-12-16)
+
+Alek's call: index the site's articles, recipes and preferred products next to the talks, full text, on the same public site.
+
+- **Fetch** (`python -m pipeline site-fetch`, `pipeline/mmsite.py`): the sitemap lists every page with a `lastmod`. A run fetches, one request at a time over one kept-alive connection (≥ 1 s apart), the pages that are new, changed, or older than their refresh age: product lists daily, recipe category pages weekly, everything else every 90 days. Pages gone from the sitemap or answering 404/410 leave the store; other errors keep the old copy. The store (`data/site`, gzipped HTML + `state.json`) lives in the Actions cache, never in git; a cold cache takes about an hour, spread over runs by `--budget-min`.
+- **Scope**: `blog/*` (articles and recipes), book excerpt sections (Celery Juice, Thyroid Healing, Liver Rescue), MM101, symptoms and conditions, a few protocol pages (`SINGLES`). Products come from the 8 `/preferred/*` category pages (one tile per product: name, shop link, picture), not the ~600 one-product `/recommendations/*` pages, so the whole list is re-read daily for 8 requests. Video, podcast, testimonial, event and book-promotion pages are skipped; the video and podcast pages point at the same YouTube/Rumble/SoundCloud items `links/match.py` already scans.
+- **Recipes**: a post is a recipe when it has an Ingredients section or a recipe category page lists it. Categories come from the site's own category pages (Desserts › Cakes and Cupcakes, Fat Free, Kid Friendly, …) and the "Categories:" line of newer posts; no model pass needed.
+- **Records**: `build/pages/<id>.json`, shaped like talks (text blocks stand in for cues, numbered by block), so Pagefind filters, the semantic index and the search page reuse the talk code. Pages live at `w/<id>/` with blocks anchored `#p<i>`; list pages at `articles/`, `recipes/` (filter by title, ingredient, category) and `products/`.
+- **Daily rebuild**: `source.json` carries a digest of the extracted pages (without the fetch dates), so the daily run rebuilds when a page's text, a recipe's categories or a product link changed.

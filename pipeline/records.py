@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 
-from . import fix, normalize, ours, parse
+from . import fix, mmsite, normalize, ours, parse
 
 LINKS_CSV = "links/links.csv"
 
@@ -91,8 +91,30 @@ def our_records(ours_zip: str, miguel: list[dict]) -> tuple[list[dict], int]:
     return out, dropped
 
 
+def _sync_dir(path: str, recs: list[dict]):
+    """Write one <id>.json per record (only when changed) and delete the rest."""
+    os.makedirs(path, exist_ok=True)
+    wanted = set()
+    for r in recs:
+        name = r["id"] + ".json"
+        wanted.add(name)
+        _write_if_changed(os.path.join(path, name), _dump(r))
+    for name in os.listdir(path):
+        if name not in wanted:
+            os.remove(os.path.join(path, name))
+
+
+def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
+    """medicalmedium.com records, their stats, and the source entry whose digest tells the daily check what changed."""
+    if not site_store or not os.path.exists(os.path.join(site_store, "state.json")):
+        return [], {}, {"url": mmsite.ORIGIN, "pages": 0, "sha256": None}
+    docs, stats = mmsite.documents(site_store)
+    recs = [mmsite.as_record(d) for d in docs]
+    return recs, stats, {"url": mmsite.ORIGIN, "pages": len(recs), "sha256": mmsite.digest(docs)}
+
+
 def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS_CSV,
-          ours_zip: str | None = None) -> dict:
+          ours_zip: str | None = None, site_store: str | None = None) -> dict:
     recs = [normalize.record(p, parse.parse_srt(t)) for p, t in parse.iter_srt(zip_path)]
     n_files = len(recs)
     mine, ours_dropped = our_records(ours_zip, recs) if ours_zip and os.path.exists(ours_zip) else ([], 0)
@@ -108,16 +130,9 @@ def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS
     for r in recs:
         r["video"] = next((links[k] for k in (r["id"], r["path"], *r["aliases"]) if k in links), r["video"])
 
-    rec_dir = os.path.join(out_dir, "records")
-    os.makedirs(rec_dir, exist_ok=True)
-    wanted = set()
-    for r in recs:
-        name = r["id"] + ".json"
-        wanted.add(name)
-        _write_if_changed(os.path.join(rec_dir, name), _dump(r))
-    for name in os.listdir(rec_dir):
-        if name not in wanted:
-            os.remove(os.path.join(rec_dir, name))
+    _sync_dir(os.path.join(out_dir, "records"), recs)
+    pages, site_stats, site_source = site_records(site_store)
+    _sync_dir(os.path.join(out_dir, "pages"), pages)
 
     dated = sum(r["date_precision"] == "day" for r in recs)
     stats = {
@@ -137,12 +152,15 @@ def build(zip_path: str, out_dir: str, etag: str | None, links_path: str = LINKS
         "video_links": sum(r["video"] is not None for r in recs),
         "ours": len(mine),
         "ours_dropped_as_miguels": ours_dropped,
+        "site": site_stats,
     }
     manifest = {
         "source": {"url": "https://downloads.miguelhx.com/MMTranscripts.zip", "etag": etag,
-                   "ours": {"url": ours.RELEASE_URL, "talks": len(mine), "sha256": _sha256(ours_zip)}},
+                   "ours": {"url": ours.RELEASE_URL, "talks": len(mine), "sha256": _sha256(ours_zip)},
+                   "site": site_source},
         "stats": stats,
         "talks": [{k: v for k, v in r.items() if k != "cues"} for r in recs],
+        "pages": [{k: v for k, v in r.items() if k not in ("cues", "ingredients")} for r in pages],
     }
     _write_if_changed(os.path.join(out_dir, "manifest.json"), _dump(manifest))
     return stats
