@@ -19,6 +19,7 @@ concurrency:
 env:
   ZIP_URL: https://downloads.miguelhx.com/MMTranscripts.zip
   MM_RAW: data/raw
+  MM_SITE: data/site
 
 jobs:
   build:
@@ -38,18 +39,43 @@ jobs:
       - id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
-      # The daily run only rebuilds when Miguel's zip or ours.zip changed since the deployed build, so a
-      # laptop run that published ours.zip but died before pushing still reaches the site.
+      # medicalmedium.com pages, kept between runs: each run fetches only new, changed and due pages
+      # (product lists daily), so only a cold cache crawls the ~2,200 pages (about an hour, finished
+      # over several runs if needed). Saved right away, so a later failure keeps what was fetched.
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: data/site
+          key: mmsite-v1-${{ github.run_id }}
+          restore-keys: mmsite-v1-
+
+      # A failed fetch keeps yesterday's pages; it must not stop the transcripts build.
+      - name: Fetch medicalmedium.com
+        timeout-minutes: 80
+        continue-on-error: true
+        run: python3 -m pipeline site-fetch --budget-min 70
+
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: always() && hashFiles('data/site/state.json') != ''
+        with:
+          path: data/site
+          key: mmsite-v1-${{ github.run_id }}
+
+      - id: site
+        run: echo "sha256=$(python3 -m pipeline site-digest)" >> "$GITHUB_OUTPUT"
+
+      # The daily run only rebuilds when Miguel's zip, ours.zip or the medicalmedium.com pages changed since
+      # the deployed build, so a laptop run that published ours.zip but died before pushing still reaches the site.
       - id: check
         if: github.event_name == 'schedule'
         env:
           ETAG: ${{ steps.etag.outputs.etag }}
           SITE: ${{ steps.pages.outputs.base_url }}
+          SITE_SHA: ${{ steps.site.outputs.sha256 }}
           GH_TOKEN: ${{ github.token }}
         run: |
           ours=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/ours" --jq '.assets[] | select(.name == "ours.zip") | .digest' 2>/dev/null | sed 's/^sha256://' || true)
-          live=$(curl -sf "$SITE/source.json" | python3 -c 'import json,sys; s = json.load(sys.stdin); print((s.get("etag") or "").strip("\""), (s.get("ours") or {}).get("sha256") or "")' || true)
-          if [ "$live" = "$ETAG $ours" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "unchanged: $ETAG $ours"; fi
+          live=$(curl -sf "$SITE/source.json" | python3 -c 'import json,sys; s = json.load(sys.stdin); print((s.get("etag") or "").strip("\""), (s.get("ours") or {}).get("sha256") or "", (s.get("site") or {}).get("sha256") or "")' || true)
+          if [ "$live" = "$ETAG $ours $SITE_SHA" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "unchanged: $ETAG $ours $SITE_SHA"; fi
 
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: steps.check.outputs.skip != 'true'
@@ -80,7 +106,7 @@ jobs:
           make fetch
           make site
 
-      # Per-talk vectors keyed by model + cue text; only changed talks are re-embedded.
+      # Per-talk (and per-page) vectors keyed by model + cue text; only changed ones are re-embedded.
       # A cold start embeds the whole corpus (~50 min), so the cache is saved even when the job fails.
       # Restored on skipped daily runs too: GitHub evicts a cache unused for 7 days.
       - id: embed-cache
@@ -89,9 +115,9 @@ jobs:
           path: |
             build/embed-cache
             ~/.cache/mm-embed
-          key: embed-v1-${{ hashFiles('build/records/*.json') }}-
+          key: embed-v1-${{ hashFiles('build/records/*.json', 'build/pages/*.json') }}-
           restore-keys: |
-            embed-v1-${{ hashFiles('build/records/*.json') }}-
+            embed-v1-${{ hashFiles('build/records/*.json', 'build/pages/*.json') }}-
             embed-v1-
 
       - name: Semantic index
@@ -106,12 +132,12 @@ jobs:
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: >-
           always() && steps.check.outputs.skip != 'true' && hashFiles('build/embed-cache/*.npy') != '' &&
-          !startsWith(steps.embed-cache.outputs.cache-matched-key, format('embed-v1-{0}-', hashFiles('build/records/*.json')))
+          !startsWith(steps.embed-cache.outputs.cache-matched-key, format('embed-v1-{0}-', hashFiles('build/records/*.json', 'build/pages/*.json')))
         with:
           path: |
             build/embed-cache
             ~/.cache/mm-embed
-          key: embed-v1-${{ job.status == 'success' && '' || 'partial-' }}${{ hashFiles('build/records/*.json') }}-${{ github.run_id }}
+          key: embed-v1-${{ job.status == 'success' && '' || 'partial-' }}${{ hashFiles('build/records/*.json', 'build/pages/*.json') }}-${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: steps.check.outputs.skip != 'true'
