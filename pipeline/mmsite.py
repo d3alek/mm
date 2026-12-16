@@ -283,13 +283,15 @@ def resolve_shops(state: dict, links: list[str], budget_s: float, client, now: d
                     title = _text(m.group(1)) if m else None
                 except Exception:
                     pass
-            entry = {"target": target, "title": title, "brand": None, "asin": asin, "gone": False}
+            via = "search" if title and AMAZON.match(target) else "page" if title else None
+            entry = {"target": target, "title": title, "via": via, "brand": None, "asin": asin, "gone": False}
         if entry["asin"] and not entry["title"]:
             if stats["amazon_blocked"]:
                 if known:
                     continue  # keep the old entry and its date: retried next run
             else:
                 entry["title"], entry["brand"], entry["gone"] = amazon(entry["asin"])
+                entry["via"] = "page" if entry["title"] else None
         entry["checked"] = now.isoformat(timespec="seconds")
         shops[link] = entry
         stats["resolved"] += 1
@@ -716,6 +718,8 @@ def documents(store: str) -> tuple[list[dict], dict]:
                 p["checked"] = entry["fetched"][:10]
                 shop = state.get("shops", {}).get(p["shop"]) or {}
                 p["shop_title"], p["brand"] = shop.get("title"), shop.get("brand")
+                # Search keywords are the title as the link's maker typed it; a page title is what the shop shows.
+                p["shop_via"] = shop.get("via") or ("search" if "keywords=" in (shop.get("target") or "") else "page")
                 if p["shop_title"]:
                     p["blocks"].append(("p", (f"{p['brand']}: " if p["brand"] else "") + p["shop_title"]))
                 docs.append(p)

@@ -189,7 +189,8 @@ def doc_page(r: dict, base: str, beacon: str) -> str:
     source = f'<a href="{escape(r["url"])}" target="_blank" rel="noopener">medicalmedium.com</a>'
     if r["kind"] == "product":
         meta = [r["category"]] + ([f"Brand: {r['brand']}"] if r.get("brand") else [])
-        found = (f'<p class="found">At the shop: {escape(r["shop_title"])}</p>' if r.get("shop_title") else "")
+        label = "The shop link searches for" if r.get("shop_via") == "search" else "At the shop"
+        found = (f'<p class="found">{label}: {escape(r["shop_title"])}</p>' if r.get("shop_title") else "")
         note = (f'{found}<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></p>'
                 f'<p class="source" data-pagefind-ignore>Listed on {source} ({escape(r["category"])}) as of {escape(r["checked"])}. '
                 f'Product lists change often: check the live list before buying.</p>')
@@ -251,7 +252,7 @@ def articles_page(articles: list[dict], base: str, beacon: str) -> str:
 def products_page(products: list[dict], base: str, beacon: str) -> str:
     rows = [
         f'<li data-c="{escape(r["category"])}"><a href="{doc_href(base, r)}">{escape(r["title"])}</a>'
-        f'<small>{escape(r["category"])} · <a class="inline" href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a>'
+        f'<small>{escape(r["category"])}{" · " + escape(r["brand"]) if r.get("brand") else ""} · <a class="inline" href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a>'
         f'{" · " + escape(r["shop_title"]) if r.get("shop_title") else ""}</small></li>'
         for r in sorted(products, key=lambda r: (r["category"], r["title"].lower()))
     ]
