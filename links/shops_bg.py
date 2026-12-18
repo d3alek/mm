@@ -5,7 +5,8 @@
 
 The research (an agent per category, see the PR) writes one JSON line per product: id, brand, product,
 status, matches [{shop, url, title_at_shop, size, price, in_stock, checked}]. Only status "exact" is
-merged. shops-bg.json is keyed by the product's medicalmedium.com shop link, which names the exact
+merged. Every product whose brand the research named gets an entry, so the site can show the brand.
+shops-bg.json is keyed by the product's medicalmedium.com shop link, which names the exact
 product better than the tile, and is edited by hand after review: a removed match stays removed
 because `merge` skips the URLs listed in "rejected". Shape: {"products": {link: {product, brand,
 matches: [{shop, url, title, size, price, checked}]}}, "rejected": [url, ...]}.
@@ -15,6 +16,7 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 from pipeline import mmsite, records
@@ -32,6 +34,26 @@ def save(data: dict):
         f.write("\n")
 
 
+def clean_brand(brand: str | None) -> str | None:
+    """"Crystal (French Transit)" → "Crystal"; a brand the research marked uncertain → None."""
+    if not brand or "uncertain" in brand.lower():
+        return None
+    return re.sub(r"\s*\(.*\)$", "", brand).strip() or None
+
+
+def ascii_url(url: str) -> str:
+    """Percent-encode a shop URL's non-ASCII path ("/products/спирулина" as browsers send it)."""
+    parts = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit(parts._replace(path=urllib.parse.quote(parts.path, safe="/%"),
+                                                  query=urllib.parse.quote(parts.query, safe="=&%")))
+
+
+def euros(price: str | None) -> str | None:
+    """"11,39 EUR", "45.50 EUR (88.99 лв)" → "€11.39", "€45.50"; the first amount is the euro price."""
+    m = re.search(r"\d+(?:[.,]\d{1,2})?", price or "")
+    return f"€{float(m.group(0).replace(',', '.')):.2f}" if m else None
+
+
 def merge(outs: list[str], products_path: str):
     with open(products_path, encoding="utf-8") as f:
         by_id = {p["id"]: p for p in json.load(f)}
@@ -45,28 +67,30 @@ def merge(outs: list[str], products_path: str):
                 if not line.strip():
                     continue
                 r = json.loads(line)
+                r["brand"] = clean_brand(r.get("brand"))
                 p = by_id.get(r["id"])
-                if r.get("status") != "exact" or not p:
+                if not p or not (r.get("brand") or r.get("status") == "exact"):
                     continue
                 entry = data.setdefault(p["shop"], {"product": p["title"], "brand": r.get("brand"), "matches": []})
+                entry["brand"] = entry.get("brand") or r.get("brand")
+                if r.get("status") != "exact":
+                    continue
                 have = {m["url"] for m in entry["matches"]}
                 for m in r.get("matches") or []:
-                    if m["url"] in have or m["url"] in rejected or m.get("in_stock") is False:
+                    if ascii_url(m["url"]) in have or ascii_url(m["url"]) in rejected or m.get("in_stock") is False:
                         continue
-                    entry["matches"].append({"shop": m["shop"], "url": m["url"], "title": m["title_at_shop"],
-                                             "size": m.get("size"), "price": m.get("price"), "checked": m["checked"]})
+                    entry["matches"].append({"shop": m["shop"], "url": ascii_url(m["url"]), "title": m["title_at_shop"],
+                                             "size": m.get("size"), "price": euros(m.get("price")), "checked": m["checked"]})
                     added += 1
-                if not entry["matches"]:
-                    del data[p["shop"]]
     save(full)
-    print(f"added {added} matches; {len(data)} products have one")
+    print(f"added {added} matches; {sum(bool(e['matches']) for e in data.values())} products have one")
 
 
 def check():
     """Reopen every shop page: report pages that fail or no longer name the brand."""
     bad = 0
     for link, e in sorted(load().get("products", {}).items()):
-        for m in e["matches"]:
+        for m in e.get("matches") or []:
             try:
                 req = urllib.request.Request(m["url"], headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=30) as r:

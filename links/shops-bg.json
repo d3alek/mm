@@ -1,0 +1,3209 @@
+{
+ "products": {
+  "https://a.co/d/084zPhBe": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€48.75",
+     "shop": "prirodnik.com",
+     "size": null,
+     "title": "Желирани бонбони Fruitylicious Turmeric на Vimergy®",
+     "url": "https://prirodnik.com/products/vimergy-nutridense-fruitylicious-turmeric"
+    }
+   ],
+   "product": "NutriDense Drop - Tumeric"
+  },
+  "https://a.co/d/0dHyPTOT": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€48.75",
+     "shop": "prirodnik.com",
+     "size": null,
+     "title": "Желирани бонбони Berrylicious Immunity на Vimergy®",
+     "url": "https://prirodnik.com/products/vimergy-nutridense-berrylicious-immunity"
+    }
+   ],
+   "product": "NutriDense Drop - Immunity"
+  },
+  "https://amzn.to/32ceCGB": {
+   "brand": "Ecover",
+   "matches": [],
+   "product": "Laundry Bleach Non Chlorine"
+  },
+  "https://amzn.to/3Dr4Csr": {
+   "brand": "Solely",
+   "matches": [],
+   "product": "Dried Banana Bites"
+  },
+  "https://amzn.to/3F5y1qZ": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€80.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "120 capsules",
+     "title": "Pure Encapsulations, B-Complex Plus, 120 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-b-complex-plus-120-caps/"
+    }
+   ],
+   "product": "B-Complex Plus"
+  },
+  "https://amzn.to/3GQtCIS": {
+   "brand": "Bob's Red Mill",
+   "matches": [],
+   "product": "Creamy Potato Flakes"
+  },
+  "https://amzn.to/3mayLnw": {
+   "brand": "St. Dalfour",
+   "matches": [],
+   "product": "Black Raspberry Conserves"
+  },
+  "https://amzn.to/470brxn": {
+   "brand": "Eden Foods",
+   "matches": [],
+   "product": "Sesame Seeds and Seaweed"
+  },
+  "https://geni.us/10pcpbs": {
+   "brand": "Barski",
+   "matches": [],
+   "product": "Glass Punch Bowl Set"
+  },
+  "https://geni.us/11inbw": {
+   "brand": "OXO",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€11.39",
+     "shop": "formadore.bg",
+     "size": "28 cm (11 in)",
+     "title": "Ръчна бъркалка Good Grips стоманена",
+     "url": "https://formadore.bg/oxo-rachna-barkalka-good-grips-stomanena%2C46744"
+    }
+   ],
+   "product": "Balloon Whisk"
+  },
+  "https://geni.us/12inshm": {
+   "brand": "Zinus",
+   "matches": [],
+   "product": "Mattress - Spring Hybrid"
+  },
+  "https://geni.us/16ozgb": {
+   "brand": "All About Juicing",
+   "matches": [],
+   "product": "Bottles With Lids"
+  },
+  "https://geni.us/17inmst": {
+   "brand": "Luna Gift",
+   "matches": [],
+   "product": "Melamine Serving Tray - Large"
+  },
+  "https://geni.us/24ozmj": {
+   "brand": "Netany",
+   "matches": [],
+   "product": "Mason Drinking Jar"
+  },
+  "https://geni.us/2lgpl": {
+   "brand": "Luminarc",
+   "matches": [],
+   "product": "Glass Pitcher"
+  },
+  "https://geni.us/2phdis": {
+   "brand": "Radiant Saunas",
+   "matches": [],
+   "product": "Infrared Sauna"
+  },
+  "https://geni.us/4inmtq": {
+   "brand": "Sleepmax",
+   "matches": [],
+   "product": "Mattress Topper"
+  },
+  "https://geni.us/50pkhs": {
+   "brand": "Homestead",
+   "matches": [],
+   "product": "Honey Sticks"
+  },
+  "https://geni.us/6pbcu": {
+   "brand": "Neet",
+   "matches": [],
+   "product": "Bamboo Cooking Set"
+  },
+  "https://geni.us/7pssms": {
+   "brand": "U-Taste",
+   "matches": [],
+   "product": "Measuring Spoons Set - Steel"
+  },
+  "https://geni.us/a400sap": {
+   "brand": "Coway",
+   "matches": [],
+   "product": "Coway Airmega"
+  },
+  "https://geni.us/aanrfb": {
+   "brand": "That's it",
+   "matches": [],
+   "product": "Apple Plus Apricot Bars"
+  },
+  "https://geni.us/abnrfb": {
+   "brand": "That's it",
+   "matches": [],
+   "product": "Apple Plus Blueberry Bars"
+  },
+  "https://geni.us/abswb": {
+   "brand": "ABenkle",
+   "matches": [],
+   "product": "Shelf Storage Baskets"
+  },
+  "https://geni.us/acnrfb": {
+   "brand": "That's it",
+   "matches": [],
+   "product": "Apple Plus Cherry Bars"
+  },
+  "https://geni.us/acrms": {
+   "brand": "Crown Maple",
+   "matches": [],
+   "product": "Maple Syrup Amber"
+  },
+  "https://geni.us/afmcs": {
+   "brand": "Lotteli Kitchen",
+   "matches": [],
+   "product": "Air Fryer Cheat Sheet"
+  },
+  "https://geni.us/agscl": {
+   "brand": "FineDine",
+   "matches": [],
+   "product": "Glass Storage with Lids"
+  },
+  "https://geni.us/ahcg": {
+   "brand": "Anchor Hocking",
+   "matches": [],
+   "product": "Tea Mugs 16oz"
+  },
+  "https://geni.us/amorl": {
+   "brand": "Arrowhead Mills",
+   "matches": [],
+   "product": "Organic Red Lentils"
+  },
+  "https://geni.us/anfdfc": {
+   "brand": "Brothers All Natural",
+   "matches": [],
+   "product": "Freeze Dried Fruit Snack"
+  },
+  "https://geni.us/anks": {
+   "brand": "AIRNEX",
+   "matches": [],
+   "product": "Natural Kitchen Sponge"
+  },
+  "https://geni.us/aocs": {
+   "brand": "Anthony's",
+   "matches": [],
+   "product": "Coconut Sugar"
+  },
+  "https://geni.us/aomtt": {
+   "brand": "Alvita",
+   "matches": [],
+   "product": "Milk Thistle Tea"
+  },
+  "https://geni.us/aorab": {
+   "brand": "Artisana",
+   "matches": [],
+   "product": "Almond Butter"
+  },
+  "https://geni.us/aorcb": {
+   "brand": "Artisana",
+   "matches": [],
+   "product": "Coconut Butter"
+  },
+  "https://geni.us/aorcrg": {
+   "brand": "Anthony's",
+   "matches": [],
+   "product": "Chicory Root - Granules"
+  },
+  "https://geni.us/ap67o": {
+   "brand": "Qxbekmor",
+   "matches": [],
+   "product": "Polycarbonate Pitcher"
+  },
+  "https://geni.us/apmfct": {
+   "brand": "The Rag Company",
+   "matches": [],
+   "product": "Microfiber Cleaning Towels"
+  },
+  "https://geni.us/apthf": {
+   "brand": "Medify",
+   "matches": [],
+   "product": "Medify MA-25"
+  },
+  "https://geni.us/bakc": {
+   "brand": "Bon Ami",
+   "matches": [],
+   "product": "Bon Ami Powder Cleanser Kitchen"
+  },
+  "https://geni.us/bapc14": {
+   "brand": "Bon Ami",
+   "matches": [],
+   "product": "Powder Cleanser"
+  },
+  "https://geni.us/bbcaf": {
+   "brand": "Bare",
+   "matches": [],
+   "product": "Apple Chips"
+  },
+  "https://geni.us/bbcb": {
+   "brand": "Bare",
+   "matches": [],
+   "product": "Banana Chips - Plain"
+  },
+  "https://geni.us/bbsor": {
+   "brand": "Biokleen",
+   "matches": [],
+   "product": "Stain and Odor Remover"
+  },
+  "https://geni.us/bbsp": {
+   "brand": "Bare",
+   "matches": [],
+   "product": "Pineapple Chips"
+  },
+  "https://geni.us/bcoodt": {
+   "brand": "Bella Viva Orchards",
+   "matches": [],
+   "product": "Organic Dried Tomatoes"
+  },
+  "https://geni.us/bcrpgf": {
+   "brand": "Barilla",
+   "matches": [],
+   "product": "Chickpea Pasta- Rotini"
+  },
+  "https://geni.us/bectc": {
+   "brand": "Burma Spice",
+   "matches": [],
+   "product": "Birds Eye Chili"
+  },
+  "https://geni.us/bevoo16": {
+   "brand": "Bariani",
+   "matches": [],
+   "product": "Olive Oil (Stone Crushed)"
+  },
+  "https://geni.us/bfcds": {
+   "brand": "Biokleen",
+   "matches": [],
+   "product": "Dish Soap - Biokleen"
+  },
+  "https://geni.us/bfs10o": {
+   "brand": "St. Dalfour",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€4.45",
+     "shop": "vmv.bg",
+     "size": "284 g",
+     "title": "Конфитюр от боровинки 0,284 ST Dalfour",
+     "url": "https://vmv.bg/products/konfityur-ot-borovinki-0284-st-dalfour"
+    }
+   ],
+   "product": "Wild Blueberry Conserves"
+  },
+  "https://geni.us/bgofv": {
+   "brand": "Big Green Organic Food",
+   "matches": [],
+   "product": "Fensi Vermicelli"
+  },
+  "https://geni.us/bgomc": {
+   "brand": "Big Green Organic Food",
+   "matches": [],
+   "product": "Millet Capellini"
+  },
+  "https://geni.us/bgomm": {
+   "brand": "Big Green Organic Food",
+   "matches": [],
+   "product": "Millet Macaroni"
+  },
+  "https://geni.us/bgomp": {
+   "brand": "Big Green Organic Food",
+   "matches": [],
+   "product": "Millet Penne"
+  },
+  "https://geni.us/bgomr": {
+   "brand": "Big Green Organic Food",
+   "matches": [],
+   "product": "Millet Ramen"
+  },
+  "https://geni.us/bgomro": {
+   "brand": "Big Green Organic Food",
+   "matches": [],
+   "product": "Millet Rotini"
+  },
+  "https://geni.us/bkll": {
+   "brand": "Biokleen",
+   "matches": [],
+   "product": "Laundry - Bio Kleen"
+  },
+  "https://geni.us/bklobp": {
+   "brand": "Biokleen",
+   "matches": [],
+   "product": "Laundry Oxygen Bleach"
+  },
+  "https://geni.us/bknpw": {
+   "brand": "Biokleen",
+   "matches": [],
+   "product": "Natural Produce Wash"
+  },
+  "https://geni.us/bkobp": {
+   "brand": "Biokleen",
+   "matches": [],
+   "product": "Oxygen Bleach Plus"
+  },
+  "https://geni.us/bksoo": {
+   "brand": "Maine Coast Sea Vegetables",
+   "matches": [],
+   "product": "Sesame Kelp Bars"
+  },
+  "https://geni.us/blbf": {
+   "brand": "Berkey",
+   "matches": [],
+   "product": "Berkey Light"
+  },
+  "https://geni.us/bncpc": {
+   "brand": "Bio Nutrition",
+   "matches": [],
+   "product": "California Poppy Caps"
+  },
+  "https://geni.us/bofna": {
+   "brand": "Braga Organic Farms",
+   "matches": [],
+   "product": "Almonds"
+  },
+  "https://geni.us/bofrc": {
+   "brand": "Braga Organic Farms",
+   "matches": [],
+   "product": "Cashews"
+  },
+  "https://geni.us/bost": {
+   "brand": "Bionaturae",
+   "matches": [],
+   "product": "Strained Tomatoes"
+  },
+  "https://geni.us/botpns": {
+   "brand": "Bionaturae",
+   "matches": [],
+   "product": "Tomato Paste"
+  },
+  "https://geni.us/bpbr": {
+   "brand": "MXL Fit",
+   "matches": [],
+   "product": "Rebounder"
+  },
+  "https://geni.us/bpsjk": {
+   "brand": "Boombamo",
+   "matches": [],
+   "product": "Sprouting Jars"
+  },
+  "https://geni.us/brcot": {
+   "brand": "Essential Oxygen",
+   "matches": [],
+   "product": "Organic Toothpaste"
+  },
+  "https://geni.us/brfsm": {
+   "brand": "Bear",
+   "matches": [],
+   "product": "Fruit Snack Minis"
+  },
+  "https://geni.us/brfyvp": {
+   "brand": "Bear",
+   "matches": [],
+   "product": "Fruit Yoyos - 4 Pack"
+  },
+  "https://geni.us/brlpp": {
+   "brand": "Barilla",
+   "matches": [],
+   "product": "Lentil Pasta - Penne"
+  },
+  "https://geni.us/brlpz": {
+   "brand": "Bentilia",
+   "matches": [],
+   "product": "Lentil Pasta - Ziti"
+  },
+  "https://geni.us/brlrp": {
+   "brand": "Barilla",
+   "matches": [],
+   "product": "Lentil Pasta - Rotini"
+  },
+  "https://geni.us/brlrp6p": {
+   "brand": "Bentilia",
+   "matches": [],
+   "product": "Lentil Pasta - Rotini"
+  },
+  "https://geni.us/brlspp": {
+   "brand": "Barilla",
+   "matches": [],
+   "product": "Lentil Pasta - Variety"
+  },
+  "https://geni.us/bschg": {
+   "brand": "Dermachange",
+   "matches": [],
+   "product": "Hair Growth Set"
+  },
+  "https://geni.us/bss2lb": {
+   "brand": "Naturevibe Botanicals",
+   "matches": [],
+   "product": "Sesame Seed - Black"
+  },
+  "https://geni.us/btcob": {
+   "brand": "Blendtec",
+   "matches": [],
+   "product": "Blendtec"
+  },
+  "https://geni.us/btfoca": {
+   "brand": "Big Tree Farms",
+   "matches": [],
+   "product": "Coco Aminos"
+  },
+  "https://geni.us/btplt": {
+   "brand": "Buddha Teas",
+   "matches": [],
+   "product": "Plantain Leaf Tea"
+  },
+  "https://geni.us/btuut": {
+   "brand": "Buddha Teas",
+   "matches": [],
+   "product": "Uva Ursi Tea"
+  },
+  "https://geni.us/c11fp": {
+   "brand": "Cuisinart",
+   "matches": [],
+   "product": "Cuisinart - 11 Cup"
+  },
+  "https://geni.us/c14fp": {
+   "brand": "Cuisinart",
+   "matches": [],
+   "product": "Cuisinart - 14 Cup"
+  },
+  "https://geni.us/cafto": {
+   "brand": "Cuisinart",
+   "matches": [],
+   "product": "Air Fryer"
+  },
+  "https://geni.us/ccdgfs": {
+   "brand": "Cuisinart",
+   "matches": [],
+   "product": "Digital Glass Steamer"
+  },
+  "https://geni.us/ccek": {
+   "brand": "Breville",
+   "matches": [],
+   "product": "Electric Kettle"
+  },
+  "https://geni.us/cdcvc": {
+   "brand": "Miele",
+   "matches": [],
+   "product": "Hepa Canister Vacuum"
+  },
+  "https://geni.us/cdmro": {
+   "brand": "Crystal",
+   "matches": [],
+   "product": "Deodorant Roll-On"
+  },
+  "https://geni.us/cdsu": {
+   "brand": "Crystal",
+   "matches": [],
+   "product": "Deodorant Stick"
+  },
+  "https://geni.us/cfllt": {
+   "brand": "Davidson's",
+   "matches": [],
+   "product": "Chamomile Flowers Tea"
+  },
+  "https://geni.us/cghc4": {
+   "brand": "Crowning Glory",
+   "matches": [],
+   "product": "Hair and Scalp Cream"
+  },
+  "https://geni.us/cglduc": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Laundry Detergent - Ultra Concentrated"
+  },
+  "https://geni.us/chbl": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Blackberry Leaf Tea"
+  },
+  "https://geni.us/chmrt": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Marshmallow Tea"
+  },
+  "https://geni.us/choaat": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Star Anise Tea"
+  },
+  "https://geni.us/choml": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Mullein Tea"
+  },
+  "https://geni.us/choo": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Oatstraw Tea"
+  },
+  "https://geni.us/chott": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Thyme Tea"
+  },
+  "https://geni.us/chpl": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Parsley Leaf Tea"
+  },
+  "https://geni.us/chseb": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Slippery Elm Tea"
+  },
+  "https://geni.us/chslt": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Sage Tea"
+  },
+  "https://geni.us/ckpcff": {
+   "brand": "Shengwin",
+   "matches": [],
+   "product": "French Fries Slicer"
+  },
+  "https://geni.us/cmsag": {
+   "brand": "Escuminac",
+   "matches": [],
+   "product": "Maple Syrup Extra Rare"
+  },
+  "https://geni.us/cocpe": {
+   "brand": "Chickapea",
+   "matches": [],
+   "product": "Chickpea Pasta - Elbows"
+  },
+  "https://geni.us/cocpv": {
+   "brand": "Chickapea",
+   "matches": [],
+   "product": "Chickpea Pasta - Variety"
+  },
+  "https://geni.us/cor8": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Raisins"
+  },
+  "https://geni.us/cphps": {
+   "brand": "Chickapea",
+   "matches": [],
+   "product": "Chickpea Pasta - Spaghetti"
+  },
+  "https://geni.us/cscoc": {
+   "brand": "Comfy Sheets",
+   "matches": [],
+   "product": "Comfy Sheets"
+  },
+  "https://geni.us/csgam": {
+   "brand": "Sovereign Silver",
+   "matches": [],
+   "product": "First Aid Gel"
+  },
+  "https://geni.us/cslp": {
+   "brand": "Charlie's Soap",
+   "matches": [],
+   "product": "Laundry Powder"
+  },
+  "https://geni.us/csocl": {
+   "brand": "Coconut Secret",
+   "matches": [],
+   "product": "Coconut Aminos"
+  },
+  "https://geni.us/ctfpt": {
+   "brand": "Caboo",
+   "matches": [],
+   "product": "Bamboo Paper Towels"
+  },
+  "https://geni.us/cwwtb": {
+   "brand": "PHF",
+   "matches": [],
+   "product": "Organic Throw Blanket"
+  },
+  "https://geni.us/d-mannose-powder": {
+   "brand": "Micro Ingredients",
+   "matches": [],
+   "product": "D-Mannose Powder"
+  },
+  "https://geni.us/dbhpco": {
+   "brand": "Dr. Bronner's",
+   "matches": [],
+   "product": "Soap Liquid - Peppermint"
+  },
+  "https://geni.us/dbpcpbs": {
+   "brand": "Dr. Bronner's",
+   "matches": [],
+   "product": "Soap Bar - Peppermint"
+  },
+  "https://geni.us/dc11in": {
+   "brand": "DaTerra Cucina",
+   "matches": [],
+   "product": "Ceramic Nonstick Frying Pan 11inch"
+  },
+  "https://geni.us/dc13cw": {
+   "brand": "DaTerra Cucina",
+   "matches": [],
+   "product": "Ceramic Wok 13 Inch"
+  },
+  "https://geni.us/dc13in": {
+   "brand": "DaTerra Cucina",
+   "matches": [],
+   "product": "Ceramic Nonstick Frying Pan 13inch"
+  },
+  "https://geni.us/ddomd": {
+   "brand": "Double Date",
+   "matches": [],
+   "product": "Medjool Date Snack Pack"
+  },
+  "https://geni.us/ddsw": {
+   "brand": "VitaminSea",
+   "matches": [],
+   "product": "Dulse - Atlantic"
+  },
+  "https://geni.us/dlds": {
+   "brand": "Date Lady",
+   "matches": [],
+   "product": "Date Syrup"
+  },
+  "https://geni.us/dlpods": {
+   "brand": "Date Lady",
+   "matches": [],
+   "product": "Date Sugar"
+  },
+  "https://geni.us/dlrot": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Dandelion Leaf and Root"
+  },
+  "https://geni.us/dnsc17": {
+   "brand": "Dupray",
+   "matches": [],
+   "product": "Steam Cleaner"
+  },
+  "https://geni.us/dpdf": {
+   "brand": "Bella Viva Orchards",
+   "matches": [],
+   "product": "Dried Pears"
+  },
+  "https://geni.us/ds9pg": {
+   "brand": "Duralex",
+   "matches": [],
+   "product": "Stackable Bowl Set"
+  },
+  "https://geni.us/dscbs": {
+   "brand": "Duralex",
+   "matches": [],
+   "product": "Stackable Clear Bowl"
+  },
+  "https://geni.us/dwu100": {
+   "brand": "FirstChoice",
+   "matches": [],
+   "product": "Cutlery - Disposable"
+  },
+  "https://geni.us/e31sbw": {
+   "brand": "Everyone",
+   "matches": [],
+   "product": "3 in 1 Soap"
+  },
+  "https://geni.us/ecjss": {
+   "brand": "Tribest",
+   "matches": [],
+   "product": "Juicer - Citrus"
+  },
+  "https://geni.us/edcrb": {
+   "brand": "Eden Foods",
+   "matches": [],
+   "product": "Cajun Rice and Beans"
+  },
+  "https://geni.us/eddt": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Everyday Detox Tea"
+  },
+  "https://geni.us/edgde": {
+   "brand": "Enzymedica",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€87.94",
+     "shop": "hranitelnidobavki.bg",
+     "size": "120 capsules",
+     "title": "Enzymedica, Digest Gold & ATPro, 120 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/enzymedica-digest-gold-atpro-120-caps/"
+    }
+   ],
+   "product": "DigestGold"
+  },
+  "https://geni.us/efdm9": {
+   "brand": "Excalibur",
+   "matches": [],
+   "product": "Dehydrator"
+  },
+  "https://geni.us/efogg": {
+   "brand": "Eden Foods",
+   "matches": [],
+   "product": "Sesame Seeds and Garlic"
+  },
+  "https://geni.us/ehfdc": {
+   "brand": "Eclectic Institute",
+   "matches": [],
+   "product": "Cranberry UTI Support"
+  },
+  "https://geni.us/ehgc120": {
+   "brand": "Eclectic Institute",
+   "matches": [],
+   "product": "Garlic"
+  },
+  "https://geni.us/eirwwf": {
+   "brand": "Eclectic Institute",
+   "matches": [],
+   "product": "White Willow-Feverfew"
+  },
+  "https://geni.us/elsp": {
+   "brand": "Lifver",
+   "matches": [],
+   "product": "Serving Platters Set of 3"
+  },
+  "https://geni.us/endl": {
+   "brand": "Ecover",
+   "matches": [],
+   "product": "Dishwashing Liquid"
+  },
+  "https://geni.us/enlhs": {
+   "brand": "Evolved By Nature",
+   "matches": [],
+   "product": "This Is Hand Soap"
+  },
+  "https://geni.us/eocobr": {
+   "brand": "Essential Oxygen",
+   "matches": [],
+   "product": "Mouthwash"
+  },
+  "https://geni.us/eoobr": {
+   "brand": "Essential Oxygen",
+   "matches": [],
+   "product": "Oral - Brushing Rinse"
+  },
+  "https://geni.us/essccbs": {
+   "brand": "Labigo",
+   "matches": [],
+   "product": "Chargeable Scrubber Brush"
+  },
+  "https://geni.us/etkd": {
+   "brand": "Shirley Bar Living",
+   "matches": [],
+   "product": "Tahini - Raw"
+  },
+  "https://geni.us/evges": {
+   "brand": "Enzymedica",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€49.08",
+     "shop": "hranitelnidobavki.bg",
+     "size": "60 capsules",
+     "title": "Enzymedica, VeggieGest, 60 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/enzymedica-veggiegest-60-caps/"
+    }
+   ],
+   "product": "VeggieGest"
+  },
+  "https://geni.us/ewp6p": {
+   "brand": "Eden Foods",
+   "matches": [],
+   "product": "Wasabi Powder"
+  },
+  "https://geni.us/fddfp": {
+   "brand": "Wilderness Poets",
+   "matches": [],
+   "product": "Pitaya - Dragonfruit - Powder"
+  },
+  "https://geni.us/fflh": {
+   "brand": "Functional Formularies",
+   "matches": [],
+   "product": "Liquid Hope"
+  },
+  "https://geni.us/fgip": {
+   "brand": "FlexiKold",
+   "matches": [],
+   "product": "Cold Pack - Reusable"
+  },
+  "https://geni.us/fhto16": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Fennel Tea"
+  },
+  "https://geni.us/frfs10": {
+   "brand": "St. Dalfour",
+   "matches": [],
+   "product": "Royal Fig Conserves"
+  },
+  "https://geni.us/fsht": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Fenugreek Tea"
+  },
+  "https://geni.us/fsktc": {
+   "brand": "Madras Collections",
+   "matches": [],
+   "product": "Flour Sack Dish Towels"
+  },
+  "https://geni.us/ftbit": {
+   "brand": "For The Biome",
+   "matches": [],
+   "product": "Immune Therapy"
+  },
+  "https://geni.us/ftlbs": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Broccoli Sprout Seeds"
+  },
+  "https://geni.us/gbcpr": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Cake Pan - Round"
+  },
+  "https://geni.us/gblp": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Cake Loaf Pan - Ceramic"
+  },
+  "https://geni.us/gbp8oz": {
+   "brand": "Gefen",
+   "matches": [],
+   "product": "Baking Powder"
+  },
+  "https://geni.us/gbrcp": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Cake Pan - Ceramic"
+  },
+  "https://geni.us/gcsbt": {
+   "brand": "Unger",
+   "matches": [],
+   "product": "Corner Scrubber"
+  },
+  "https://geni.us/gcsp": {
+   "brand": "HQOExpress",
+   "matches": [],
+   "product": "Cardamom - Ground"
+  },
+  "https://geni.us/gfcbc": {
+   "brand": "Cauli Crunch",
+   "matches": [],
+   "product": "Cauliflower Breadcrumbs"
+  },
+  "https://geni.us/gfce": {
+   "brand": "Jovial",
+   "matches": [],
+   "product": "Pasta Cassava Elbows"
+  },
+  "https://geni.us/gfcfp": {
+   "brand": "Jovial",
+   "matches": [],
+   "product": "Pasta Cassava Fusilli"
+  },
+  "https://geni.us/gfcpr": {
+   "brand": "Jovial",
+   "matches": [],
+   "product": "Pasta Cassava Penne"
+  },
+  "https://geni.us/gfcs": {
+   "brand": "Jovial",
+   "matches": [],
+   "product": "Pasta Cassava Spaghetti"
+  },
+  "https://geni.us/gfobrp": {
+   "brand": "Tinkyada",
+   "matches": [],
+   "product": "Brown Rice Pasta - Spirals"
+  },
+  "https://geni.us/gfptof": {
+   "brand": "Gluten Free Prairie",
+   "matches": [],
+   "product": "Oat Flour - Gluten Free"
+  },
+  "https://geni.us/gg6drs": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Strainer - 6 Inch"
+  },
+  "https://geni.us/gg6pmc": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Measuring Cups"
+  },
+  "https://geni.us/gg8drs": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Strainer - Juice or Tea"
+  },
+  "https://geni.us/ggbs": {
+   "brand": "OXO",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€9.11",
+     "shop": "formadore.bg",
+     "size": "2 pcs",
+     "title": "Четки за труднодостъпни места Good Grips 2 бр.",
+     "url": "https://formadore.bg/oxo-chetki-za-trudnodostapni-mesta-good-grips-2-br%2C46721"
+    }
+   ],
+   "product": "Deep Clean Scrub Brush Set"
+  },
+  "https://geni.us/ggcics": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Ice Cream Scoop"
+  },
+  "https://geni.us/ggegg": {
+   "brand": "OXO",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€13.67",
+     "shop": "formadore.bg",
+     "size": "1 pc (18.5 cm)",
+     "title": "Ренде за чесън и джинджифил Good Grips",
+     "url": "https://formadore.bg/oxo-rende-za-chesan-i-dzhindzhifil-good-grips%2C102071"
+    }
+   ],
+   "product": "Ginger Grater"
+  },
+  "https://geni.us/ggets": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Long Tile Scrubber Brush"
+  },
+  "https://geni.us/gghdgp": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Garlic Press"
+  },
+  "https://geni.us/ggjpp": {
+   "brand": "OXO",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€9.11",
+     "shop": "formadore.bg",
+     "size": "1 pc",
+     "title": "Белечка за жулиени Good Grips",
+     "url": "https://formadore.bg/oxo-belechka-za-zhulieni-good-grips%2C46706"
+    }
+   ],
+   "product": "Y-Peeler"
+  },
+  "https://geni.us/ggsss": {
+   "brand": "OXO",
+   "matches": [],
+   "product": "Stainless Steal Squeegee"
+  },
+  "https://geni.us/gl12cmp": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Muffin Pan - Ceramic"
+  },
+  "https://geni.us/gl12pc": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Ceramic Cookware Set"
+  },
+  "https://geni.us/gl16pc": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Cookware Pots and Pans Set"
+  },
+  "https://geni.us/glcs": {
+   "brand": "GreenLife",
+   "matches": [],
+   "product": "Baking Sheet - Ceramic"
+  },
+  "https://geni.us/gppbp": {
+   "brand": "Al Dente",
+   "matches": [],
+   "product": "Green Pea Plus Wild Garlic pasta"
+  },
+  "https://geni.us/gstwtk": {
+   "brand": "Café Brew Collection",
+   "matches": [],
+   "product": "Glass Whistling Tea Kettle"
+  },
+  "https://geni.us/hasgh": {
+   "brand": "Herbal Answers",
+   "matches": [],
+   "product": "Aloe Skin Gel"
+  },
+  "https://geni.us/hodlvt": {
+   "brand": "Garden of the Andes",
+   "matches": [],
+   "product": "Lemon Verbena Tea"
+  },
+  "https://geni.us/hpmgo": {
+   "brand": "Herb Pharm",
+   "matches": [],
+   "product": "Mullein Garlic Ear Drops"
+  },
+  "https://geni.us/hpses": {
+   "brand": "Enzymedica",
+   "matches": [],
+   "product": "SerraGold Serrapeptase"
+  },
+  "https://geni.us/hptsfa": {
+   "brand": "Amazon Basics",
+   "matches": [],
+   "product": "Peroxide"
+  },
+  "https://geni.us/hswm": {
+   "brand": "Euro Cuisine",
+   "matches": [],
+   "product": "Heart Shaped Waffle Maker"
+  },
+  "https://geni.us/htto24": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Horsetail Tea"
+  },
+  "https://geni.us/icsg": {
+   "brand": "Whole Housewares",
+   "matches": [],
+   "product": "Tulip Sundae Cups"
+  },
+  "https://geni.us/ighap": {
+   "brand": "IQAir",
+   "matches": [],
+   "product": "IQ Air"
+  },
+  "https://geni.us/ip7n1": {
+   "brand": "Instant Pot",
+   "matches": [],
+   "product": "Instant Pot"
+  },
+  "https://geni.us/iq3n1": {
+   "brand": "IQAir",
+   "matches": [],
+   "product": "IQ Air Filter Bundle"
+  },
+  "https://geni.us/iqamg": {
+   "brand": "IQAir",
+   "matches": [],
+   "product": "IQ Air - Multigas"
+  },
+  "https://geni.us/iqap": {
+   "brand": "IQAir",
+   "matches": [],
+   "product": "IQ Air - Pre-filter"
+  },
+  "https://geni.us/jbrwmcb": {
+   "brand": "John Boos",
+   "matches": [],
+   "product": "Maple Wood Cutting Board"
+  },
+  "https://geni.us/jogfb": {
+   "brand": "Jovial",
+   "matches": [],
+   "product": "Brown Rice Lasagna"
+  },
+  "https://geni.us/jss4": {
+   "brand": "Cerficer",
+   "matches": [],
+   "product": "Ceramic Soup Spoons"
+  },
+  "https://geni.us/kac45q": {
+   "brand": "KitchenAid",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€480.00",
+     "shop": "kitchenshop.bg",
+     "size": "4.3 L bowl",
+     "title": "Миксер с купа 4.3 л, Classic, White - KitchenAid",
+     "url": "https://www.kitchenshop.bg/mikser-classic-43l-cvyat-white-kitchenaid"
+    }
+   ],
+   "product": "KitchenAid K45SSWH"
+  },
+  "https://geni.us/kagfaf": {
+   "brand": "King Arthur",
+   "matches": [],
+   "product": "Almond Flour"
+  },
+  "https://geni.us/kcss": {
+   "brand": "Kitchen Crop",
+   "matches": [],
+   "product": "Sprout Trays"
+  },
+  "https://geni.us/kkgtp": {
+   "brand": "Kitchen Kite",
+   "matches": [],
+   "product": "Glass Teapot"
+  },
+  "https://geni.us/km5gdbs6": {
+   "brand": "KMwares",
+   "matches": [],
+   "product": "Footed Tulip Cups"
+  },
+  "https://geni.us/kmgeo": {
+   "brand": "Herb Pharm",
+   "matches": [],
+   "product": "Kids Ear Drops"
+  },
+  "https://geni.us/koruhb": {
+   "brand": "Kevala",
+   "matches": [],
+   "product": "Raw Honey Bear"
+  },
+  "https://geni.us/krcdr": {
+   "brand": "Natural Delights",
+   "matches": [],
+   "product": "Coconut Medjool Date Rolls"
+  },
+  "https://geni.us/ktsmm": {
+   "brand": "Rainbow Heirloom Seed Co",
+   "matches": [],
+   "product": "Kale Trio Sprouting Mix"
+  },
+  "https://geni.us/kvbppn": {
+   "brand": "Kiva",
+   "matches": [],
+   "product": "Vanilla Bean Powder"
+  },
+  "https://geni.us/lbcpfnb": {
+   "brand": "Larabar",
+   "matches": [],
+   "product": "LaraBar - Cherry"
+  },
+  "https://geni.us/lbklp": {
+   "brand": "Larabar",
+   "matches": [],
+   "product": "LaraBar - Key Lime"
+  },
+  "https://geni.us/lbrlg": {
+   "brand": "Lundberg",
+   "matches": [],
+   "product": "Brown Rice - Long Grain"
+  },
+  "https://geni.us/lbrsg": {
+   "brand": "Lundberg",
+   "matches": [],
+   "product": "Brown Rice - Short Grain"
+  },
+  "https://geni.us/lehp": {
+   "brand": "Vaaghanm",
+   "matches": [],
+   "product": "Heating Pad"
+  },
+  "https://geni.us/lenmm": {
+   "brand": "Life Extension",
+   "matches": [],
+   "product": "Neuro-Mag"
+  },
+  "https://geni.us/llast": {
+   "brand": "Living Libations",
+   "matches": [],
+   "product": "LL - Acne Treatment"
+  },
+  "https://geni.us/llco": {
+   "brand": "Kuhn Rikon",
+   "matches": [],
+   "product": "Can Opener"
+  },
+  "https://geni.us/llofft": {
+   "brand": "Living Libations",
+   "matches": [],
+   "product": "LL - Toothpaste"
+  },
+  "https://geni.us/llohgd": {
+   "brand": "Living Libations",
+   "matches": [],
+   "product": "LL- Gum Drops"
+  },
+  "https://geni.us/llonet": {
+   "brand": "Living Libations",
+   "matches": [],
+   "product": "LL - Enamelizer"
+  },
+  "https://geni.us/lloohgg": {
+   "brand": "Living Libations",
+   "matches": [],
+   "product": "LL - Healthy Gums"
+  },
+  "https://geni.us/lloyts": {
+   "brand": "Living Libations",
+   "matches": [],
+   "product": "LL - Tooth Serum"
+  },
+  "https://geni.us/loajb": {
+   "brand": "Lakewood",
+   "matches": [],
+   "product": "Apple Juice"
+  },
+  "https://geni.us/loms": {
+   "brand": "Lauricidin",
+   "matches": [],
+   "product": "Lauricidin Monolaurin"
+  },
+  "https://geni.us/lropso": {
+   "brand": "Leven Rose",
+   "matches": [],
+   "product": "Pomegranate Seed Oil"
+  },
+  "https://geni.us/malap": {
+   "brand": "Molekule",
+   "matches": [],
+   "product": "Molekule Air"
+  },
+  "https://geni.us/mapap": {
+   "brand": "Molekule",
+   "matches": [],
+   "product": "Molekule Air Pro"
+  },
+  "https://geni.us/mcbcv": {
+   "brand": "Miele",
+   "matches": [],
+   "product": "Bagged Canister Vacuum"
+  },
+  "https://geni.us/mcsbwm": {
+   "brand": "Barred Woods",
+   "matches": [],
+   "product": "Maple Cinnamon Sugar"
+  },
+  "https://geni.us/mcsvk": {
+   "brand": "Maine Coast Sea Vegetables",
+   "matches": [],
+   "product": "Kelp Granules"
+  },
+  "https://geni.us/mctp": {
+   "brand": "MORA",
+   "matches": [],
+   "product": "Porcelain Tart Pan"
+  },
+  "https://geni.us/mgna3d": {
+   "brand": "Miele",
+   "matches": [],
+   "product": "Air Clean Miele Vacuum Filter"
+  },
+  "https://geni.us/mhccc": {
+   "brand": "Maxine's Heavenly",
+   "matches": [],
+   "product": "Cookies - Cinnamon"
+  },
+  "https://geni.us/mhmdfs": {
+   "brand": "Mavuno Harvest",
+   "matches": [],
+   "product": "Mango"
+  },
+  "https://geni.us/mhshp": {
+   "brand": "Manitoba Harvest",
+   "matches": [],
+   "product": "Hemp Seeds"
+  },
+  "https://geni.us/minoda": {
+   "brand": "Made in Nature",
+   "matches": [],
+   "product": "Apricots"
+  },
+  "https://geni.us/mopfr": {
+   "brand": "Molekule",
+   "matches": [],
+   "product": "Molekule Air Filter - White"
+  },
+  "https://geni.us/mouam": {
+   "brand": "Mooala",
+   "matches": [],
+   "product": "Almond Milk - Unsweetened"
+  },
+  "https://geni.us/mpacap": {
+   "brand": "Molekule",
+   "matches": [],
+   "product": "Molekule Air Pro Filter"
+  },
+  "https://geni.us/mrcw": {
+   "brand": "Zojirushi",
+   "matches": [],
+   "product": "Rice Cooker"
+  },
+  "https://geni.us/mspcls": {
+   "brand": "Dr. Bronner's",
+   "matches": [],
+   "product": "Kids Soap - Liquid"
+  },
+  "https://geni.us/msscs": {
+   "brand": "Nova Maple Syrup",
+   "matches": [],
+   "product": "Maple Sugar Pebbles"
+  },
+  "https://geni.us/mttcv": {
+   "brand": "Miele",
+   "matches": [],
+   "product": "Canister Vacuum"
+  },
+  "https://geni.us/nak250": {
+   "brand": "Solgar",
+   "matches": [],
+   "product": "Kelp Tablets"
+  },
+  "https://geni.us/nbupb": {
+   "brand": "NutriBullet",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€124.99",
+     "shop": "techmart.bg",
+     "size": "1200 W, 0.9 L cup + extra cup",
+     "title": "Блендер Nutribullet NB1206DGCC",
+     "url": "https://techmart.bg/blender-nutribullet-nb1206dgcc"
+    }
+   ],
+   "product": "Nutribullet"
+  },
+  "https://geni.us/ncoe": {
+   "brand": "Nutiva",
+   "matches": [],
+   "product": "Coconut Oil"
+  },
+  "https://geni.us/ndff": {
+   "brand": "Yonanas",
+   "matches": [],
+   "product": "Soft Serve Dessert Maker"
+  },
+  "https://geni.us/nfocm": {
+   "brand": "Native Forest",
+   "matches": [],
+   "product": "Coconut Milk"
+  },
+  "https://geni.us/nhmss": {
+   "brand": "Nate's",
+   "matches": [],
+   "product": "Honey Mini Packets"
+  },
+  "https://geni.us/njsas": {
+   "brand": "Nature Jim's Sprouts",
+   "matches": [],
+   "product": "Alfalfa Sprout Seeds"
+  },
+  "https://geni.us/nlm1000": {
+   "brand": "Nature's Life",
+   "matches": [],
+   "product": "Monolaurin"
+  },
+  "https://geni.us/nms24oz": {
+   "brand": "Nova Maple Syrup",
+   "matches": [],
+   "product": "Maple Sugar"
+  },
+  "https://geni.us/nnofdp": {
+   "brand": "Natierra",
+   "matches": [],
+   "product": "Pineapple - Freeze Dried"
+  },
+  "https://geni.us/nnspu": {
+   "brand": "Norpro",
+   "matches": [],
+   "product": "Natural Sponges Pop-Up"
+  },
+  "https://geni.us/nobt": {
+   "brand": "Elanen Naturals",
+   "matches": [],
+   "product": "Breathe Tea"
+  },
+  "https://geni.us/nolfco": {
+   "brand": "Nutiva",
+   "matches": [],
+   "product": "Liquid Coconut Oil"
+  },
+  "https://geni.us/nomhs": {
+   "brand": "Navitas Organics",
+   "matches": [],
+   "product": "Mulberries"
+  },
+  "https://geni.us/nopb": {
+   "brand": "Westbrae Natural",
+   "matches": [],
+   "product": "Pinto Beans"
+  },
+  "https://geni.us/nopruh": {
+   "brand": "Nate's",
+   "matches": [],
+   "product": "Raw Honey"
+  },
+  "https://geni.us/npcsf": {
+   "brand": "Ninja",
+   "matches": [],
+   "product": "Ninja"
+  },
+  "https://geni.us/npnspu": {
+   "brand": "Norpro",
+   "matches": [],
+   "product": "Sponges - Pop-up"
+  },
+  "https://geni.us/nss12c": {
+   "brand": "AIDEA",
+   "matches": [],
+   "product": "Sponges - Natural"
+  },
+  "https://geni.us/oajfp": {
+   "brand": "Lakewood",
+   "matches": [],
+   "product": "Aloe Juice"
+  },
+  "https://geni.us/ob64oz": {
+   "brand": "Omega",
+   "matches": [],
+   "product": "Omega Blender"
+  },
+  "https://geni.us/obrf10lb": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Brown Rice Flour"
+  },
+  "https://geni.us/obrgl": {
+   "brand": "Eden Foods",
+   "matches": [],
+   "product": "Organic Brown Rice & Green Lentils"
+  },
+  "https://geni.us/ococt": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Calm Tea"
+  },
+  "https://geni.us/ocpp": {
+   "brand": "Starwest Botanicals",
+   "matches": [],
+   "product": "Cayenne Pepper Powder"
+  },
+  "https://geni.us/ocscp": {
+   "brand": "Navitas Organics",
+   "matches": [],
+   "product": "Chia Seeds"
+  },
+  "https://geni.us/odtpp": {
+   "brand": "Essential Oxygen",
+   "matches": [],
+   "product": "Tooth Polish"
+  },
+  "https://geni.us/oeft": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Elder Flower Tea"
+  },
+  "https://geni.us/oepet": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Echinacea Plus Elderberry Tea"
+  },
+  "https://geni.us/oetb24": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Elderberries Tea"
+  },
+  "https://geni.us/ofgl": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "French Green Lentils"
+  },
+  "https://geni.us/ogcpgf": {
+   "brand": "HQOExpress",
+   "matches": [],
+   "product": "Cinnamon - Ground"
+  },
+  "https://geni.us/ogfbrv": {
+   "brand": "Tinkyada",
+   "matches": [],
+   "product": "Brown Rice Pasta - Variety"
+  },
+  "https://geni.us/ogfs": {
+   "brand": "NOW Foods",
+   "matches": [],
+   "product": "Flax Seeds"
+  },
+  "https://geni.us/ogfs15": {
+   "brand": "Viva Naturals",
+   "matches": [],
+   "product": "Flaxseed - Ground"
+  },
+  "https://geni.us/ogl2": {
+   "brand": "Yupik",
+   "matches": [],
+   "product": "Organic Green Lentils"
+  },
+  "https://geni.us/ogn12p": {
+   "brand": "O Food",
+   "matches": [],
+   "product": "Sweet Potato Glass Noodle"
+  },
+  "https://geni.us/ohht": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Hibiscus Tea"
+  },
+  "https://geni.us/ohimp": {
+   "brand": "Edward & Sons",
+   "matches": [],
+   "product": "Instant Mashed Potatoes - Flakes"
+  },
+  "https://geni.us/ohm3lb": {
+   "brand": "Anthony's",
+   "matches": [],
+   "product": "Millet - Organic Hulled"
+  },
+  "https://geni.us/ohpft": {
+   "brand": "Alvita",
+   "matches": [],
+   "product": "Passionflower Tea"
+  },
+  "https://geni.us/ohps32": {
+   "brand": "Wilderness Poets",
+   "matches": [],
+   "product": "Pumpkin Seeds"
+  },
+  "https://geni.us/ohss": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Sesame Seeds - Hulled"
+  },
+  "https://geni.us/ohss2lb": {
+   "brand": "Terrasoul Superfoods",
+   "matches": [],
+   "product": "Sesame Seeds - Hulled"
+  },
+  "https://geni.us/olwsb": {
+   "brand": "OrganiHaus",
+   "matches": [],
+   "product": "Blanket Basket - Grey"
+  },
+  "https://geni.us/ombrr": {
+   "brand": "Lotus Foods",
+   "matches": [],
+   "product": "Brown Rice Ramen"
+  },
+  "https://geni.us/omc1lb": {
+   "brand": "Frost Ridge Maple Farm",
+   "matches": [],
+   "product": "Maple Cream"
+  },
+  "https://geni.us/omd5lb": {
+   "brand": "Anna and Sarah",
+   "matches": [],
+   "product": "Whole Medjool Dates"
+  },
+  "https://geni.us/ommht": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Mother's Milk Tea"
+  },
+  "https://geni.us/omsm": {
+   "brand": "GS Plant Foods",
+   "matches": [],
+   "product": "Sprout Minerals"
+  },
+  "https://geni.us/omssc": {
+   "brand": "YoRo Naturals",
+   "matches": [],
+   "product": "Manuka Cream"
+  },
+  "https://geni.us/onlt100": {
+   "brand": "FGO",
+   "matches": [],
+   "product": "Nettle Leaf Tea"
+  },
+  "https://geni.us/onmpcf": {
+   "brand": "Otto's Naturals",
+   "matches": [],
+   "product": "Cassava Flour"
+  },
+  "https://geni.us/oomc": {
+   "brand": "HQOExpress",
+   "matches": [],
+   "product": "Oregano Medium Cut"
+  },
+  "https://geni.us/oosnp": {
+   "brand": "ONE Organic",
+   "matches": [],
+   "product": "Nori Sheets"
+  },
+  "https://geni.us/opcfj": {
+   "brand": "Native Forest",
+   "matches": [],
+   "product": "Papaya Chunks"
+  },
+  "https://geni.us/opdbo": {
+   "brand": "Natural Zing",
+   "matches": [],
+   "product": "Olives - Raw"
+  },
+  "https://geni.us/opspp": {
+   "brand": "Sprout Living",
+   "matches": [],
+   "product": "Pumpkin Seed Protein"
+  },
+  "https://geni.us/oqbr8": {
+   "brand": "Seeds of Change",
+   "matches": [],
+   "product": "Quinoa plus Brown Rice"
+  },
+  "https://geni.us/orbw": {
+   "brand": "Lindsay",
+   "matches": [],
+   "product": "Olives - Natural"
+  },
+  "https://geni.us/orcp": {
+   "brand": "HQOExpress",
+   "matches": [],
+   "product": "Organic Red Chili Pepper"
+  },
+  "https://geni.us/ordr": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Dandelion Root Tea"
+  },
+  "https://geni.us/orhh": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Rose Hips Tea"
+  },
+  "https://geni.us/orht": {
+   "brand": "Alvita",
+   "matches": [],
+   "product": "Rosemary Tea"
+  },
+  "https://geni.us/orjp": {
+   "brand": "Micro Ingredients",
+   "matches": [],
+   "product": "Raspberry Powder"
+  },
+  "https://geni.us/orlt": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Raspberry Leaf"
+  },
+  "https://geni.us/orpk": {
+   "brand": "Braga Organic Farms",
+   "matches": [],
+   "product": "Pistachios"
+  },
+  "https://geni.us/orss8": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Radish Sprout Seeds"
+  },
+  "https://geni.us/osdtss": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Sun-Dried Tomatoes with Salt"
+  },
+  "https://geni.us/ospp15": {
+   "brand": "Farmer's Market",
+   "matches": [],
+   "product": "Sweet Potato Puree"
+  },
+  "https://geni.us/osqf": {
+   "brand": "Suncore Foods",
+   "matches": [],
+   "product": "Quinoa Flakes"
+  },
+  "https://geni.us/osrrp": {
+   "brand": "Tanisa Organic",
+   "matches": [],
+   "product": "Rice Paper"
+  },
+  "https://geni.us/osrtb": {
+   "brand": "Celebration Herbals",
+   "matches": [],
+   "product": "Sarsaparilla Tea"
+  },
+  "https://geni.us/ossp": {
+   "brand": "Solely",
+   "matches": [],
+   "product": "Dried Spaghetti Squash"
+  },
+  "https://geni.us/osss": {
+   "brand": "Coyuchi",
+   "matches": [],
+   "product": "Sateen Sheet Set - Twin Size"
+  },
+  "https://geni.us/ouhss": {
+   "brand": "Terrasoul Superfoods",
+   "matches": [],
+   "product": "Sesame Seeds - Unhulled"
+  },
+  "https://geni.us/oupbr": {
+   "brand": "Edward & Sons",
+   "matches": [],
+   "product": "Rice Crackers - Plain"
+  },
+  "https://geni.us/owdgk": {
+   "brand": "Organic Way",
+   "matches": [],
+   "product": "Gotu Kola Tea"
+  },
+  "https://geni.us/owprc": {
+   "brand": "Gefen",
+   "matches": [],
+   "product": "Chestnuts"
+  },
+  "https://geni.us/owqprq": {
+   "brand": "Cereausly",
+   "matches": [],
+   "product": "Quinoa"
+  },
+  "https://geni.us/owss": {
+   "brand": "Jiva Organics",
+   "matches": [],
+   "product": "White Sesame Seeds"
+  },
+  "https://geni.us/owws": {
+   "brand": "Eddingtons",
+   "matches": [],
+   "product": "Olive Wood Wide Spatula"
+  },
+  "https://geni.us/pbpsdg": {
+   "brand": "Enzymedica",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€107.88",
+     "shop": "hranitelnidobavki.bg",
+     "size": "120 capsules",
+     "title": "Enzymedica, Pro-Bio, 120 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/enzymedica-pro-bio-120-caps/"
+    }
+   ],
+   "product": "Pro-Bio Probiotic"
+  },
+  "https://geni.us/pcdss": {
+   "brand": "Patelai",
+   "matches": [],
+   "product": "Dessert Decorating Syringe"
+  },
+  "https://geni.us/pcmbs": {
+   "brand": "Dr. Bronner's",
+   "matches": [],
+   "product": "Kids Soap - Bar"
+  },
+  "https://geni.us/pcsscr": {
+   "brand": "PriorityChef",
+   "matches": [],
+   "product": "Cooling Rack"
+  },
+  "https://geni.us/peala": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€89.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "60 capsules",
+     "title": "Pure Encapsulations, Alpha Lipoic Acid 600 mg, 60 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-alpha-lipoic-acid-600-mg-60-capsules/"
+    }
+   ],
+   "product": "Alpha Lipoic Acid"
+  },
+  "https://geni.us/peb12f": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "B12 Folate"
+  },
+  "https://geni.us/pec500": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "Chromium Picolinate"
+  },
+  "https://geni.us/pecm": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "Calcium Magnesium"
+  },
+  "https://geni.us/pecoq": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€83.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "60 capsules",
+     "title": "Pure Encapsulations, CoQ10 120 mg, 60 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-coq10-120-mg-60-capsules/"
+    }
+   ],
+   "product": "Coenzyme Q10"
+  },
+  "https://geni.us/pefmf": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "Methylfolate"
+  },
+  "https://geni.us/peip": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€63.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "250 g",
+     "title": "Pure Encapsulations, Inositol, 250 g",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-inositol-250-g/"
+    }
+   ],
+   "product": "Inositol"
+  },
+  "https://geni.us/pelg850": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€43.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "90 capsules",
+     "title": "Pure Encapsulations, L-Glutamine 850 mg, 90 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-l-glutamine-850-mg-90-caps/"
+    }
+   ],
+   "product": "L-Glutamine"
+  },
+  "https://geni.us/peltaas": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€62.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "90 capsules",
+     "title": "Pure Encapsulations, L-Tyrosine, 90 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-l-tyrosine-90-caps/"
+    }
+   ],
+   "product": "L-Tyrosine"
+  },
+  "https://geni.us/pem20mg": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "Melatonin 20mg"
+  },
+  "https://geni.us/pemb12": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "B12 Caps - Methylcobalamin"
+  },
+  "https://geni.us/pessa": {
+   "brand": "Pure Encapsulations",
+   "matches": [],
+   "product": "SAMe Capsules"
+  },
+  "https://geni.us/pez30": {
+   "brand": "Pure Encapsulations",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€83.00",
+     "shop": "hranitelnidobavki.bg",
+     "size": "180 capsules",
+     "title": "Pure Encapsulations, Zinc Picolinate 30 mg, 180 Capsules",
+     "url": "https://hranitelnidobavki.bg/p/pure-encapsulations-zinc-30-mg-180-caps/"
+    }
+   ],
+   "product": "Zinc - Capsule"
+  },
+  "https://geni.us/pfafms": {
+   "brand": "Anderson's Maple Syrup",
+   "matches": [],
+   "product": "Maple Syrup Athletic Fuel"
+  },
+  "https://geni.us/pfdbc": {
+   "brand": "Eclectic Institute",
+   "matches": [],
+   "product": "Bladderwrack"
+  },
+  "https://geni.us/pfomcc": {
+   "brand": "Parker's Farm",
+   "matches": [],
+   "product": "Maple Cotton Candy"
+  },
+  "https://geni.us/pmssl": {
+   "brand": "Nova Maple Syrup",
+   "matches": [],
+   "product": "Maple Candy"
+  },
+  "https://geni.us/poicd": {
+   "brand": "Prewett's",
+   "matches": [],
+   "product": "Chicory Root - Instant"
+  },
+  "https://geni.us/polwsb": {
+   "brand": "OrganiHaus",
+   "matches": [],
+   "product": "Blanket Basket - Pink"
+  },
+  "https://geni.us/pprmap": {
+   "brand": "Pure Planet",
+   "matches": [],
+   "product": "Red Marine Algae"
+  },
+  "https://geni.us/ppscm": {
+   "brand": "McCulloch",
+   "matches": [],
+   "product": "Portable Power Cleaner"
+  },
+  "https://geni.us/pqnmb": {
+   "brand": "Pro Quality Nut Milk Bag",
+   "matches": [],
+   "product": "Nut Milk Bag"
+  },
+  "https://geni.us/qpsb": {
+   "brand": "Lauchuh",
+   "matches": [],
+   "product": "Quarts Porcelain Serving Bowl"
+  },
+  "https://geni.us/rcgcfs": {
+   "brand": "Nouvelle Legende",
+   "matches": [],
+   "product": "Towels - Cotton Flour Sack"
+  },
+  "https://geni.us/rhwb100": {
+   "brand": "Peterpan",
+   "matches": [],
+   "product": "Hot Water Bottle - Red"
+  },
+  "https://geni.us/ricc1qt": {
+   "brand": "Tovolo",
+   "matches": [],
+   "product": "Ice Cream Tub"
+  },
+  "https://geni.us/rmlm": {
+   "brand": "Real Mushrooms",
+   "matches": [],
+   "product": "Lions Mane"
+  },
+  "https://geni.us/rpbk": {
+   "brand": "Garden of Life",
+   "matches": [],
+   "product": "Kids Probiotic"
+  },
+  "https://geni.us/rrfs10": {
+   "brand": "St. Dalfour",
+   "matches": [],
+   "product": "Red Raspberry Conserves"
+  },
+  "https://geni.us/rrssm": {
+   "brand": "Rainbow Heirloom Seed Co",
+   "matches": [],
+   "product": "Rainbow Radish Sprouting Seeds"
+  },
+  "https://geni.us/rsg12": {
+   "brand": "Ruckae",
+   "matches": [],
+   "product": "Shot Glasses"
+  },
+  "https://geni.us/rsncs": {
+   "brand": "Supernatural",
+   "matches": [],
+   "product": "Sprinkles"
+  },
+  "https://geni.us/rtcp5": {
+   "brand": "Amazing Chiles & Spices",
+   "matches": [],
+   "product": "Red Thai Chili Peppers"
+  },
+  "https://geni.us/sbhs39": {
+   "brand": "Soeos",
+   "matches": [],
+   "product": "Black Himalayan Salt"
+  },
+  "https://geni.us/sbolf": {
+   "brand": "Starwest Botanicals",
+   "matches": [],
+   "product": "Linden Flower Tea"
+  },
+  "https://geni.us/sboym": {
+   "brand": "Starwest Botanicals",
+   "matches": [],
+   "product": "Mustard Powder - Bulk"
+  },
+  "https://geni.us/scbs": {
+   "brand": "Smirly",
+   "matches": [],
+   "product": "Bamboo Charcuterie Board"
+  },
+  "https://geni.us/scics": {
+   "brand": "Spring Chef",
+   "matches": [],
+   "product": "Chef Ice Cream Scoop"
+  },
+  "https://geni.us/scssms": {
+   "brand": "Spring Chef",
+   "matches": [],
+   "product": "Magnetic Measuring Spoons Set"
+  },
+  "https://geni.us/sdafs": {
+   "brand": "St. Dalfour",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€4.99",
+     "shop": "gladen.bg",
+     "size": "284 g",
+     "title": "St. Dalfour конфитюр от кайсии",
+     "url": "https://gladen.bg/product/st-dalfour-konfitiur-ot-kaisii"
+    }
+   ],
+   "product": "Apricot Conserves"
+  },
+  "https://geni.us/sdbc": {
+   "brand": "St. Dalfour",
+   "matches": [],
+   "product": "Black Cherry Conserves"
+  },
+  "https://geni.us/sfrdfc": {
+   "brand": "Suncore Foods",
+   "matches": [],
+   "product": "Pitaya - Dragonfruit - Chips"
+  },
+  "https://geni.us/sg5sp": {
+   "brand": "Silicium Laboratories",
+   "matches": [],
+   "product": "Silica - G5 Siliplant"
+  },
+  "https://geni.us/sgapc": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "All-Purpose Cleaner Biodegradable"
+  },
+  "https://geni.us/sgcld": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Concentrated Laundry Detergent"
+  },
+  "https://geni.us/sgcldfc": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Laundry Detergent - 2 Pack"
+  },
+  "https://geni.us/sgddp": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Dishwasher Detergent Packs"
+  },
+  "https://geni.us/sgdls": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Dish Soap - Seventh Generation"
+  },
+  "https://geni.us/sgfcdd": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Dishwasher Detergent"
+  },
+  "https://geni.us/sgfcddg": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Dishwasher Detergent Gel"
+  },
+  "https://geni.us/sghs": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Hand Soap - Seventh Generation Refill"
+  },
+  "https://geni.us/sglld": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Liquid Laundry Detergent"
+  },
+  "https://geni.us/sgmbl": {
+   "brand": "Superior Glass",
+   "matches": [],
+   "product": "Glass Bowls with Lids"
+  },
+  "https://geni.us/sgpncb": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Non Chlorine Bleach"
+  },
+  "https://geni.us/sgrpt": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Paper Towels - Seventh Generation"
+  },
+  "https://geni.us/sgtp": {
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "Bathroom Tissue"
+  },
+  "https://geni.us/shbrskn": {
+   "brand": "Sundhed",
+   "matches": [],
+   "product": "Himalayan Black Rock Salt"
+  },
+  "https://geni.us/smafc": {
+   "brand": "Simple Mills",
+   "matches": [],
+   "product": "Almond Flour Crackers"
+  },
+  "https://geni.us/smec": {
+   "brand": "Simple Mills",
+   "matches": [],
+   "product": "Everything Crackers"
+  },
+  "https://geni.us/smfmb": {
+   "brand": "Shady Maple Farm",
+   "matches": [],
+   "product": "Maple Butter"
+  },
+  "https://geni.us/sogms": {
+   "brand": "Simply Organic",
+   "matches": [],
+   "product": "Mustard Powder"
+  },
+  "https://geni.us/sowc": {
+   "brand": "Scanwood",
+   "matches": [],
+   "product": "Olive Wood Cooking"
+  },
+  "https://geni.us/spdfs": {
+   "brand": "Rind",
+   "matches": [],
+   "product": "Dried Fruit - Straw-Peary"
+  },
+  "https://geni.us/spfc": {
+   "brand": "HOMTOYOU",
+   "matches": [],
+   "product": "Microfiber Spray Mop"
+  },
+  "https://geni.us/sphs2": {
+   "brand": "Sherpa Pink",
+   "matches": [],
+   "product": "Himalayan Sea Salt"
+  },
+  "https://geni.us/ss2s": {
+   "brand": "Walfos",
+   "matches": [],
+   "product": "Silicone Spatula Set of 2"
+  },
+  "https://geni.us/ss3s": {
+   "brand": "Walfos",
+   "matches": [],
+   "product": "Silicone Spatulas Set of 3"
+  },
+  "https://geni.us/ss5s": {
+   "brand": "Walfos",
+   "matches": [],
+   "product": "Silicone Spatula Set"
+  },
+  "https://geni.us/ssejs": {
+   "brand": "Eurolux",
+   "matches": [],
+   "product": "Electric Citrus Juicer Squeezer"
+  },
+  "https://geni.us/ssis": {
+   "brand": "Sovereign Silver",
+   "matches": [],
+   "product": "Silver Hydrosol"
+  },
+  "https://geni.us/ssiscs": {
+   "brand": "Sovereign Silver",
+   "matches": [],
+   "product": "Silver Throat Spray"
+  },
+  "https://geni.us/sss8": {
+   "brand": "Juju Chan",
+   "matches": [],
+   "product": "Hair Spray - Fragrance Free"
+  },
+  "https://geni.us/sst2p": {
+   "brand": "Homend",
+   "matches": [],
+   "product": "Seed Sprouter Tray"
+  },
+  "https://geni.us/stkn": {
+   "brand": "Sea Tangle",
+   "matches": [],
+   "product": "Kelp Noodles"
+  },
+  "https://geni.us/stlcb": {
+   "brand": "Spread the Love",
+   "matches": [],
+   "product": "Cashew Butter"
+  },
+  "https://geni.us/tbrus": {
+   "brand": "Totally Bamboo",
+   "matches": [],
+   "product": "Bamboo Flatware"
+  },
+  "https://geni.us/tifbas": {
+   "brand": "That's it",
+   "matches": [],
+   "product": "Apple Plus Strawberry Bars"
+  },
+  "https://geni.us/tifbv": {
+   "brand": "That's it",
+   "matches": [],
+   "product": "Mini Fruit Bars"
+  },
+  "https://geni.us/tkcfc": {
+   "brand": "Rind Snacks",
+   "matches": [],
+   "product": "Dried Fruit - Tangy Kiwi"
+  },
+  "https://geni.us/tmbee": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Breathe Easy"
+  },
+  "https://geni.us/tmocl": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Chamomile with Lavender"
+  },
+  "https://geni.us/tmogat": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Ginger Aid Tea"
+  },
+  "https://geni.us/tmolbt": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Lemon Balm Tea"
+  },
+  "https://geni.us/tmolrt": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Licorice Tea"
+  },
+  "https://geni.us/tmot": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Turmeric Tea"
+  },
+  "https://geni.us/tmtoc": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Chamomile Tea"
+  },
+  "https://geni.us/tmtog": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Ginger Tea"
+  },
+  "https://geni.us/tmtohc": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Menstrual Cycle Support"
+  },
+  "https://geni.us/tmtonn": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Nighty Night Tea"
+  },
+  "https://geni.us/tmtop": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Peppermint Tea"
+  },
+  "https://geni.us/tmtos": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Spearmint Tea"
+  },
+  "https://geni.us/tmtotc": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Throat Coat Tea"
+  },
+  "https://geni.us/tmtyp": {
+   "brand": "Traditional Medicinals",
+   "matches": [],
+   "product": "Pau D Arco Tea"
+  },
+  "https://geni.us/tobrp": {
+   "brand": "Tinkyada",
+   "matches": [],
+   "product": "Brown Rice Pasta - Penne"
+  },
+  "https://geni.us/tobrpw": {
+   "brand": "Tanisa",
+   "matches": [],
+   "product": "Spring Roll Rice Paper"
+  },
+  "https://geni.us/tocqs": {
+   "brand": "Tissaj",
+   "matches": [],
+   "product": "Sheet Set - Queen Size"
+  },
+  "https://geni.us/ts10o": {
+   "brand": "Unpretentious Baker",
+   "matches": [],
+   "product": "Tapioca Starch"
+  },
+  "https://geni.us/tsfb": {
+   "brand": "Kate Naturals",
+   "matches": [],
+   "product": "Tapioca Starch Flour"
+  },
+  "https://geni.us/tskvtt": {
+   "brand": "Thermos",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€45.50",
+     "shop": "gorgona.bg",
+     "size": "470 ml",
+     "title": "Термос Thermos King Tumbler Mug",
+     "url": "https://gorgona.bg/produkti/termos-thermos-king-tumbler-mug"
+    }
+   ],
+   "product": "Thermos Tea"
+  },
+  "https://geni.us/tsoabp": {
+   "brand": "Terrasoul Superfoods",
+   "matches": [],
+   "product": "Amla Powder"
+  },
+  "https://geni.us/tsocf": {
+   "brand": "Terrasoul Superfoods",
+   "matches": [],
+   "product": "Coconut - Shredded"
+  },
+  "https://geni.us/tsohss": {
+   "brand": "Terrasoul Superfoods",
+   "matches": [],
+   "product": "Sunflower Seeds"
+  },
+  "https://geni.us/ttgs": {
+   "brand": "Tekola",
+   "matches": [],
+   "product": "Clothing Steamer"
+  },
+  "https://geni.us/ttslh": {
+   "brand": "Jehonn",
+   "matches": [],
+   "product": "Tub and Tile Scrubber"
+  },
+  "https://geni.us/ubsps": {
+   "brand": "Unpretentious Baker",
+   "matches": [],
+   "product": "Baking Soda"
+  },
+  "https://geni.us/unsab": {
+   "brand": "Spread the Love",
+   "matches": [],
+   "product": "Almond Butter Spread"
+  },
+  "https://geni.us/upbpr": {
+   "brand": "HIWARE",
+   "matches": [],
+   "product": "Parchment Baking Sheets"
+  },
+  "https://geni.us/v5htpc": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€55.26",
+     "shop": "prirodnik.com",
+     "size": "60 capsules",
+     "title": "Растителен 5-ХТФ, 60 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B2%D0%B5%D0%B3%D0%B0%D0%BD-5-%D1%85%D1%82%D1%84-60-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8"
+    }
+   ],
+   "product": "5-HTP"
+  },
+  "https://geni.us/v5mthfc": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€61.35",
+     "shop": "prirodnik.com",
+     "size": "60 capsules",
+     "title": "5-МТХФ, 60 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/5-%D0%BC%D1%82%D1%85%D1%84-60-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8"
+    }
+   ],
+   "product": "5-MTHF"
+  },
+  "https://geni.us/vabc120": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€65.24",
+     "shop": "prirodnik.com",
+     "size": "120 capsules",
+     "title": "Адапто Б-комплекс, 120 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B0%D0%B4%D0%B0%D0%BF%D1%82%D0%BE-%D0%B1-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81-120-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8-vimergy%C2%AE"
+    }
+   ],
+   "product": "Adapto B-Complex"
+  },
+  "https://geni.us/vadrk": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "All-Day Resilience Kit"
+  },
+  "https://geni.us/vbbrk": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Brain Body Rescue Kit"
+  },
+  "https://geni.us/vbe120": {
+   "brand": "Vitanica",
+   "matches": [],
+   "product": "Butterbur"
+  },
+  "https://geni.us/vbgjc": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€47.49",
+     "shop": "prirodnik.com",
+     "size": "240 capsules",
+     "title": "Сок от органична ечемичена трева на прах, 240 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%B5%D1%87%D0%B5%D0%BC%D0%B8%D1%87%D0%BD%D0%B0-%D1%82%D1%80%D0%B5%D0%B2%D0%B0-%D0%BD%D0%B0-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8-240%D0%BA"
+    }
+   ],
+   "product": "Barley Grass Juice - Capsules"
+  },
+  "https://geni.us/vbgjp": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€44.90",
+     "shop": "prirodnik.com",
+     "size": "120 гр",
+     "title": "Сок от органична ечемичена трева на прах, 120 гр, Vimergy®",
+     "url": "https://prirodnik.com/products/%D1%81%D0%BE%D0%BA-%D0%BE%D1%82-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D0%B5%D1%87%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D0%BD%D0%B0-%D1%82%D1%80%D0%B5%D0%B2%D0%B0-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-120-%D0%B3%D1%80-vimergy%C2%AE"
+    }
+   ],
+   "product": "Barley Grass Juice Powder"
+  },
+  "https://geni.us/vbppg": {
+   "brand": "Native Vanilla",
+   "matches": [],
+   "product": "Vanilla Powder"
+  },
+  "https://geni.us/vccs": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€35.79",
+     "shop": "prirodnik.com",
+     "size": "90 capsules",
+     "title": "Органична чага, екстракт, 90 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D1%87%D0%B0%D0%B3%D0%B0-90-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8"
+    }
+   ],
+   "product": "Chaga Capsules"
+  },
+  "https://geni.us/vcfnaa": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€28.11",
+     "shop": "prirodnik.com",
+     "size": "60 capsules",
+     "title": "Celeryforce®, 60 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/celeryforce%C2%AE-60%D0%BA"
+    }
+   ],
+   "product": "Celeryforce"
+  },
+  "https://geni.us/vcm125": {
+   "brand": "Off The Eaten Path",
+   "matches": [],
+   "product": "Veggie Crisps"
+  },
+  "https://geni.us/vcrkc": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Collagen Replenish Kit"
+  },
+  "https://geni.us/vcts1000": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€47.54",
+     "shop": "prirodnik.com",
+     "size": "90 capsules",
+     "title": "Куркумин с Куркума, 90 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BA%D1%83%D1%80%D0%BA%D1%83%D0%BC%D0%B8%D0%BD-%D1%81-%D0%BA%D1%83%D1%80%D0%BA%D1%83%D0%BC%D0%B0-90%D0%BA"
+    }
+   ],
+   "product": "Curcumin"
+  },
+  "https://geni.us/vdmts": {
+   "brand": "Vitamix",
+   "matches": [],
+   "product": "Vitamix"
+  },
+  "https://geni.us/vdnik": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Day Night Immunity Kit"
+  },
+  "https://geni.us/vepa": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€61.05",
+     "shop": "prirodnik.com",
+     "size": "90 capsules",
+     "title": "Веган Омега 3 (ЕПК и ДХК), 90 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B2%D0%B5%D0%B3%D0%B0%D0%BD-%D0%B5%D0%BF%D0%BA-%D0%B4%D1%85%D0%BA-90%D0%BA"
+    }
+   ],
+   "product": "Omega EPA/DHA"
+  },
+  "https://geni.us/vfgpb": {
+   "brand": "Viski",
+   "matches": [],
+   "product": "Glass Punch Bowl"
+  },
+  "https://geni.us/vgba": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.01",
+     "shop": "prirodnik.com",
+     "size": "60 capsules",
+     "title": "Gaba, 60 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B3%D0%B0%D0%B1%D0%B0-60%D0%BA"
+    }
+   ],
+   "product": "GABA"
+  },
+  "https://geni.us/vgld": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€41.72",
+     "shop": "prirodnik.com",
+     "size": "60 capsules",
+     "title": "Глутатион, 60 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B3%D0%BB%D1%83%D1%82%D0%B0%D1%82%D0%B8%D0%BE%D0%BD-60%D0%BA"
+    }
+   ],
+   "product": "Glutathione"
+  },
+  "https://geni.us/vglp1": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Digestive Kit"
+  },
+  "https://geni.us/vkb12": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€72.53",
+     "shop": "prirodnik.com",
+     "size": "55 мл",
+     "title": "Детски витамин Б12, течен, 55 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8-%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD-%D0%B112-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-55-%D0%BC%D0%BB-vimergy%C2%AE"
+    }
+   ],
+   "product": "Kids B12"
+  },
+  "https://geni.us/vkolzs": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€34.46",
+     "shop": "prirodnik.com",
+     "size": "55 мл",
+     "title": "Детски цинк, течен, 55 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8-%D1%86%D0%B8%D0%BD%D0%BA-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-55-%D0%BC%D0%BB-vimergy%C2%AE"
+    }
+   ],
+   "product": "Kids Zinc"
+  },
+  "https://geni.us/vll270": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "L-Lysine"
+  },
+  "https://geni.us/vlrdf": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.01",
+     "shop": "prirodnik.com",
+     "size": "115 ml",
+     "title": "Органично женско биле, безалкохолен екстракт 10:1, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%BE-%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%BE-%D0%B1%D0%B8%D0%BB%D0%B5-10-1-115%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Licorice Root"
+  },
+  "https://geni.us/vlvb12": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€39.35",
+     "shop": "prirodnik.com",
+     "size": "30 ml",
+     "title": "Органичен витамин Б12, течен, 30 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%B2%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD-%D0%B112-30%D0%BC%D0%BB"
+    }
+   ],
+   "product": "B12 - Liquid"
+  },
+  "https://geni.us/vmcip": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.15",
+     "shop": "prirodnik.com",
+     "size": "125 g",
+     "title": "Микро-Ц Immune Power на прах, 125 гр, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BC%D0%B8%D0%BA%D1%80%D0%BE-%D1%86-immune-power-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-125-%D0%B3%D1%80-vimergy%C2%AE"
+    }
+   ],
+   "product": "Micro-C Immune Power"
+  },
+  "https://geni.us/vmcvc": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€67.55",
+     "shop": "prirodnik.com",
+     "size": "180 capsules",
+     "title": "Микро-Ц, 180 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BC%D0%B8%D0%BA%D1%80%D0%BE-%D1%86-180%D0%BA"
+    }
+   ],
+   "product": "Micro-C"
+  },
+  "https://geni.us/vmcvcc": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€67.55",
+     "shop": "prirodnik.com",
+     "size": "180 capsules",
+     "title": "Микро-Ц, 180 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BC%D0%B8%D0%BA%D1%80%D0%BE-%D1%86-180%D0%BA"
+    }
+   ],
+   "product": "Vitamin C"
+  },
+  "https://geni.us/vmgss": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.01",
+     "shop": "prirodnik.com",
+     "size": "180 capsules",
+     "title": "Магнезиев глицинат, 180 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BC%D0%B0%D0%B3%D0%BD%D0%B5%D0%B7%D0%B8%D0%B5%D0%B2-%D0%B3%D0%BB%D0%B8%D1%86%D0%B8%D0%BD%D0%B0%D1%82-180%D0%BA"
+    }
+   ],
+   "product": "Magnesium Glycinate"
+  },
+  "https://geni.us/vmnsas": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€35.79",
+     "shop": "prirodnik.com",
+     "size": "120 capsules",
+     "title": "Мелатонин, 120 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BC%D0%B5%D0%BB%D0%B0%D1%82%D0%BE%D0%BD%D0%B8%D0%BD-120%D0%BA"
+    }
+   ],
+   "product": "Melatonin 5mg"
+  },
+  "https://geni.us/vmsm": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€45.19",
+     "shop": "prirodnik.com",
+     "size": "120 capsules",
+     "title": "МСМ със силиций и калций, 120 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BC%D1%81%D0%BC-%D1%81%D1%8A%D1%81-%D1%81%D0%B8%D0%BB%D0%B8%D1%86%D0%B8%D0%B5%D0%B2-%D0%B4%D0%B8%D0%BE%D0%BA%D1%81%D0%B8%D0%B4-%D0%B8-%D0%BA%D0%B0%D0%BB%D1%86%D0%B8%D0%B9-120-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8"
+    }
+   ],
+   "product": "MSM Caps"
+  },
+  "https://geni.us/vmtlf": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Milk Thistle - Liquid"
+  },
+  "https://geni.us/vndez": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "NutriDense Drop - Combo"
+  },
+  "https://geni.us/vnfk": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Nighttime Fortifier Kit"
+  },
+  "https://geni.us/vnls": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€43.62",
+     "shop": "prirodnik.com",
+     "size": "115 ml",
+     "title": "Органична коприва, безалкохолен екстракт 10:1, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D0%BA%D0%BE%D0%BF%D1%80%D0%B8%D0%B2%D0%B0-10-1-115%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Nettle Leaf Liquid"
+  },
+  "https://geni.us/vnocf": {
+   "brand": "Viva Naturals",
+   "matches": [],
+   "product": "Coconut Flour"
+  },
+  "https://geni.us/voadl": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€65.39",
+     "shop": "prirodnik.com",
+     "size": "55 ml",
+     "title": "Органично атлантическо дулсе, безалкохолен екстракт 6:1, 55 мл, Vimerg",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B0%D0%B3%D0%BD%D0%B8%D1%87%D0%BD%D0%BE-%D0%B0%D1%82%D0%BB%D0%B0%D0%BD%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE-%D0%B4%D1%83%D0%BB%D1%81%D0%B5-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-6-1-55%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Dulse - Atlantic Liquid"
+  },
+  "https://geni.us/voale": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Ashwagandha Tincture"
+  },
+  "https://geni.us/vogs57": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.01",
+     "shop": "prirodnik.com",
+     "size": "115 ml",
+     "title": "Органичен хидрастис, безалкохолен екстракт 10:1, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D1%85%D0%B8%D0%B4%D1%80%D0%B0%D1%81%D1%82%D0%B8%D1%81-10-1-115-%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Goldenseal"
+  },
+  "https://geni.us/volbt": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.01",
+     "shop": "prirodnik.com",
+     "size": "115 мл",
+     "title": "Органична маточина,  безалкохолен екстракт 10:1, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BC%D0%B0%D1%82%D0%BE%D1%87%D0%B8%D0%BD%D0%B0-10-1-115%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Lemon Balm"
+  },
+  "https://geni.us/volsih": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€32.82",
+     "shop": "prirodnik.com",
+     "size": "115 мл",
+     "title": "Органичен маслинов лист, безалкохолен екстракт 10:1, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D0%BC%D0%B0%D1%81%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2-%D0%BB%D0%B8%D1%81%D1%82-%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-10-1-115-%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Olive Leaf Liquid"
+  },
+  "https://geni.us/votib": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€53.99",
+     "shop": "prirodnik.com",
+     "size": "115 ml",
+     "title": "Total Immune Blend™, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/total-immune-blend%E2%84%A2-115-%D0%BC%D0%BB-vimergy%C2%AE"
+    }
+   ],
+   "product": "Total Immune Blend"
+  },
+  "https://geni.us/vps750": {
+   "brand": "Vitamix",
+   "matches": [],
+   "product": "Vitamix - Black"
+  },
+  "https://geni.us/vpsir": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€57.76",
+     "shop": "prirodnik.com",
+     "size": "115 мл",
+     "title": "Органичен чист прополис, безалкохолен екстракт, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D1%87%D0%B8%D1%81%D1%82-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D0%B8%D1%81-%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-115-%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Propolis"
+  },
+  "https://geni.us/vrpscs": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€33.23",
+     "shop": "prirodnik.com",
+     "size": "50 g",
+     "title": "Органична рейши, екстракт, 50 гр, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D1%80%D0%B5%D0%B9%D1%88%D0%B8-50%D0%B3%D1%80"
+    }
+   ],
+   "product": "Reishi Powder"
+  },
+  "https://geni.us/vrylm": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€40.79",
+     "shop": "prirodnik.com",
+     "size": "115 ml",
+     "title": "Течен мелатонин Restful You, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%BC%D0%B5%D0%BB%D0%B0%D1%82%D0%BE%D0%BD%D0%B8%D0%BD-restful-you-115-%D0%BC%D0%BB-vimergy%C2%AE"
+    }
+   ],
+   "product": "Restful You"
+  },
+  "https://geni.us/vscc": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€32.72",
+     "shop": "prirodnik.com",
+     "size": "180 capsules",
+     "title": "Отгледана в САЩ спирулина, 180 капсули, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%82%D0%B3%D0%BB%D0%B5%D0%B4%D0%B0%D0%BD%D0%B0-%D0%B2-%D1%81%D0%B0%D1%89-%D1%81%D0%BF%D0%B8%D1%80%D1%83%D0%BB%D0%B8%D0%BD%D0%B0-180-%D0%BA%D0%B0%D0%BF%D1%81%D1%83%D0%BB%D0%B8"
+    }
+   ],
+   "product": "Spirulina - Capsules"
+  },
+  "https://geni.us/vspcpp": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€32.72",
+     "shop": "prirodnik.com",
+     "size": "135 g",
+     "title": "Отгледана в САЩ спирулина, 135 гр, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%82%D0%B3%D0%BB%D0%B5%D0%B4%D0%B0%D0%BD%D0%B0-%D0%B2-%D1%81%D0%B0%D1%89-%D1%81%D0%BF%D0%B8%D1%80%D1%83%D0%BB%D0%B8%D0%BD%D0%B0-135-%D0%B3%D1%80-vimergy%C2%AE"
+    }
+   ],
+   "product": "Spirulina"
+  },
+  "https://geni.us/vspkmc": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Skin Potion Kit"
+  },
+  "https://geni.us/vsskt": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Shield Soothe Kit"
+  },
+  "https://geni.us/vswis": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€55.10",
+     "shop": "prirodnik.com",
+     "size": "120 ml",
+     "title": "Органичен сироп от черен бъз и суров мед Soothe Wise, 120 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D1%81%D0%B8%D1%80%D0%BE%D0%BF-%D0%BE%D1%82-%D1%87%D0%B5%D1%80%D0%B5%D0%BD-%D0%B1%D1%8A%D0%B7-%D0%B8-%D1%81%D1%83%D1%80%D0%BE%D0%B2-%D0%BC%D0%B5%D0%B4-soothe-wise-120-%D0%BC%D0%BB-vimergy%C2%AE"
+    }
+   ],
+   "product": "Elderberry Syrup"
+  },
+  "https://geni.us/vvd3": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€29.80",
+     "shop": "prirodnik.com",
+     "size": "13.3 ml",
+     "title": "Органичен веган Д3, течен, 13,3 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D0%B2%D0%B5%D0%B3%D0%B0%D0%BD-%D0%B43-15%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Vitamin D3"
+  },
+  "https://geni.us/vvnve": {
+   "brand": "Deva",
+   "matches": [],
+   "product": "Vitamin E"
+  },
+  "https://geni.us/vwbp": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Wild Blueberry Powder"
+  },
+  "https://geni.us/vwbsp": {
+   "brand": "Vimergy",
+   "matches": [],
+   "product": "Wild Blueberry & Spirulina Kit"
+  },
+  "https://geni.us/vwcmp": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€33.74",
+     "shop": "prirodnik.com",
+     "size": "50 g",
+     "title": "Органична чага, екстракт, 50 гр, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D1%87%D0%B0%D0%B3%D0%B0-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-50%D0%B3%D1%80"
+    }
+   ],
+   "product": "Chaga Powder"
+  },
+  "https://geni.us/vzswm": {
+   "brand": "Vimergy",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€46.99",
+     "shop": "prirodnik.com",
+     "size": "115 ml",
+     "title": "Органичен цинк (цинков сулфат), течен, 115 мл, Vimergy®",
+     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D1%86%D0%B8%D0%BD%D0%BA%D0%BE%D0%B2-%D1%81%D1%83%D0%BB%D1%84%D0%B0%D1%82-115%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Zinc Sulfate - Liquid"
+  },
+  "https://geni.us/waewf": {
+   "brand": "Waterpik",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€136.61",
+     "shop": "carestore.bg",
+     "size": "1 unit, 7 tips",
+     "title": "Орален душ Watertpik Aquarius WP-660",
+     "url": "https://carestore.bg/oralni-dushove-fiksirani/oralen-dush-watertpik-aquarius-wp-660.html"
+    }
+   ],
+   "product": "Hydrofloss"
+  },
+  "https://geni.us/wc8ik": {
+   "brand": "Wüsthof",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€139.58",
+     "shop": "solingen-burgas.com",
+     "size": "20 cm blade",
+     "title": "WÜSTHOF Solingen 4582-20, Кухненски нож с прав и по-широк връх",
+     "url": "https://solingen-burgas.com/index.php?main_page=product_info&cPath=4_12_22&products_id=278"
+    }
+   ],
+   "product": "Wustoff 8-inch Knife"
+  },
+  "https://geni.us/wcbo": {
+   "brand": "Starwest Botanicals",
+   "matches": [],
+   "product": "Wild Cherry Bark Tea"
+  },
+  "https://geni.us/wchcs": {
+   "brand": "Wüsthof",
+   "matches": [],
+   "product": "Wustoff Pairing Knife"
+  },
+  "https://geni.us/wchsk": {
+   "brand": "Wüsthof",
+   "matches": [],
+   "product": "Wustoff Veggie Knife"
+  },
+  "https://geni.us/wfwb3lb": {
+   "brand": "Wyman's",
+   "matches": [],
+   "product": "Wild Blueberries Frozen"
+  },
+  "https://geni.us/wgbrs": {
+   "brand": "Jovial",
+   "matches": [],
+   "product": "Brown Rice Spaghetti"
+  },
+  "https://geni.us/wjfgdg": {
+   "brand": "Dynamic Greens",
+   "matches": [],
+   "product": "Wheatgrass Juice"
+  },
+  "https://geni.us/wmcb": {
+   "brand": "John Boos",
+   "matches": [],
+   "product": "Cutting Board"
+  },
+  "https://geni.us/wnobb": {
+   "brand": "Westbrae Natural",
+   "matches": [],
+   "product": "Black Beans"
+  },
+  "https://geni.us/wnogb": {
+   "brand": "Westbrae Natural",
+   "matches": [],
+   "product": "Chickpeas"
+  },
+  "https://geni.us/wnogb15": {
+   "brand": "Westbrae Natural",
+   "matches": [],
+   "product": "Garbanzo Beans"
+  },
+  "https://geni.us/wpnsls": {
+   "brand": "Wonderful Pistachios",
+   "matches": [],
+   "product": "Wonderful Pistachios"
+  },
+  "https://geni.us/wpqmp": {
+   "brand": "SafeRest",
+   "matches": [],
+   "product": "Mattress Protector"
+  },
+  "https://geni.us/wpwps": {
+   "brand": "Wild Planet",
+   "matches": [],
+   "product": "Wild Pink Salmon"
+  },
+  "https://geni.us/wpws12": {
+   "brand": "Wild Planet",
+   "matches": [],
+   "product": "Wild Sardines"
+  },
+  "https://geni.us/wqf4lb": {
+   "brand": "Food to Live",
+   "matches": [],
+   "product": "Quinoa Flakes"
+  },
+  "https://geni.us/wrpw": {
+   "brand": "Best of Thailand",
+   "matches": [],
+   "product": "Perfect Round Rice Paper"
+  },
+  "https://geni.us/wsbd": {
+   "brand": "Wananfu",
+   "matches": [],
+   "product": "Schisandra Berry"
+  },
+  "https://geni.us/wss4s": {
+   "brand": "Walfos",
+   "matches": [],
+   "product": "Silicone Spatulas Set 4"
+  },
+  "https://geni.us/wstp": {
+   "brand": "Pepperwood Organics",
+   "matches": [],
+   "product": "Sesame Tahini Paste"
+  },
+  "https://geni.us/wwdwb": {
+   "brand": "Wyman's",
+   "matches": [],
+   "product": "Wild Blueberries Dried"
+  },
+  "https://geni.us/wwdwbs": {
+   "brand": "Wyman's",
+   "matches": [],
+   "product": "Wild Blueberries - Dried Whole"
+  },
+  "https://geni.us/ycdsp": {
+   "brand": "Yammy",
+   "matches": [],
+   "product": "Semi Dried Sweet Potato Snack"
+  },
+  "https://geni.us/ytbdt": {
+   "brand": "Yogi Tea",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€4.06",
+     "shop": "remedium.bg",
+     "size": "17 bags",
+     "title": "Yogi Tea Breathe Deep Био Аюрведичен чай за пълноценно дишане x17 пакетчета",
+     "url": "https://remedium.bg/yogi-tea-breathe-deep-bio-ayurvedichen-chay-za-palnotsenno-dishane-x17-paketcheta-18372/p"
+    }
+   ],
+   "product": "Breathe Deep"
+  },
+  "https://geni.us/ytdt16": {
+   "brand": "Yogi Tea",
+   "matches": [
+    {
+     "checked": "2026-12-18",
+     "price": "€3.68",
+     "shop": "subra.bg",
+     "size": "17 bags (30.6 g)",
+     "title": "YOGI TEA tea detox x 17",
+     "url": "https://subra.bg/en/bio/bio-drinks/yogi-tea-tea-detox-x-17/4/16644"
+    }
+   ],
+   "product": "Detox Tea"
+  },
+  "https://geni.us/zjfvp": {
+   "brand": "Zyliss",
+   "matches": [],
+   "product": "Veggie Spaghetti"
+  },
+  "https://geni.us/zole": {
+   "brand": "Zagarese",
+   "matches": [],
+   "product": "Licorice Tablets"
+  },
+  "https://geni.us/zpmf": {
+   "brand": "Zulay Kitchen",
+   "matches": [],
+   "product": "Milk Frother"
+  },
+  "https://shop.wymans.com": {
+   "brand": "Wyman's",
+   "matches": [],
+   "product": "Wild Blueberry Juice"
+  }
+ },
+ "rejected": []
+}

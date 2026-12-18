@@ -1,5 +1,6 @@
 """Visitors' search words must never leave the browser (CLAUDE.md)."""
 import os
+import re
 import unittest
 
 from pipeline import build_site
@@ -45,3 +46,11 @@ class ProductPhotos(unittest.TestCase):
         r = dict(self.PRODUCT, photo=None)
         self.assertNotIn("<img", build_site.doc_page(r, "/", ""))
         self.assertNotIn("<img", build_site.products_page([r], "/", ""))
+
+
+class ProductList(unittest.TestCase):
+    def test_one_list_row_per_product(self):
+        """browse.js counts and filters every li in #list, so a card must not nest list items."""
+        html = build_site.products_page([ProductPhotos.PRODUCT, dict(ProductPhotos.PRODUCT, id="p2", bg=[])], "/", "")
+        self.assertEqual(len(re.findall(r"<li[ >]", html)), 2)
+        self.assertIn('data-w="bg"', html)

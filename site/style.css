@@ -83,9 +83,9 @@ mark { background: var(--mark); color: inherit; }
 .products img, .products .noimg { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 .products b { display: block; margin-top: 6px; line-height: 1.25; font-weight: 600; }
 .products small { display: block; color: var(--muted); font-size: 0.85rem; }
-.bgtags { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
-.bgtags li, .products .bgtags li { display: inline; font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
-.doc .lead.product { max-height: 22rem; width: auto; background: #fff; padding: 12px; border: 1px solid var(--line); }
+.bgtags { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.bgtags span { font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.doc .lead.product { height: min(22rem, 80vw); width: auto; max-width: 100%; object-fit: contain; background: #fff; padding: 12px; border: 1px solid var(--line); }
 .doc .found { color: var(--muted); font-size: 0.9rem; }
 .bgshops { list-style: none; padding: 0; margin: 0; }
 .bgshops li { padding: 8px 0; border-bottom: 1px solid var(--line); }

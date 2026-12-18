@@ -43,6 +43,23 @@ with the PDF.
 Maintainers make new translations with `make book` (translates only new or changed recipes; needs the `claude`
 CLI and `uv`) and upload them with `make book-publish` (needs `gh` logged in). The next site build picks them up.
 
+## Products
+
+`/products/` shows medicalmedium.com's preferred products as photo cards. `make site-fetch` keeps a copy of each
+product photo in `data/site/img/`, and the site serves that copy: a visitor's browser never asks medicalmedium.com
+or a shop for a picture, which would tell them which product someone looks at.
+
+Each product page has medicalmedium.com's own shop link and, where one exists, Bulgarian shops that sell the exact
+same product (same brand and variant; the pack size can differ). Those are kept by hand in `links/shops-bg.json`,
+keyed by the medicalmedium.com shop link:
+
+```bash
+python -m links.shops_bg merge research/*.jsonl --products products.json   # add researched matches
+python -m links.shops_bg check                                             # reopen every shop page
+```
+
+A match you remove by hand stays removed if you add its URL to `"rejected"`.
+
 ## How it is built
 
 | Step | What it does |

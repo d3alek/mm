@@ -325,8 +325,8 @@ def product_card(r: dict, base: str) -> str:
     img = (f'<img src="{photo_src(base, r)}" alt="" loading="lazy" width="160" height="160">'
            if r.get("photo") else '<span class="noimg"></span>')
     brand = f'<small>{escape(r["brand"])}</small>' if r.get("brand") else ""
-    shops = "".join(f'<li>{escape(m["shop"])}</li>' for m in r.get("bg") or [])
-    bg = f'<ul class="bgtags" aria-label="In Bulgarian shops">{shops}</ul>' if shops else ""
+    shops = "".join(f'<span>{escape(m["shop"])}</span>' for m in r.get("bg") or [])
+    bg = f'<span class="bgtags" aria-label="In Bulgarian shops">{shops}</span>' if shops else ""
     return (f'<li data-c="{escape(r["category"])}" data-w="{"bg" if r.get("bg") else ""}">'
             f'<a href="{doc_href(base, r)}">{img}<b>{escape(r["title"])}</b>{brand}</a>{bg}'
             f'<span hidden>{escape(r.get("shop_title") or "")}</span></li>')
