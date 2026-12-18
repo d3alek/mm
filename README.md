@@ -3,8 +3,8 @@
 A static search site over Anthony William's (Medical Medium) talks, plus the articles, recipes and product
 lists of medicalmedium.com, and all of the recipes translated into Bulgarian.
 
-- Site: https://d3alek.github.io/mm/
-- Bulgarian recipes: https://d3alek.github.io/mm/bg/ (also as a tablet PDF, linked from that page)
+- Site: https://mm.otselo.eu/ (English recipes: https://mm.otselo.eu/en/recipes/)
+- Bulgarian recipes: https://mm.otselo.eu/bg/recepti/ (also as a tablet PDF, linked from that page)
 
 The talk transcripts come from [Miguel's Whisper transcripts](https://blog.miguelhx.com/mm-transcribe.html),
 with newer YouTube talks transcribed here. The text of talks, pages and translations is not in this repository:
@@ -35,7 +35,7 @@ make serve        # open http://localhost:8000
 
 ## Bulgarian recipes
 
-`/bg/` has a search bar over all recipes (by name, ingredient or tag) and medicalmedium.com's own recipe
+`/bg/recepti/` has a search bar over all recipes (by name, ingredient or tag) and medicalmedium.com's own recipe
 categories in Bulgarian. The translations were made by Claude Opus and are kept as the GitHub release
 [`recipes-bg`](https://github.com/d3alek/mm/releases/tag/recipes-bg), which `make fetch` downloads, together
 with the PDF.

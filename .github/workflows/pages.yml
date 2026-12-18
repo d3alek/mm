@@ -101,7 +101,7 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}
-          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: |
           make test
           make fetch
