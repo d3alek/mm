@@ -9,6 +9,16 @@ import os
 from . import fix, mmsite, normalize, ours, parse
 
 LINKS_CSV = "links/links.csv"
+# Bulgarian shops selling the exact product behind a medicalmedium.com shop link (links/shops_bg.py).
+SHOPS_BG = "links/shops-bg.json"
+
+
+def load_shops_bg(path: str = SHOPS_BG) -> dict:
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
 
 
 def _dump(obj) -> str:
@@ -109,6 +119,12 @@ def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
     if not site_store or not os.path.exists(os.path.join(site_store, "state.json")):
         return [], {}, {"url": mmsite.ORIGIN, "pages": 0, "sha256": None}
     docs, stats = mmsite.documents(site_store)
+    bg = load_shops_bg().get("products", {})
+    for d in docs:
+        if d["kind"] == "product":
+            d["bg"] = (bg.get(d["shop"]) or {}).get("matches") or []
+            d["blocks"] += [("p", f"{m['shop']}: {m['title']}") for m in d["bg"]]
+    stats["products_in_bg"] = sum(bool(d.get("bg")) for d in docs)
     recs = [mmsite.as_record(d) for d in docs]
     return recs, stats, {"url": mmsite.ORIGIN, "pages": len(recs), "sha256": mmsite.digest(docs)}
 

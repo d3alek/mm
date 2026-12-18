@@ -74,3 +74,21 @@ mark { background: var(--mark); color: inherit; }
 .tiles b { display: block; margin-top: 6px; line-height: 1.25; font-weight: 600; }
 .tiles small { color: var(--muted); font-size: 0.85rem; }
 #cats[hidden], #list:empty { display: none; }
+
+/* Products: photo cards; pack shots sit on white in both themes. */
+.products:not(:empty) { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 18px 14px; }
+.products li { padding: 0; border: 0; display: flex; flex-direction: column; }
+.products li[hidden] { display: none; }
+.products li a { text-decoration: none; color: var(--fg); }
+.products img, .products .noimg { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.products b { display: block; margin-top: 6px; line-height: 1.25; font-weight: 600; }
+.products small { display: block; color: var(--muted); font-size: 0.85rem; }
+.bgtags { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.bgtags li, .products .bgtags li { display: inline; font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.doc .lead.product { max-height: 22rem; width: auto; background: #fff; padding: 12px; border: 1px solid var(--line); }
+.doc .found { color: var(--muted); font-size: 0.9rem; }
+.bgshops { list-style: none; padding: 0; margin: 0; }
+.bgshops li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.bgshops a { font-weight: 600; margin-right: 8px; }
+.bgshops span { display: block; }
+.bgshops small { color: var(--muted); }

@@ -3,6 +3,7 @@ import gzip
 import os
 import tempfile
 import unittest
+import unittest.mock
 
 from pipeline import mmsite
 
@@ -92,6 +93,28 @@ class Extract(unittest.TestCase):
         b = mmsite.products("preferred/kitchen", PRODUCTS.replace("geni.us/a", "geni.us/z"))[0]
         self.assertEqual(a["id"], b["id"])
         self.assertEqual(b["shop"], "https://geni.us/z")
+
+    def test_photos_are_stored_once_and_pruned(self):
+        class Fake:
+            def __init__(self):
+                self.calls = []
+
+            def image(self, url):
+                self.calls.append(url)
+                return (200, b"jpeg", "image/jpeg") if "good" in url else (200, b"<html>", "text/html")
+
+        with tempfile.TemporaryDirectory() as store, unittest.mock.patch.object(mmsite, "MIN_GAP_S", 0):
+            os.makedirs(mmsite.photo_dir(store))
+            old = os.path.join(mmsite.photo_dir(store), "0123456789abcdef.jpg")
+            open(old, "wb").close()
+            fake = Fake()
+            stats = mmsite.fetch_photos(store, ["https://x/good.jpg", "https://x/bad.jpg"], fake, 60)
+            self.assertEqual((stats["downloaded"], stats["failed"], stats["removed"]), (1, 1, 1))
+            self.assertFalse(os.path.exists(old))
+            self.assertEqual(mmsite.stored_photo(store, "https://x/good.jpg"), mmsite.photo_name("https://x/good.jpg"))
+            self.assertIsNone(mmsite.stored_photo(store, "https://x/bad.jpg"))
+            mmsite.fetch_photos(store, ["https://x/good.jpg"], fake, 60)
+            self.assertEqual(fake.calls.count("https://x/good.jpg"), 1)
 
     def test_category(self):
         self.assertEqual(mmsite.category("medical-medium-categories/desserts-cakes", CATEGORY),

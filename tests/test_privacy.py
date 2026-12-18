@@ -20,3 +20,28 @@ class Analytics(unittest.TestCase):
         for leak in ("location.search", "location.href", "r.search", "r.href", ".value", '"input"', "keyup",
                      "keydown", "searchParams", "goatcounter.count", "count.js"):
             self.assertNotIn(leak, code, leak)
+
+
+class ProductPhotos(unittest.TestCase):
+    """A photo loaded from a shop or medicalmedium.com tells them which product a visitor looks at."""
+    PRODUCT = {"id": "p1", "kind": "product", "title": "Spirulina", "category": "Supplements", "brand": "Vimergy",
+               "shop": "https://geni.us/x", "shop_title": "Vimergy Spirulina", "shop_via": "page",
+               "image": "https://www.medicalmedium.com/img/spirulina.jpg", "photo": "abc.jpg", "checked": "2026-12-18",
+               "url": "https://www.medicalmedium.com/preferred/supplements", "series": "Products", "date": None,
+               "categories": ["Supplements"], "cues": [], "path": "medicalmedium.com/preferred/supplements",
+               "bg": [{"shop": "shop.bg", "url": "https://shop.bg/p", "title": "Vimergy Spirulina", "size": "250 g",
+                       "price": "20 EUR", "checked": "2026-12-18"}]}
+
+    def assert_own_images_only(self, html):
+        import re
+        for src in re.findall(r'<img[^>]*src="([^"]*)"', html):
+            self.assertTrue(src.startswith("/products/img/"), src)
+
+    def test_product_list_and_page_use_our_copies(self):
+        self.assert_own_images_only(build_site.products_page([self.PRODUCT], "/", ""))
+        self.assert_own_images_only(build_site.doc_page(self.PRODUCT, "/", ""))
+
+    def test_no_photo_without_our_copy(self):
+        r = dict(self.PRODUCT, photo=None)
+        self.assertNotIn("<img", build_site.doc_page(r, "/", ""))
+        self.assertNotIn("<img", build_site.products_page([r], "/", ""))

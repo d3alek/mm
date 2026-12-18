@@ -18,6 +18,8 @@ def main():
     ap.add_argument("--budget-min", type=float, default=60, help="site-fetch: stop fetching after this many minutes")
     ap.add_argument("--shop-budget-min", type=float, default=15,
                     help="site-fetch: minutes for looking up product shop links (0 skips)")
+    ap.add_argument("--photo-budget-min", type=float, default=10,
+                    help="site-fetch: minutes for downloading new product photos (0 skips)")
     ap.add_argument("--build", default="build")
     ap.add_argument("--dist", default="dist")
     ap.add_argument("--base", default=os.environ.get("SITE_BASE", "/"), help="URL path the site is served under")
@@ -37,7 +39,8 @@ def main():
         fetch.fetch_ours(a.raw)
         fetch.fetch_recipes_bg(a.raw)
     elif a.step == "site-fetch":
-        print(json.dumps(mmsite.fetch(a.site, a.budget_min * 60, a.limit, shop_budget_s=a.shop_budget_min * 60), indent=1))
+        print(json.dumps(mmsite.fetch(a.site, a.budget_min * 60, a.limit, shop_budget_s=a.shop_budget_min * 60,
+                                           photo_budget_s=a.photo_budget_min * 60), indent=1))
     elif a.step == "site-digest":
         print(records.site_records(a.site)[2]["sha256"] or "")
         return

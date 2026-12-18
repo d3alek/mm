@@ -135,12 +135,18 @@ class Client:
         self.timeout = timeout
         self.conn = None
         self.host = None
+        self.content_type = ""
 
     def __call__(self, url: str) -> tuple[int, bytes]:
         status, location, body = self.request(url)
         if status in (301, 302, 303, 307, 308) and location:
             return self(urllib.parse.urljoin(url, location))
         return status, body
+
+    def image(self, url: str) -> tuple[int, bytes, str]:
+        """(status, body, content type) after redirects."""
+        status, body = self(url)
+        return status, body, self.content_type
 
     def request(self, url: str, user_agent: str = USER_AGENT) -> tuple[int, str | None, bytes]:
         """One GET, redirects not followed: (status, Location, body)."""
@@ -169,6 +175,7 @@ class Client:
                 self.conn = None
             if r.getheader("Content-Encoding") == "gzip":
                 body = gzip.decompress(body)
+            self.content_type = (r.getheader("Content-Type") or "").split(";")[0].strip().lower()
             return r.status, r.getheader("Location"), body
         raise AssertionError("unreachable")
 
@@ -302,7 +309,7 @@ def resolve_shops(state: dict, links: list[str], budget_s: float, client, now: d
 
 
 def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=None, now=None,
-          shop_budget_s: float = 900, shop_client=None) -> dict:
+          shop_budget_s: float = 900, shop_client=None, photo_budget_s: float = 900) -> dict:
     """Bring the store up to date within budget_s seconds, then spend up to shop_budget_s on shop links.
     Safe to stop at any point and rerun."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -385,6 +392,9 @@ def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=N
     save_state(store, state)
     stats["pages"] = len(pages)
     stats["left"] = sum(1 for p, m in listed.items() if due(p, m, pages.get(p), now.date()))
+    if photo_budget_s > 0:
+        urls = [p["image"] for p in product_tiles(store, state) if p["image"] and p["image"].startswith(ORIGIN + "/")]
+        stats["photos"] = fetch_photos(store, urls, getter, photo_budget_s)
     if shop_budget_s > 0:
         stats["shops"] = resolve_shops(state, product_links(store, state), shop_budget_s, shop_client or Client(), now,
                                        save=lambda: save_state(store, state))
@@ -392,12 +402,76 @@ def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=N
     return stats
 
 
-def product_links(store: str, state: dict) -> list[str]:
-    links = set()
-    for path in state["pages"]:
+def product_tiles(store: str, state: dict) -> list[dict]:
+    out = []
+    for path in sorted(state["pages"]):
         if path.split("/", 1)[0] == PRODUCTS and os.path.exists(html_file(store, path)):
-            links.update(p["shop"] for p in products(path, read(store, path)))
-    return sorted(links)
+            out += products(path, read(store, path))
+    return out
+
+
+def product_links(store: str, state: dict) -> list[str]:
+    return sorted({p["shop"] for p in product_tiles(store, state)})
+
+
+# ---------- product photos, served from our own site ----------
+# Visitors' browsers never ask medicalmedium.com or a shop for a picture: that would tell them which
+# product someone looks at. site-fetch keeps a copy of each tile's photo and the build serves it.
+
+PHOTO_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
+
+
+def photo_name(url: str, ext: str = ".jpg") -> str:
+    return hashlib.sha1(url.encode()).hexdigest()[:16] + ext
+
+
+def photo_dir(store: str) -> str:
+    return os.path.join(store, "img")
+
+
+def stored_photo(store: str, url: str | None) -> str | None:
+    """The stored file name for a photo URL, or None while it is not downloaded."""
+    if not url:
+        return None
+    for ext in PHOTO_TYPES.values():
+        if os.path.exists(os.path.join(photo_dir(store), photo_name(url, ext))):
+            return photo_name(url, ext)
+    return None
+
+
+def fetch_photos(store: str, urls: list[str], getter, budget_s: float) -> dict:
+    """Download photos not stored yet (one request per MIN_GAP_S) and delete ones no tile uses any more."""
+    d = photo_dir(store)
+    os.makedirs(d, exist_ok=True)
+    keep = {stored_photo(store, u) for u in urls} - {None}
+    removed = 0
+    for f in os.listdir(d):
+        if f not in keep:
+            os.remove(os.path.join(d, f))
+            removed += 1
+    todo = [u for u in sorted(set(urls)) if not stored_photo(store, u)]
+    stats = {"missing": len(todo), "downloaded": 0, "failed": 0, "removed": removed}
+    t0 = time.monotonic()
+    for u in todo:
+        if time.monotonic() - t0 > budget_s:
+            break
+        time.sleep(MIN_GAP_S)
+        try:
+            status, body, ctype = getter.image(u)
+        except Exception as e:
+            print(f"site-fetch: photo {u}: {e}")
+            stats["failed"] += 1
+            continue
+        ext = PHOTO_TYPES.get(ctype)
+        if status != 200 or not ext or not body:
+            stats["failed"] += 1
+            continue
+        tmp = os.path.join(d, photo_name(u, ext) + ".tmp")
+        with open(tmp, "wb") as f:
+            f.write(body)
+        os.replace(tmp, os.path.join(d, photo_name(u, ext)))
+        stats["downloaded"] += 1
+    return stats
 
 
 # ---------- HTML → blocks ----------
@@ -716,6 +790,7 @@ def documents(store: str) -> tuple[list[dict], dict]:
         if head == PRODUCTS:
             for p in products(path, html):
                 p["checked"] = entry["fetched"][:10]
+                p["photo"] = stored_photo(store, p["image"])
                 shop = state.get("shops", {}).get(p["shop"]) or {}
                 p["shop_title"], p["brand"] = shop.get("title"), shop.get("brand")
                 # Search keywords are the title as the link's maker typed it; a page title is what the shop shows.
