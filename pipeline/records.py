@@ -122,7 +122,9 @@ def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
     bg = load_shops_bg().get("products", {})
     for d in docs:
         if d["kind"] == "product":
-            d["bg"] = (bg.get(d["shop"]) or {}).get("matches") or []
+            known = bg.get(d["shop"]) or {}
+            d["bg"] = known.get("matches") or []
+            d["brand"] = d.get("brand") or known.get("brand")
             d["blocks"] += [("p", f"{m['shop']}: {m['title']}") for m in d["bg"]]
     stats["products_in_bg"] = sum(bool(d.get("bg")) for d in docs)
     recs = [mmsite.as_record(d) for d in docs]

@@ -187,7 +187,6 @@ class Client:
 # now and then, so a blocked lookup is retried on a later run.
 
 SHOP_GAP_S = 5  # geni.us answers 429 to a request every second or so
-SHOP_MAX_AGE_DAYS = 60
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 AMAZON = re.compile(r"^https?://(?:www\.|smile\.)?amazon\.[a-z.]+/", re.I)
 ASIN = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})")
@@ -225,11 +224,13 @@ def amazon_title(html: str) -> tuple[str | None, str | None]:
 
 
 def shop_due(entry: dict | None, today: dt.date) -> bool:
+    """A link is looked up once, when it first appears on medicalmedium.com. What changes is Anthony's list,
+    which site-fetch re-reads daily, not the shop behind a link; only a refused Amazon lookup is retried."""
     if not entry:
         return True
     age = (today - dt.date.fromisoformat(entry["checked"][:10])).days
     retry = not entry.get("title") and bool(entry.get("asin")) and not entry.get("gone")
-    return age >= SHOP_MAX_AGE_DAYS or (retry and age >= 1)
+    return retry and age >= 1
 
 
 def resolve_shops(state: dict, links: list[str], budget_s: float, client, now: dt.datetime, save=lambda: None) -> dict:

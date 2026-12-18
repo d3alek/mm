@@ -279,9 +279,11 @@ class Shops(unittest.TestCase):
         self.assertIsNone(shops["https://geni.us/c"]["title"])
         self.assertTrue(stats["amazon_blocked"])
         self.assertNotIn("https://www.amazon.com/dp/B000000002", client.calls)  # no more Amazon after a refusal
-        # Untitled product pages are retried the next day; titled links wait SHOP_MAX_AGE_DAYS.
+        # Untitled product pages are retried the next day; a titled link is never looked up again.
         later = self.now + dt.timedelta(days=1)
         self.assertEqual([k for k in links if mmsite.shop_due(shops[k], later.date())], ["https://geni.us/c", "https://geni.us/d"])
+        much_later = self.now + dt.timedelta(days=400)
+        self.assertFalse(mmsite.shop_due(shops["https://geni.us/a"], much_later.date()))
 
     def test_rate_limit_stops_the_run(self):
         client = ShopClient({"https://geni.us/a": (429, None, b"")})
