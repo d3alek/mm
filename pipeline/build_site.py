@@ -280,12 +280,11 @@ def search_page(talks: list[dict], docs: list[dict], base: str, beacon: str) -> 
 
 
 def beacon_tag(code: str, base: str) -> str:
-    """GoatCounter (visits, referrers, countries) plus assets/track.js (clicks and searches as events)."""
+    """assets/track.js: GoatCounter page views and click events, never search words (CLAUDE.md)."""
     if not code:
         return ""
     endpoint = escape(f"https://{code}.goatcounter.com/count", quote=True)
-    return (f'<script src="{base}assets/track.js" defer></script>\n'
-            f'<script data-goatcounter="{endpoint}" async src="https://gc.zgo.at/count.js"></script>\n')
+    return f'<script src="{base}assets/track.js" data-goatcounter="{endpoint}" defer></script>\n'
 
 
 # Old paths keep working: the site is linked as d3alek.github.io/mm/... (GitHub redirects those to the
