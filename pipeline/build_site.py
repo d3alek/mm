@@ -56,7 +56,7 @@ def page(base: str, title: str, body: str, beacon: str, head: str = "") -> str:
 <link rel="stylesheet" href="{base}assets/style.css">
 {head}</head>
 <body>
-<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}recipes/">Recipes</a><a href="{base}products/">Products</a><a href="{base}bg/" lang="bg">Рецепти</a></nav></header>
+<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}en/recipes/">Recipes</a><a href="{base}products/">Products</a><a href="{base}bg/recepti/" lang="bg">Рецепти</a></nav></header>
 {body}
 {beacon}</body>
 </html>
@@ -279,11 +279,31 @@ def search_page(talks: list[dict], docs: list[dict], base: str, beacon: str) -> 
     return page(base, SITE_NAME, body, beacon)
 
 
-def beacon_tag(token: str) -> str:
-    if not token:
+def beacon_tag(code: str, base: str) -> str:
+    """GoatCounter (visits, referrers, countries) plus assets/track.js (clicks and searches as events)."""
+    if not code:
         return ""
-    cfg = escape(json.dumps({"token": token}), quote=True)
-    return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{cfg}"></script>\n'
+    endpoint = escape(f"https://{code}.goatcounter.com/count", quote=True)
+    return (f'<script src="{base}assets/track.js" defer></script>\n'
+            f'<script data-goatcounter="{endpoint}" async src="https://gc.zgo.at/count.js"></script>\n')
+
+
+# Old paths keep working: the site is linked as d3alek.github.io/mm/... (GitHub redirects those to the
+# custom domain), and /en/recepies/ is how it was first written down.
+REDIRECTS = {"recipes/": "en/recipes/", "en/recepies/": "en/recipes/", "bg/": "bg/recepti/"}
+
+
+def redirect_page(to: str) -> str:
+    to = escape(to, quote=True)
+    return f"""<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>MM</title>
+<link rel="canonical" href="{to}">
+<meta http-equiv="refresh" content="0; url={to}">
+<script>location.replace("{to}" + location.search + location.hash)</script>
+<a href="{to}">{to}</a>
+"""
 
 
 def write(path: str, text: str):
@@ -292,10 +312,10 @@ def write(path: str, text: str):
         f.write(text)
 
 
-def build(build_dir: str, dist: str, base: str, cf_token: str) -> int:
+def build(build_dir: str, dist: str, base: str, goatcounter: str) -> int:
     """Writes the site; returns the number of talk pages."""
     base = "/" + base.strip("/") + "/" if base.strip("/") else "/"
-    beacon = beacon_tag(cf_token)
+    beacon = beacon_tag(goatcounter, base)
     with open(os.path.join(build_dir, "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
     shutil.rmtree(dist, ignore_errors=True)
@@ -312,13 +332,15 @@ def build(build_dir: str, dist: str, base: str, cf_token: str) -> int:
         docs.append(r)
     write(os.path.join(dist, "browse", "index.html"), browse_page(talks, base, beacon))
     write(os.path.join(dist, "articles", "index.html"), articles_page([d for d in docs if d["kind"] == "article"], base, beacon))
-    write(os.path.join(dist, "recipes", "index.html"), recipes_page([d for d in docs if d["kind"] == "recipe"], base, beacon))
+    write(os.path.join(dist, "en", "recipes", "index.html"), recipes_page([d for d in docs if d["kind"] == "recipe"], base, beacon))
     write(os.path.join(dist, "products", "index.html"), products_page([d for d in docs if d["kind"] == "product"], base, beacon))
     write(os.path.join(dist, "index.html"), search_page(talks, docs, base, beacon))
     bg_zip = os.path.join(os.environ.get("MM_RAW", "data/raw"), "recipes-bg.zip")
     if os.path.exists(bg_zip):
         from book import web
         manifest["source"]["recipes_bg"] = web.build(mmsite.default_store(), bg_zip, dist, base, beacon, write)
+    for path, to in REDIRECTS.items():
+        write(os.path.join(dist, path, "index.html"), redirect_page(base + to))
     write(os.path.join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n")
     write(os.path.join(dist, "source.json"), json.dumps(manifest["source"], sort_keys=True) + "\n")
     return len(talks)

@@ -51,7 +51,7 @@ def main():
     elif a.step == "embed":
         print(json.dumps(embed.build(a.build, a.dist, a.threads), indent=1))
     else:
-        n = build_site.build(a.build, a.dist, a.base, os.environ.get("CF_BEACON_TOKEN", "").strip())
+        n = build_site.build(a.build, a.dist, a.base, os.environ.get("GOATCOUNTER_CODE", "").strip())
         print(f"site: {n} talk pages")
     print(f"{a.step}: {time.time() - t0:.1f}s")
 

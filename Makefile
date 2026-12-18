@@ -6,7 +6,7 @@ PAGEFIND ?= npx -y pagefind@1.5.2
 PY ?= python3
 PORT ?= 8000
 PARALLEL ?= 3
-export MM_RAW MM_SITE SITE_BASE CF_BEACON_TOKEN
+export MM_RAW MM_SITE SITE_BASE GOATCOUNTER_CODE
 
 .PHONY: fetch site-fetch records opus-pass data site embed serve clean install-ingest test book book-publish
 

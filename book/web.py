@@ -1,6 +1,6 @@
 """The Bulgarian recipes as a section of the site.
 
-/bg/            a search bar over every recipe (title, ingredients, tags) and the site's recipe categories
+/bg/recepti/    a search bar over every recipe (title, ingredients, tags) and the site's recipe categories
 /bg/c/<slug>/   one category: its recipes as photo cards, with a filter
 /bg/r/<id>/     one recipe
 
@@ -141,7 +141,7 @@ def shell(base: str, title: str, body: str, beacon: str, scripts: str = "") -> s
 <link rel="stylesheet" href="{base}assets/bg.css">
 </head>
 <body class="bg">
-<header class="top"><a class="brand" href="{base}bg/">Рецепти</a><nav><a href="{base}">← Търсене</a><a href="{PDF_URL}">PDF</a><a href="{base}recipes/" lang="en">English</a></nav></header>
+<header class="top"><a class="brand" href="{base}bg/recepti/">Рецепти</a><nav><a href="{base}">← Търсене</a><a href="{PDF_URL}">PDF</a><a href="{base}en/recipes/" lang="en">English</a></nav></header>
 {body}
 {scripts}{beacon}</body>
 </html>
@@ -153,7 +153,7 @@ def recipe_page(r: dict, t: dict, base: str, beacon: str) -> str:
     cats = [c for c in r["categories"] if c not in source.TAGS]
     links = " · ".join(f'<a href="{base}bg/c/{slug(c)}/">{E(label_bg(c))}</a>' for c in cats)
     body = f"""<main class="doc recipe-bg">
-<p class="crumb"><a href="{base}bg/">↑ Рецепти</a></p>
+<p class="crumb"><a href="{base}bg/recepti/">↑ Рецепти</a></p>
 {img}
 <h1>{E(t["title"])}</h1>
 {recipe_body(r, t)}
@@ -256,7 +256,7 @@ def index_page(entries, cats, base, beacon, thumbs) -> str:
 
 def category_page(name: str, rts, base, beacon, thumbs, note: str = "") -> str:
     body = f"""<main class="browse">
-<p class="crumb"><a href="{base}bg/">↑ Рецепти</a></p>
+<p class="crumb"><a href="{base}bg/recepti/">↑ Рецепти</a></p>
 <h1>{E(name)}</h1>
 {note}{search_form("Търсете в " + name.lower(), tag_select=True)}
 {recipe_list([card(r, t, base, thumbs) for r, t in rts])}
@@ -296,5 +296,5 @@ def build(store: str, bg_zip: str, dist: str, base: str, beacon: str, write) -> 
         write(os.path.join(dist, "bg", "c", page_slug, "index.html"), category_page(name, rts, base, beacon, thumbs, note))
     write(os.path.join(dist, "bg", "c", "all", "index.html"),
           category_page(ALL, ordered(ALL, entries), base, beacon, thumbs))
-    write(os.path.join(dist, "bg", "index.html"), index_page(entries, cats, base, beacon, thumbs))
+    write(os.path.join(dist, "bg", "recepti", "index.html"), index_page(entries, cats, base, beacon, thumbs))
     return {"recipes": len(entries), "sha256": sha256(bg_zip)}
