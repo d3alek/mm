@@ -65,3 +65,12 @@ mark { background: var(--mark); color: inherit; }
 .doc .lead { display: block; max-width: 100%; height: auto; margin: 12px 0; border-radius: 6px; }
 .doc .shop a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
 .list li a.inline { display: inline; }
+
+/* Category tiles: /bg/recepti/ and /en/recipes/, hidden while a search or filter shows the list. */
+.bg-index h2, .cats-index h2 { font-size: 1.15rem; margin: 1.8rem 0 0.6rem; color: var(--accent); }
+.tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 14px; }
+.tiles a { display: block; text-decoration: none; color: var(--fg); }
+.tiles img, .tiles .noimg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--line); }
+.tiles b { display: block; margin-top: 6px; line-height: 1.25; font-weight: 600; }
+.tiles small { color: var(--muted); font-size: 0.85rem; }
+#cats[hidden], #list:empty { display: none; }

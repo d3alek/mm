@@ -1,6 +1,7 @@
 // List pages (talks, articles, recipes, products): filter rows by words and by <select data-key>,
 // matching the select's value against the row's data-<key> ("|"-separated for several values).
-// data-gate="<id>" on #count: rows stay hidden until something is typed, and element <id> shows instead.
+// data-gate="<id>" on #count: rows stay hidden, and element <id> shows instead, until something is typed or
+// picked, or the address has ?all=1 (the "All recipes" tile).
 (function () {
   var q = document.getElementById("q");
   var count = document.getElementById("count");
@@ -8,6 +9,7 @@
   var rows = Array.prototype.slice.call(document.querySelectorAll("#list li"));
   var gate = count.dataset.gate && document.getElementById(count.dataset.gate);
   var params = new URLSearchParams(location.search);
+  var all = params.get("all") || "";
   q.value = params.get("q") || "";
   selects.forEach(function (s) { s.value = params.get(s.dataset.param) || ""; });
 
@@ -34,7 +36,7 @@
     });
     var words = q.value.toLowerCase().split(/\s+/).filter(Boolean).map(stem);
     var shown = 0;
-    var closed = gate && !words.length;
+    var closed = gate && !words.length && !all && selects.every(function (s) { return !s.value; });
     rows.forEach(function (li) {
       var text = li.textContent.toLowerCase();
       var ok = !closed && selects.every(function (s) { return !s.value || has(li, s.dataset.key, s.value); }) &&
@@ -45,7 +47,7 @@
     if (gate) gate.hidden = !closed;
     count.textContent = closed ? "" : shown + " " + (count.dataset.of || "of") + " " + rows.length + " " + count.dataset.noun;
     var url = new URL(location.href);
-    [["q", q.value]].concat(selects.map(function (s) { return [s.dataset.param, s.value]; })).forEach(function (kv) {
+    [["q", q.value], ["all", all]].concat(selects.map(function (s) { return [s.dataset.param, s.value]; })).forEach(function (kv) {
       if (kv[1]) url.searchParams.set(kv[0], kv[1]); else url.searchParams.delete(kv[0]);
     });
     history.replaceState(null, "", url);
