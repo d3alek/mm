@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 from html import escape
+from urllib.parse import quote
 
 from . import mmsite
 
@@ -45,6 +46,14 @@ def video_url(video: dict | None, sec: int | None = None) -> str | None:
     return None if sec is not None else url
 
 
+def header(base: str) -> str:
+    """The menu bar of every page, the Bulgarian ones too."""
+    return (f'<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav>'
+            f'<a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a>'
+            f'<a href="{base}en/recipes/">Recipes</a><a href="{base}products/">Products</a>'
+            f'<a href="{base}bg/recepti/" lang="bg">Рецепти</a></nav></header>')
+
+
 def page(base: str, title: str, body: str, beacon: str, head: str = "") -> str:
     return f"""<!doctype html>
 <html lang="en">
@@ -56,7 +65,7 @@ def page(base: str, title: str, body: str, beacon: str, head: str = "") -> str:
 <link rel="stylesheet" href="{base}assets/style.css">
 {head}</head>
 <body>
-<header class="top" data-pagefind-ignore="all"><a class="brand" href="{base}">{SITE_NAME}</a><nav><a href="{base}">Search</a><a href="{base}browse/">Talks</a><a href="{base}articles/">Articles</a><a href="{base}en/recipes/">Recipes</a><a href="{base}products/">Products</a><a href="{base}bg/recepti/" lang="bg">Рецепти</a></nav></header>
+{header(base)}
 {body}
 {beacon}</body>
 </html>
@@ -137,17 +146,19 @@ def browse_page(talks: list[dict], base: str, beacon: str) -> str:
 
 
 def list_page(base: str, beacon: str, heading: str, title: str, noun: str, placeholder: str, selects: str,
-              rows: list[str], intro: str = "") -> str:
+              rows: list[str], intro: str = "", gate: str = "") -> str:
+    """gate: shown instead of the rows until something is typed or picked (data-gate in browse.js)."""
     body = f"""<main class="browse">
 <h1>{escape(heading)}</h1>
 {intro}<form class="filters" onsubmit="return false">
 <input id="q" type="search" placeholder="{escape(placeholder)}" aria-label="{escape(placeholder)}">
 {selects}
 </form>
-<p id="count" class="count" data-noun="{escape(noun)}"></p>
+<p id="count" class="count" data-noun="{escape(noun)}"{' data-gate="cats"' if gate else ""}></p>
 <ul id="list" class="list">
 {chr(10).join(rows)}
 </ul>
+{f'<div id="cats" class="cats-index">{gate}</div>' if gate else ""}
 </main>
 <script src="{base}assets/browse.js" defer></script>"""
     return page(base, f"{title} · {SITE_NAME}", body, beacon)
@@ -207,7 +218,7 @@ def doc_page(r: dict, base: str, beacon: str) -> str:
     return page(base, f"{r['title']} · {SITE_NAME}", body, beacon)
 
 
-def recipes_page(recipes: list[dict], base: str, beacon: str) -> str:
+def recipes_page(recipes: list[dict], base: str, beacon: str, thumbs: set[str]) -> str:
     rows = []
     for r in sorted(recipes, key=lambda r: r["title"].lower()):
         labels = sorted({c.split(" › ")[-1] for c in r["categories"]})
@@ -230,7 +241,29 @@ def recipes_page(recipes: list[dict], base: str, beacon: str) -> str:
     years = sorted({year(r) for r in recipes}, reverse=True)
     selects = cat_select + "\n" + select("fy", "y", "year", "Years", years)
     return list_page(base, beacon, f"{len(recipes)} recipes", "Recipes", "recipes", "Title or ingredients, e.g. potato garlic",
-                     selects, rows)
+                     selects, rows, gate=category_tiles(recipes, base, thumbs))
+
+
+def category_tiles(recipes: list[dict], base: str, thumbs: set[str]) -> str:
+    """The site's recipe categories as photo tiles, as on /bg/recepti/; shown until a search or filter starts."""
+    from book import web
+    here = f"{base}en/recipes/"
+    photo = web.photo_picker(base, thumbs)
+    by_cat: dict[str, list[dict]] = {}
+    for r in sorted(recipes, key=lambda r: r["title"].lower()):
+        for c in r["categories"]:
+            by_cat.setdefault(c, []).append(r)
+    newest = sorted(recipes, key=lambda r: r["date"] or "", reverse=True)
+    sections = []
+    for group, cs in web.grouped(by_cat, lambda c: c.split(" › ")[-1]):
+        rs = lambda c: sorted(by_cat[c], key=lambda r: r["date"] or "", reverse=True) if c in web.NEWEST_FIRST else by_cat[c]
+        tiles = [web.tile(f"{here}?category={quote(c)}", c.split(" › ")[-1], f"{len(by_cat[c])} recipes",
+                          photo([r["id"] for r in rs(c)])) for c in cs]
+        if group == "":
+            tiles.append(web.tile(f"{here}?all=1", "All recipes", f"{len(recipes)} recipes", photo([r["id"] for r in newest])))
+        heading = f"<h2>{escape(group)}</h2>" if group else ""
+        sections.append(f'<section>{heading}<ul class="tiles">{"".join(tiles)}</ul></section>')
+    return "\n".join(sections)
 
 
 def articles_page(articles: list[dict], base: str, beacon: str) -> str:
@@ -331,13 +364,16 @@ def build(build_dir: str, dist: str, base: str, goatcounter: str) -> int:
         docs.append(r)
     write(os.path.join(dist, "browse", "index.html"), browse_page(talks, base, beacon))
     write(os.path.join(dist, "articles", "index.html"), articles_page([d for d in docs if d["kind"] == "article"], base, beacon))
-    write(os.path.join(dist, "en", "recipes", "index.html"), recipes_page([d for d in docs if d["kind"] == "recipe"], base, beacon))
     write(os.path.join(dist, "products", "index.html"), products_page([d for d in docs if d["kind"] == "product"], base, beacon))
     write(os.path.join(dist, "index.html"), search_page(talks, docs, base, beacon))
     bg_zip = os.path.join(os.environ.get("MM_RAW", "data/raw"), "recipes-bg.zip")
     if os.path.exists(bg_zip):
         from book import web
         manifest["source"]["recipes_bg"] = web.build(mmsite.default_store(), bg_zip, dist, base, beacon, write)
+    img = os.path.join(dist, "bg", "img")
+    thumbs = {f[:-4] for f in os.listdir(img)} if os.path.isdir(img) else set()
+    write(os.path.join(dist, "en", "recipes", "index.html"),
+          recipes_page([d for d in docs if d["kind"] == "recipe"], base, beacon, thumbs))
     for path, to in REDIRECTS.items():
         write(os.path.join(dist, path, "index.html"), redirect_page(base + to))
     write(os.path.join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n")

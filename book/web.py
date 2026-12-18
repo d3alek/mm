@@ -16,6 +16,7 @@ from html import escape as E
 from book import source, translate
 from book.blocks import recipe_body, sort_key
 from book.publish import PDF_URL
+from pipeline.build_site import header
 
 # Site category groups, in the order the index shows them; "" holds the site's ungrouped categories.
 GROUPS = [
@@ -141,7 +142,7 @@ def shell(base: str, title: str, body: str, beacon: str, scripts: str = "") -> s
 <link rel="stylesheet" href="{base}assets/bg.css">
 </head>
 <body class="bg">
-<header class="top"><a class="brand" href="{base}bg/recepti/">Рецепти</a><nav><a href="{base}">← Търсене</a><a href="{PDF_URL}">PDF</a><a href="{base}en/recipes/" lang="en">English</a></nav></header>
+{header(base)}
 {body}
 {scripts}{beacon}</body>
 </html>
@@ -190,9 +191,33 @@ def recipe_list(cards: list[str], gated: bool = False) -> str:
             f'<ul id="list" class="list cards">\n{chr(10).join(cards)}\n</ul>')
 
 
-def tile(href: str, name: str, n: int, thumb: str | None) -> str:
+def tile(href: str, name: str, count: str, thumb: str | None) -> str:
     img = f'<img src="{thumb}" alt="" loading="lazy" width="360" height="240">' if thumb else '<span class="noimg"></span>'
-    return f'<li><a href="{href}">{img}<b>{E(name)}</b><small>{n} рецепти</small></a></li>'
+    return f'<li><a href="{href}">{img}<b>{E(name)}</b><small>{E(count)}</small></a></li>'
+
+
+def grouped(categories, label) -> list[tuple[str, list[str]]]:
+    """Site categories by group, groups in GROUPS order, each group sorted by label with New Recipes first."""
+    by_group: dict[str, list[str]] = {}
+    for c in categories:
+        by_group.setdefault(split(c)[0], []).append(c)
+    known = [g for g, _ in GROUPS]
+    return [(g, sorted(by_group[g], key=lambda c: (c not in NEWEST_FIRST, sort_key(label(c)))))
+            for g in known + sorted(g for g in by_group if g not in known) if g in by_group]
+
+
+def photo_picker(base: str, thumbs: set[str]):
+    """ids -> the first photo among them that no earlier tile shows, so neighbouring tiles differ."""
+    used: set[str] = set()
+
+    def pick(ids) -> str | None:
+        ids = [i for i in ids if i in thumbs]
+        rid = next((i for i in ids if i not in used), ids[0] if ids else None)
+        if not rid:
+            return None
+        used.add(rid)
+        return f"{base}bg/img/{rid}.jpg"
+    return pick
 
 
 def ordered(category: str, entries: list[tuple[dict, dict]]) -> list[tuple[dict, dict]]:
@@ -211,33 +236,16 @@ def categories(entries: list[tuple[dict, dict]]) -> dict[str, list[tuple[dict, d
 
 
 def index_page(entries, cats, base, beacon, thumbs) -> str:
-    used: set[str] = set()
-
-    def first_thumb(rts):
-        """The first photo in the category that no earlier tile shows, so neighbouring tiles differ."""
-        ids = [r["id"] for r, _ in rts if r["id"] in thumbs]
-        rid = next((i for i in ids if i not in used), ids[0] if ids else None)
-        if not rid:
-            return None
-        used.add(rid)
-        return f"{base}bg/img/{rid}.jpg"
-
-    by_group: dict[str, list[str]] = {}
-    for c in cats:
-        if c != OTHER:
-            by_group.setdefault(split(c)[0], []).append(c)
+    photo = photo_picker(base, thumbs)
+    ids = lambda rts: [r["id"] for r, _ in rts]
     sections = []
-    known = [g for g, _ in GROUPS]
-    for group, name in GROUPS + [(g, g) for g in sorted(by_group) if g not in known]:
-        cs = by_group.get(group)
-        if not cs:
-            continue
-        cs.sort(key=lambda c: (c not in NEWEST_FIRST, sort_key(label_bg(c))))
-        tiles = [tile(f"{base}bg/c/{slug(c)}/", label_bg(c), len(cats[c]), first_thumb(cats[c])) for c in cs]
+    for group, cs in grouped([c for c in cats if c != OTHER], label_bg):
+        tiles = [tile(f"{base}bg/c/{slug(c)}/", label_bg(c), f"{len(cats[c])} рецепти", photo(ids(cats[c]))) for c in cs]
         if group == "":
-            tiles.append(tile(f"{base}bg/c/all/", ALL, len(entries), first_thumb(ordered(ALL, entries))))
+            tiles.append(tile(f"{base}bg/c/all/", ALL, f"{len(entries)} рецепти", photo(ids(ordered(ALL, entries)))))
             if OTHER in cats:
-                tiles.append(tile(f"{base}bg/c/other/", OTHER, len(cats[OTHER]), first_thumb(cats[OTHER])))
+                tiles.append(tile(f"{base}bg/c/other/", OTHER, f"{len(cats[OTHER])} рецепти", photo(ids(cats[OTHER]))))
+        name = dict(GROUPS).get(group, group)
         heading = f"<h2>{E(name)}</h2>" if name else ""
         sections.append(f'<section>{heading}<ul class="tiles">{"".join(tiles)}</ul></section>')
     cards = [card(r, t, base, thumbs) for r, t in sorted(entries, key=lambda rt: sort_key(rt[1]["title"]))]
