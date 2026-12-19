@@ -344,9 +344,10 @@ def product_card(r: dict, base: str) -> str:
            if r.get("photo") else '<span class="noimg"></span>')
     brand = f'<small>{escape(r["brand"])}</small>' if r.get("brand") else ""
     exact, near = exact_and_near(r)
-    shops = "".join(f'<span>{escape(m["shop"])}</span>' for m in exact)
-    shops += "".join(f'<span class="near" title="Similar product">≈ {escape(m["shop"])}</span>'
-                     for m in near if m["shop"] not in {e["shop"] for e in exact})
+    same = list(dict.fromkeys(m["shop"] for m in exact))
+    similar = [s for s in dict.fromkeys(m["shop"] for m in near) if s not in same]
+    shops = "".join(f'<span>{escape(s)}</span>' for s in same)
+    shops += "".join(f'<span class="near" title="Similar product">≈ {escape(s)}</span>' for s in similar)
     bg = f'<span class="bgtags" aria-label="In Bulgarian shops">{shops}</span>' if shops else ""
     where = "bg|near" if exact else "near" if near else ""
     return (f'<li data-c="{escape(r["category"])}" data-w="{where}">'

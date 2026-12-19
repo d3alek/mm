@@ -50,12 +50,14 @@ product photo in `data/site/img/`, and the site serves that copy: a visitor's br
 or a shop for a picture, which would tell them which product someone looks at.
 
 Each product page has medicalmedium.com's own shop link and, where one exists, Bulgarian shops that sell the exact
-same product (same brand and variant; the pack size can differ). Those are kept by hand in `links/shops-bg.json`,
+same product (same brand and variant; the pack size can differ; a regional twin such as an EU model code counts).
+Below those come similar products, each labelled "same brand, other variant" or "another brand" with how it differs;
+the product cards mark them "≈ shop". Those are kept by hand in `links/shops-bg.json`,
 keyed by the medicalmedium.com shop link:
 
 ```bash
 python -m links.shops_bg merge research/*.jsonl --products products.json   # add researched matches
-python -m links.shops_bg check                                             # reopen every shop page
+python -m links.shops_bg check                                             # reopen every shop page (slow: shops rate-limit)
 ```
 
 A match you remove by hand stays removed if you add its URL to `"rejected"`.

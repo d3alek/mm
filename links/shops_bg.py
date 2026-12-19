@@ -97,24 +97,40 @@ def merge(outs: list[str], products_path: str):
     print(f"added {added} matches; {sum(bool(e['matches']) for e in data.values())} products have one")
 
 
-def check():
-    """Reopen every shop page: report pages that fail or no longer name the brand."""
+def page(url: str, tries: int = 4) -> tuple[int, str]:
+    """GET a shop page; a 429 waits a minute and tries again."""
+    for _ in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.status, r.read().decode("utf-8", "replace")
+        except Exception as ex:
+            if getattr(ex, "code", 0) != 429:
+                return getattr(ex, "code", 0), ""
+            time.sleep(60)
+    return 429, ""
+
+
+def expected_words(entry: dict, m: dict) -> list[str]:
+    """Words the page must contain: MM's brand for the same brand, else the longest word of the shop's own title."""
+    if m.get("kind") != "alternative":
+        return re.findall(r"\w{3,}", (entry.get("brand") or "").lower())
+    words = re.findall(r"\w{4,}", m["title"].lower())
+    return [max(words, key=len)] if words else []
+
+
+def check(gap_s: float = 3):
+    """Reopen every shop page: report pages that fail or no longer name what was matched."""
     bad = 0
     for link, e in sorted(load().get("products", {}).items()):
         for m in e.get("matches") or []:
-            try:
-                req = urllib.request.Request(m["url"], headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    html = r.read().decode("utf-8", "replace")
-                    status = r.status
-            except Exception as ex:
-                status, html = getattr(ex, "code", 0), ""
-            words = [w for w in re.findall(r"\w{3,}", (e.get("brand") or "").lower())]
-            named = all(w in html.lower() for w in words) if words else True
+            status, html = page(m["url"])
+            words = expected_words(e, m)
+            named = all(w in html.lower() for w in words)
             if status != 200 or not named:
                 bad += 1
-                print(f"{status} {'brand ok' if named else 'BRAND MISSING'} {e['product']} · {m['shop']} {m['url']}")
-            time.sleep(1)
+                print(f"{status} {'named' if named else 'NOT NAMED ' + ' '.join(words)} {e['product']} · {m['shop']} {m['url']}", flush=True)
+            time.sleep(gap_s)
     print(f"{bad} problem pages")
     return bad
 
