@@ -95,3 +95,8 @@ mark { background: var(--mark); color: inherit; }
 .doc .lookfor { font-size: 1.05rem; }
 .doc .terms span { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); }
 .bgshops .differs { display: block; font-size: 0.9rem; }
+.said { list-style: none; padding: 0; margin: 0; }
+.said li { margin: 0 0 14px; }
+.said .point { font-weight: 600; margin: 0 0 4px; }
+.said blockquote { margin: 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); }
+.said .src { font-size: 0.85rem; color: var(--muted); margin: 4px 0 0; }

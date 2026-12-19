@@ -132,6 +132,7 @@ def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
                 d["shop_title"], d["shop_via"] = known["amazon_title"], "gone"
             t = types.get(d["shop"]) or {}
             d["look_for"], d["bg_terms"] = t.get("look_for"), t.get("bg") or []
+            d["said"] = t.get("said") or []  # references into the talks; build_site fills in his words
             d["blocks"] += [("p", d["look_for"])] if d["look_for"] else []
             d["blocks"] += [("p", f"{m['shop']}: {m['title']}") for m in d["bg"] if not m.get("doubt")]
     stats["products_in_bg"] = sum(any(not m.get("doubt") for m in d.get("bg") or []) for d in docs)

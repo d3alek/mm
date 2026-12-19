@@ -321,6 +321,34 @@ def look_for(r: dict) -> str:
     return f'<h2>What to look for</h2><p class="lookfor">{escape(r["look_for"])}</p>{terms}'
 
 
+def in_his_words(r: dict, base: str) -> str:
+    """Anthony's own words on this kind of product, each linked to its moment in the talk."""
+    items = []
+    for q in r.get("said_text") or []:
+        sec = int(q["t"]) // SECTION_S * SECTION_S
+        when = f', {escape(q["date"])}' if q.get("date") else ""
+        items.append(f'<li><p class="point">{escape(q["point"])}</p><blockquote>“{escape(q["text"])}”</blockquote>'
+                     f'<p class="src"><a href="{base}t/{q["talk"]}/#t{sec}">{escape(q["title"])}</a>{when}</p></li>')
+    return f'<h2>In his words</h2><ul class="said">{"".join(items)}</ul>' if items else ""
+
+
+def resolve_said(r: dict, build_dir: str, talk_ids: set, cache: dict) -> None:
+    """Fill in the transcript text behind a product's references (the text itself is never committed)."""
+    out = []
+    for q in r.get("said") or []:
+        if q["talk"] not in talk_ids:
+            continue
+        if q["talk"] not in cache:
+            with open(os.path.join(build_dir, "records", q["talk"] + ".json"), encoding="utf-8") as f:
+                cache[q["talk"]] = json.load(f)
+        t = cache[q["talk"]]
+        cues = t["cues"][q["cue_from"]:q["cue_to"] + 1]
+        if cues:
+            out.append({"talk": q["talk"], "t": cues[0]["t"], "text": " ".join(c["text"].strip() for c in cues),
+                        "point": q["point"], "title": t["title"], "date": t.get("date")})
+    r["said_text"] = out
+
+
 def where_to_buy(r: dict) -> str:
     """The product page: what kind of product it is, medicalmedium.com's own link, then Bulgarian shops with the same product."""
     found = ""
@@ -334,7 +362,7 @@ def where_to_buy(r: dict) -> str:
         bg = (f'<h2>In Bulgarian shops</h2><ul class="bgshops">{"".join(map(shop_item, sure))}</ul>'
               f'<p class="hint">The same brand and product, found in shops based in Bulgaria; the pack size can differ. '
               f'Prices and stock change: check the shop.</p>')
-    return (f'{look_for(r)}<h2>Where to buy</h2>{found}'
+    return (f'{look_for(r)}{r.get("said_html", "")}<h2>Where to buy</h2>{found}'
             f'<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Medical Medium\'s shop link</a></p>'
             f'{bg}')
 
@@ -345,7 +373,8 @@ def product_card(r: dict, base: str) -> str:
     brand = f'<small>{escape(r["brand"])}</small>' if r.get("brand") else ""
     shops = "".join(f'<span>{escape(s)}</span>' for s in dict.fromkeys(m["shop"] for m in sure_matches(r)))
     bg = f'<span class="bgtags" aria-label="In Bulgarian shops">{shops}</span>' if shops else ""
-    words = " ".join([r.get("shop_title") or "", r.get("look_for") or "", *(r.get("bg_terms") or [])])
+    words = " ".join([r.get("shop_title") or "", r.get("look_for") or "", *(r.get("bg_terms") or []),
+                      *(q["point"] for q in r.get("said") or [])])
     return (f'<li data-c="{escape(r["category"])}" data-w="{"bg" if shops else ""}">'
             f'<a href="{doc_href(base, r)}">{img}<b>{escape(r["title"])}</b>{brand}</a>{bg}'
             f'<span hidden>{escape(words)}</span></li>')
@@ -427,11 +456,14 @@ def build(build_dir: str, dist: str, base: str, goatcounter: str) -> int:
     for t in talks:
         with open(os.path.join(build_dir, "records", t["id"] + ".json"), encoding="utf-8") as f:
             write(os.path.join(dist, "t", t["id"], "index.html"), talk_page(json.load(f), base, beacon))
-    docs = []
+    docs, talk_ids, cache = [], {t["id"] for t in talks}, {}
     for d in manifest.get("pages", []):
         with open(os.path.join(build_dir, "pages", d["id"] + ".json"), encoding="utf-8") as f:
             r = json.load(f)
         copy_photo(r, dist)
+        if r["kind"] == "product":
+            resolve_said(r, build_dir, talk_ids, cache)
+            r["said_html"] = in_his_words(r, base)
         write(os.path.join(dist, "w", r["id"], "index.html"), doc_page(r, base, beacon))
         docs.append(r)
     write(os.path.join(dist, "browse", "index.html"), browse_page(talks, base, beacon))

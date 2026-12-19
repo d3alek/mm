@@ -138,7 +138,8 @@ def check(gap_s: float = 3):
 
 
 def types(outs: list[str]):
-    """Research lines {link, look_for, bg} → links/product-types.json: what kind of product each link stands for."""
+    """Research lines {link, look_for, bg, said?} → links/product-types.json: what kind of product each link stands for.
+    said holds references to Anthony's words ({talk, cue_from, cue_to, point}); never the transcript text."""
     data = records.load_shops_bg(records.PRODUCT_TYPES)
     for path in outs:
         with open(path, encoding="utf-8") as f:
@@ -146,6 +147,8 @@ def types(outs: list[str]):
                 if line.strip():
                     r = json.loads(line)
                     data[r["link"]] = {"look_for": r["look_for"], "bg": r.get("bg") or []}
+                    if r.get("said"):
+                        data[r["link"]]["said"] = [{k: q[k] for k in ("talk", "cue_from", "cue_to", "point")} for q in r["said"]]
     with open(records.PRODUCT_TYPES, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")

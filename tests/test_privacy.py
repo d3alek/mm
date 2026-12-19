@@ -66,3 +66,21 @@ class ProductList(unittest.TestCase):
         self.assertNotIn("In Bulgarian shops</h2>", page)
         self.assertIn("What to look for", page)
         self.assertIn("спирулина на прах", page)
+
+
+class InHisWords(unittest.TestCase):
+    def test_quote_comes_from_the_talk_record_and_links_to_its_moment(self):
+        import tempfile, json as j
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "records"))
+            cues = [{"t": 60.0, "e": 64.0, "text": "intro"}, {"t": 95.5, "e": 99.0, "text": "No oil in nut butter."},
+                    {"t": 99.0, "e": 102.0, "text": "Check the jar."}]
+            with open(os.path.join(d, "records", "talk1.json"), "w") as f:
+                j.dump({"id": "talk1", "title": "Nut Butters", "date": "2022-12-02", "cues": cues}, f)
+            r = dict(ProductPhotos.PRODUCT, said=[{"talk": "talk1", "cue_from": 1, "cue_to": 2, "point": "No added oil."},
+                                                  {"talk": "gone", "cue_from": 0, "cue_to": 0, "point": "x"}])
+            build_site.resolve_said(r, d, {"talk1"}, {})
+            html = build_site.in_his_words(r, "/")
+        self.assertIn("No oil in nut butter. Check the jar.", html)
+        self.assertIn('href="/t/talk1/#t90"', html)
+        self.assertEqual(len(r["said_text"]), 1)
