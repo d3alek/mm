@@ -126,7 +126,8 @@ def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
             d["bg"] = known.get("matches") or []
             d["brand"] = d.get("brand") or known.get("brand")
             d["blocks"] += [("p", f"{m['shop']}: {m['title']}") for m in d["bg"]]
-    stats["products_in_bg"] = sum(bool(d.get("bg")) for d in docs)
+    stats["products_in_bg"] = sum(any(m.get("kind", "exact") == "exact" for m in d.get("bg") or []) for d in docs)
+    stats["products_near_bg"] = sum(bool(d.get("bg")) for d in docs) - stats["products_in_bg"]
     recs = [mmsite.as_record(d) for d in docs]
     return recs, stats, {"url": mmsite.ORIGIN, "pages": len(recs), "sha256": mmsite.digest(docs)}
 

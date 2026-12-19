@@ -1125,6 +1125,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "differs": "EU version (model 5K45SSEWH, 230 V).",
      "price": "€480.00",
      "shop": "kitchenshop.bg",
      "size": "4.3 L bowl",
@@ -1359,6 +1360,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "differs": "EU version (model NB1206DGCC, 230 V).",
      "price": "€124.99",
      "shop": "techmart.bg",
      "size": "1200 W, 0.9 L cup + extra cup",
@@ -3161,6 +3163,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "differs": "EU version: Yogi Tea's European blend differs from the US recipe.",
      "price": "€4.06",
      "shop": "remedium.bg",
      "size": "17 bags",
@@ -3175,6 +3178,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "differs": "EU version: Yogi Tea's European blend differs from the US recipe.",
      "price": "€3.68",
      "shop": "subra.bg",
      "size": "17 bags (30.6 g)",

@@ -53,4 +53,17 @@ class ProductList(unittest.TestCase):
         """browse.js counts and filters every li in #list, so a card must not nest list items."""
         html = build_site.products_page([ProductPhotos.PRODUCT, dict(ProductPhotos.PRODUCT, id="p2", bg=[])], "/", "")
         self.assertEqual(len(re.findall(r"<li[ >]", html)), 2)
-        self.assertIn('data-w="bg"', html)
+        self.assertIn('data-w="bg|near"', html)
+
+    def test_near_matches_are_labelled(self):
+        near = {"shop": "prirodnik.com", "url": "https://prirodnik.com/p", "title": "Vimergy Spirulina 500 g", "size": "500 g",
+                "price": "€30.00", "checked": "2026-12-19", "kind": "variant", "differs": "500 g instead of 250 g."}
+        r = dict(ProductPhotos.PRODUCT, bg=[near])
+        card = build_site.products_page([r], "/", "")
+        self.assertIn('data-w="near"', card)
+        self.assertIn("≈ prirodnik.com", card)
+        page = build_site.doc_page(r, "/", "")
+        self.assertNotIn("<h2>In Bulgarian shops</h2>", page)
+        self.assertIn("Similar, in Bulgarian shops", page)
+        self.assertIn("Same brand, other variant", page)
+        self.assertIn("500 g instead of 250 g.", page)

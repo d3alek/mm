@@ -4,12 +4,16 @@
     python -m links.shops_bg check                                          # reopen every shop page
 
 The research (an agent per category, see the PR) writes one JSON line per product: id, brand, product,
-status, matches [{shop, url, title_at_shop, size, price, in_stock, checked}]. Only status "exact" is
-merged. Every product whose brand the research named gets an entry, so the site can show the brand.
+status, matches [{kind, shop, url, title_at_shop, size, price, in_stock, differs, checked}]. A match's
+kind is "exact" (the same product; a regional twin such as an EU model code counts), "variant" (same
+brand, another size or variant) or "alternative" (another brand's equivalent); without a kind, a match
+counts only when the line's status is "exact". Every product whose brand the research named gets an
+entry, so the site can show the brand.
 shops-bg.json is keyed by the product's medicalmedium.com shop link, which names the exact
 product better than the tile, and is edited by hand after review: a removed match stays removed
 because `merge` skips the URLs listed in "rejected". Shape: {"products": {link: {product, brand,
-matches: [{shop, url, title, size, price, checked}]}}, "rejected": [url, ...]}.
+matches: [{shop, url, title, size, price, checked, kind?, differs?}]}}, "rejected": [url, ...]}.
+A match without a kind is exact; matches are kept in the order exact, variant, alternative.
 """
 import argparse
 import json
@@ -22,6 +26,7 @@ import urllib.request
 from pipeline import mmsite, records
 
 UA = mmsite.USER_AGENT
+KINDS = ("exact", "variant", "alternative")
 
 
 def load() -> dict:
@@ -69,19 +74,25 @@ def merge(outs: list[str], products_path: str):
                 r = json.loads(line)
                 r["brand"] = clean_brand(r.get("brand"))
                 p = by_id.get(r["id"])
-                if not p or not (r.get("brand") or r.get("status") == "exact"):
+                ms = [m for m in r.get("matches") or [] if m.get("kind", "exact" if r.get("status") == "exact" else None) in KINDS]
+                if not p or not (r.get("brand") or ms):
                     continue
                 entry = data.setdefault(p["shop"], {"product": p["title"], "brand": r.get("brand"), "matches": []})
                 entry["brand"] = entry.get("brand") or r.get("brand")
-                if r.get("status") != "exact":
-                    continue
                 have = {m["url"] for m in entry["matches"]}
-                for m in r.get("matches") or []:
+                for m in ms:
                     if ascii_url(m["url"]) in have or ascii_url(m["url"]) in rejected or m.get("in_stock") is False:
                         continue
-                    entry["matches"].append({"shop": m["shop"], "url": ascii_url(m["url"]), "title": m["title_at_shop"],
-                                             "size": m.get("size"), "price": euros(m.get("price")), "checked": m["checked"]})
+                    new = {"shop": m["shop"], "url": ascii_url(m["url"]), "title": m["title_at_shop"],
+                           "size": m.get("size"), "price": euros(m.get("price")), "checked": m["checked"]}
+                    if m.get("kind", "exact") != "exact":
+                        new["kind"] = m["kind"]
+                    if m.get("differs"):
+                        new["differs"] = m["differs"]
+                    entry["matches"].append(new)
+                    have.add(new["url"])
                     added += 1
+                entry["matches"].sort(key=lambda m: KINDS.index(m.get("kind", "exact")))
     save(full)
     print(f"added {added} matches; {sum(bool(e['matches']) for e in data.values())} products have one")
 

@@ -92,3 +92,6 @@ mark { background: var(--mark); color: inherit; }
 .bgshops a { font-weight: 600; margin-right: 8px; }
 .bgshops span { display: block; }
 .bgshops small { color: var(--muted); }
+.bgtags span.near { background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.bgshops em { display: block; font-style: normal; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted, #777); }
+.bgshops .differs { display: block; font-size: 0.9rem; }
