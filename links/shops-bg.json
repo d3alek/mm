@@ -59,6 +59,33 @@
    ],
    "product": "Laundry Bleach Non Chlorine"
   },
+  "https://amzn.to/33EYwWz": {
+   "amazon_title": "Green Valley Organics Peas | Certified Organic | Non-GMO Project Verified | Deliciously Succulent, Creamy Sweet | 15 oz can (Pack of 4)",
+   "brand": "Green Valley Organics",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Green, Germany): organic fine peas in water with sea salt, 350 g instead of 4 x 15 oz cans; the shop does not say whether it is a jar or a can.",
+     "kind": "alternative",
+     "price": "€3.32",
+     "shop": "prirodnik.com",
+     "size": "350 гр.",
+     "title": "Био грах, фин, 350 гр.",
+     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B3%D1%80%D0%B0%D1%85-%D1%84%D0%B8%D0%BD-350-%D0%B3%D1%80"
+    },
+    {
+     "checked": "2026-12-19",
+     "differs": "Same Green organic fine peas as at prirodnik.com, 350 g instead of 4 x 15 oz cans; jar or can not stated.",
+     "kind": "alternative",
+     "price": "€3.32",
+     "shop": "zelen.bg",
+     "size": "350 g",
+     "title": "Био Грах Фин,  350g, Green",
+     "url": "https://zelen.bg/products/bio-grah-fin-green-350-g"
+    }
+   ],
+   "product": "Peas"
+  },
   "https://amzn.to/3Dr4Csr": {
    "brand": "Solely",
    "matches": [
@@ -85,6 +112,12 @@
    ],
    "product": "Dried Banana Bites"
   },
+  "https://amzn.to/3E9WWZc": {
+   "amazon_title": "Alvita Organic Red Clover Herbal Tea - Made with Premium Quality Organic Red Clover Blossoms, with Dried Sweet Grass Flavor, 24 Tea Bags",
+   "brand": "Alvita",
+   "matches": [],
+   "product": "Red Clover Tea"
+  },
   "https://amzn.to/3F5y1qZ": {
    "brand": "Pure Encapsulations",
    "matches": [
@@ -99,10 +132,39 @@
    ],
    "product": "B-Complex Plus"
   },
+  "https://amzn.to/3GQ4Usk": {
+   "amazon_title": "Bare Baked Crunchy Banana Chips, Cinnamon, Gluten Free, 2.7 Ounce Bag, 6 Count",
+   "brand": "Bare",
+   "matches": [],
+   "product": "Banana Chips - Cinnamon"
+  },
   "https://amzn.to/3GQtCIS": {
    "brand": "Bob's Red Mill",
    "matches": [],
    "product": "Creamy Potato Flakes"
+  },
+  "https://amzn.to/3JFScyH": {
+   "amazon_title": "Seventh Generation Free & Clear Natural All Purpose Cleaner, 32oz Spray (Set of 9) [Set of 2]",
+   "brand": "Seventh Generation",
+   "matches": [],
+   "product": "All-Purpose Cleaner"
+  },
+  "https://amzn.to/3JKSoMX": {
+   "amazon_title": "St. Dalfour, Cranberry, Deluxe Cranberry with Blueberry Fruit Spread, 10 oz(Pack of 2)",
+   "brand": "St. Dalfour",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Organic mixed berries (blueberry, strawberry, raspberry, blackberry) sweetened with grape juice, no cranberry; 220 g instead of 10 oz.",
+     "kind": "alternative",
+     "price": "€6.04",
+     "shop": "zelen.bg",
+     "size": "220 g",
+     "title": "Био Конфитюр Горски плодове Без добавена захар, 220g, Probios",
+     "url": "https://zelen.bg/products/bio-konfityur-gorski-plodove-bez-dobavena-zahar-220g-probios"
+    }
+   ],
+   "product": "Cranberry with Blueberry Conserves"
   },
   "https://amzn.to/3mayLnw": {
    "brand": "St. Dalfour",
@@ -120,6 +182,23 @@
    ],
    "product": "Black Raspberry Conserves"
   },
+  "https://amzn.to/3oZI0II": {
+   "amazon_title": "Lakewood Organic Aloe Vera Gel with Lemon Juice - 32 oz - USDA Organic - Gluten Free - No Preservative",
+   "brand": "Lakewood",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Medicura): 100% organic aloe vera juice with no lemon juice, 330 ml instead of 32 oz.",
+     "kind": "alternative",
+     "price": "€7.66",
+     "shop": "zelen.bg",
+     "size": "330 ml",
+     "title": "Био Сок от Алое Вера, 330ml, Medicura",
+     "url": "https://zelen.bg/products/bio-sok-ot-aloe-vera-330ml-medicura"
+    }
+   ],
+   "product": "Aloe Gel Juice"
+  },
   "https://amzn.to/3p6xJe8": {
    "brand": null,
    "matches": [
@@ -136,10 +215,83 @@
    ],
    "product": "Strawberry Conserves"
   },
+  "https://amzn.to/3sGocMV": {
+   "amazon_title": "Natural Glass And Surface Cleaner, Free And Clear/Unscented, 23 Oz, 8/Carton",
+   "brand": "Seventh Generation",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Sodasan): alcohol-based glass cleaner (water, ethanol, citrate), no fragrance in the ingredients but the shop does not say 'unscented'; 500 ml instead of 23 oz.",
+     "kind": "alternative",
+     "price": "€5.47",
+     "shop": "zelen.bg",
+     "size": "500 ml",
+     "title": "Еко Препарат за Стъкла, 500ml, Sodasan",
+     "url": "https://zelen.bg/products/eko-preparat-za-stakla-sodasan-500-ml"
+    },
+    {
+     "checked": "2026-12-19",
+     "differs": "Same Sodasan glass cleaner as at zelen.bg; no fragrance in the ingredients, 'unscented' not stated; 500 ml instead of 23 oz.",
+     "kind": "alternative",
+     "price": "€5.47",
+     "shop": "prirodnik.com",
+     "size": "500 мл",
+     "title": "Еко почистващ препарат за стъкло, 500 мл.",
+     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BF%D0%BE%D1%87%D0%B8%D1%81%D1%82%D0%B2%D0%B0%D1%89-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%81%D1%82%D1%8A%D0%BA%D0%BB%D0%BE-500%D0%BC%D0%BB"
+    }
+   ],
+   "product": "Natural Glass And Surface Cleaner"
+  },
+  "https://amzn.to/3u8yBjH": {
+   "amazon_title": "KLEAMS Portable UV Light Sanitizer Wand (Ultraviolet Sterilizer, sanitizing wand)",
+   "brand": "KLEAMS",
+   "matches": [],
+   "product": "Light Sanitizer Wand"
+  },
+  "https://amzn.to/3wey6ag": {
+   "amazon_title": "NIELS RYBERG PREMIUM UV SANITIZER BOX, UVC SANITIZER BOX for MOBILE PHONES and HOUSEHOLD ITEMS",
+   "brand": "Niels Ryberg",
+   "matches": [],
+   "product": "UV Phone Sanitizer"
+  },
+  "https://amzn.to/3yCtYQy": {
+   "amazon_title": "Wise Essentials Wild Yam & Progesterone Cream Bio Identical with Chaste Tree Berry for Menopausal Changes 3 oz Pump",
+   "brand": "Wise Essentials",
+   "matches": [],
+   "product": "Wild Yam Cream Pump"
+  },
   "https://amzn.to/470brxn": {
    "brand": "Eden Foods",
    "matches": [],
    "product": "Sesame Seeds and Seaweed"
+  },
+  "https://amzn.to/47L8FNu": {
+   "amazon_title": "T TOVIA 1L Electric Plant Mister Spray Bottle for Indoor/Outdoor Plants, Electric Watering Can with Adjustable Copper Spout, Automatic Plant Watering (USB rechargeable)",
+   "brand": "T TOVIA",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Gardena): 1 L automatic pump sprayer with adjustable brass mist-to-jet nozzle, but it runs on 2 AA batteries (not included) instead of a USB-rechargeable battery.",
+     "kind": "alternative",
+     "price": "€21.50",
+     "shop": "mashini.bg",
+     "size": "1 л",
+     "title": "Акумулаторна ръчна пръскачка Gardena EasyPump/ 1 л",
+     "url": "https://www.mashini.bg/akumulatornata-praskachka-s-pompa-gardena-easypump-1l"
+    }
+   ],
+   "product": "Automatic Spray Bottle"
+  },
+  "https://amzn.to/47Q4hwU": {
+   "amazon_title": "Progesterone and Wild Yam to Support Normal Balance Menstrual Cycle and Menopause with Organic Coconut (Bio identical Progesterone From Wild Yam) With Chaste Tree Berry, Black Cohosh, Dong Quai",
+   "brand": "Wise Essentials",
+   "matches": [],
+   "product": "Wild Yam Cream"
+  },
+  "https://amzn.to/47U8Wxk": {
+   "brand": "Gerolsteiner",
+   "matches": [],
+   "product": "Mineral Water"
   },
   "https://geni.us/10pcpbs": {
    "brand": "Barski",
@@ -2306,6 +2458,12 @@
    "matches": [],
    "product": "Kelp Tablets"
   },
+  "https://geni.us/nbgop": {
+   "amazon_title": "Naturevibe Botanicals Ground Onion Powder 5lbs",
+   "brand": "Naturevibe Botanicals",
+   "matches": [],
+   "product": "Onion Powder"
+  },
   "https://geni.us/nbupb": {
    "brand": "NutriBullet",
    "matches": [
@@ -3344,6 +3502,23 @@
    "brand": "Parker's Farm",
    "matches": [],
    "product": "Maple Cotton Candy"
+  },
+  "https://geni.us/phvc": {
+   "amazon_title": "STARUMENT Portable Hand Vacuum Cleaner Handheld Cordless Cleaner for Dust Pet Hair Dirt, Home, Car Interior, Lightweight, Easy to Use, Compact Design Battery Rechargeable with USB-C Cable White",
+   "brand": "Starument",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Sencor): handheld cordless vacuum, but it charges from an adapter (7.2 V Ni-MH, 12 h charge) instead of USB-C, weighs 1.5 kg and also does wet suction.",
+     "kind": "alternative",
+     "price": "€28.10",
+     "shop": "technopolis.bg",
+     "size": "0.5 л, 1.5 kg",
+     "title": "Прахосмукачка SENCOR SVC 190B, ръчна акумулаторна, мокро и сухо изсмукване, 0,5 л",
+     "url": "https://www.technopolis.bg/bg/Vertikalni-prahosmukachki/Prahosmukachka-SENCOR-SVC-190B/p/834459"
+    }
+   ],
+   "product": "Portable Hand Vacuum"
   },
   "https://geni.us/pmssl": {
    "brand": "Nova Maple Syrup",
@@ -4823,7 +4998,8 @@
    "product": "Ashwagandha Tincture"
   },
   "https://geni.us/voccl": {
-   "brand": null,
+   "amazon_title": "Vimergy Cat's Claw, 57 Servings (115 ml alcohol-free glycerite)",
+   "brand": "Vimergy",
    "matches": [
     {
      "checked": "2026-12-19",
@@ -5114,17 +5290,28 @@
    "product": "Hydrofloss"
   },
   "https://geni.us/wbeafo": {
-   "brand": null,
+   "amazon_title": "West Bend AFWB12BK13 Electric Air Fryer Oven, 12.6 Qt, 1700 W",
+   "brand": "West Bend",
    "matches": [
     {
      "checked": "2026-12-19",
-     "differs": "MM names no model; this is a 6.2 L basket air fryer and the shop does not state the basket coating.",
+     "differs": "Another brand (Instant): oven-style air fryer with glass window, two tray levels and a rotisserie spit, 13 L instead of 12.6 qt (about 12 L).",
      "kind": "alternative",
-     "price": "€99.00",
+     "price": "€158.50",
      "shop": "technopolis.bg",
-     "size": "6.2 л",
-     "title": "Уред за здравословно готвене NINJA AF180EU 6.2L 6.20 L, ТАЙМЕР, ЧЕРЕН",
-     "url": "https://www.technopolis.bg/bg/Uredi-za-zdravoslovno-gotvene/Ured-za-zdravoslovno--gotvene-NINJA-AF180EU-6-2L/p/802221"
+     "size": "13 L",
+     "title": "Уред за здравословно готвене INSTANT VORTEX OVEN 13L , ФУРНА 13.00 L",
+     "url": "https://www.technopolis.bg/bg/Uredi-za-zdravoslovno-gotvene/Ured-za-zdravoslovno--gotvene-INSTANT-VORTEX-OVEN-13L---FURNA/p/803177"
+    },
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Ariete): oven-style air fryer with a glass door and a rotating drum basket but no rotisserie spit; 16 L, 1400 W instead of 12.6 qt, 1700 W.",
+     "kind": "alternative",
+     "price": "€140.00",
+     "shop": "technopolis.bg",
+     "size": "16 L",
+     "title": "Уред за здравословно готвене ARIETE VINTAGE BEIGE 16.00 L, ТАЙМЕР",
+     "url": "https://www.technopolis.bg/bg/Uredi-za-zdravoslovno-gotvene/Ured-za-zdravoslovno--gotvene-ARIETE-VINTAGE-BEIGE/p/802864"
     }
    ],
    "product": "Air Fryer"
@@ -5292,6 +5479,23 @@
    ],
    "product": "Wild Blueberries - Dried Whole"
   },
+  "https://geni.us/xlehp": {
+   "amazon_title": "Sunbeam XL Heating Pad for Back Neck and Shoulder Pain Relief Auto Shut Off 6 Heat Settings Extra Large 12 x 24 Green Ideal for Muscle Aches and Arthritis Pain",
+   "brand": "Sunbeam",
+   "matches": [
+    {
+     "checked": "2026-12-19",
+     "differs": "Another brand (Beurer): 60 x 40 cm pad (larger than 30 x 61 cm), 6 heat settings and 90-minute auto shut-off like MM's pick, but no moist-heat option.",
+     "kind": "alternative",
+     "price": "€75.99",
+     "shop": "drugstore.bg",
+     "size": "60 x 40 cm",
+     "title": "ТЕРМОПОДЛОЖКА модел HK 125 р-р 60/40 см. / BEURER HEAT PAD model HK 125",
+     "url": "https://drugstore.bg/%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D0%BF%D0%BE%D0%B4%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB-hk-125-%D1%80-%D1%80-60-40-%D1%81%D0%BC-beurer-heat-pad-model-hk-125-10570"
+    }
+   ],
+   "product": "Heating Pad - XL"
+  },
   "https://geni.us/ycdsp": {
    "brand": "Yammy",
    "matches": [],
@@ -5354,7 +5558,8 @@
    "product": "Milk Frother"
   },
   "https://geni.us/zskp": {
-   "brand": null,
+   "amazon_title": "Natural Zing Kelp Powder (organic, raw, Canadian kelp, 16 oz)",
+   "brand": "Natural Zing",
    "matches": [
     {
      "checked": "2026-12-19",
@@ -5375,5 +5580,7 @@
    "product": "Wild Blueberry Juice"
   }
  },
- "rejected": []
+ "rejected": [
+  "https://www.technopolis.bg/bg/Uredi-za-zdravoslovno-gotvene/Ured-za-zdravoslovno--gotvene-NINJA-AF180EU-6-2L/p/802221"
+ ]
 }
