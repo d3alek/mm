@@ -146,7 +146,7 @@ def browse_page(talks: list[dict], base: str, beacon: str) -> str:
 
 
 def list_page(base: str, beacon: str, heading: str, title: str, noun: str, placeholder: str, selects: str,
-              rows: list[str], intro: str = "", gate: str = "") -> str:
+              rows: list[str], intro: str = "", gate: str = "", list_class: str = "list") -> str:
     """gate: shown instead of the rows until something is typed or picked (data-gate in browse.js)."""
     body = f"""<main class="browse">
 <h1>{escape(heading)}</h1>
@@ -155,7 +155,7 @@ def list_page(base: str, beacon: str, heading: str, title: str, noun: str, place
 {selects}
 </form>
 <p id="count" class="count" data-noun="{escape(noun)}"{' data-gate="cats"' if gate else ""}></p>
-<ul id="list" class="list">
+<ul id="list" class="{list_class}">
 {chr(10).join(rows)}
 </ul>
 {f'<div id="cats" class="cats-index">{gate}</div>' if gate else ""}
@@ -191,6 +191,19 @@ def doc_blocks(cues: list[dict]) -> str:
     return "\n".join(out)
 
 
+def copy_photo(r: dict, dist: str):
+    """A product's photo from the site-fetch store into the site; a missing one leaves the product without a photo."""
+    if not r.get("photo"):
+        return
+    out = os.path.join(dist, "products", "img", r["photo"])
+    try:
+        if not os.path.exists(out):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copyfile(os.path.join(mmsite.photo_dir(mmsite.default_store()), r["photo"]), out)
+    except FileNotFoundError:
+        r["photo"] = None
+
+
 def doc_page(r: dict, base: str, beacon: str) -> str:
     filters = [("platform", platform_name(r)), ("series", r["series"]), ("year", year(r))]
     filters += [("category", c) for c in r["categories"]]
@@ -199,14 +212,17 @@ def doc_page(r: dict, base: str, beacon: str) -> str:
         meta.append(", ".join(r["categories"]))
     source = f'<a href="{escape(r["url"])}" target="_blank" rel="noopener">medicalmedium.com</a>'
     if r["kind"] == "product":
-        meta = [r["category"]]
-        note = (f'<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></p>'
+        meta = [r["category"]] + ([f"Brand: {r['brand']}"] if r.get("brand") else [])
+        note = (f'{where_to_buy(r)}'
                 f'<p class="source" data-pagefind-ignore>Listed on {source} ({escape(r["category"])}) as of {escape(r["checked"])}. '
                 f'Product lists change often: check the live list before buying.</p>')
     else:
         note = f'<p class="source" data-pagefind-ignore>From {source}, fetched {escape(r["checked"])}.</p>'
-    img = (f'<img class="lead" src="{escape(r["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
-           if r.get("image") else "")
+    if r["kind"] == "product":  # our own copy only: a visitor's browser never asks a shop for a product photo
+        img = f'<img class="lead product" src="{photo_src(base, r)}" alt="">' if r.get("photo") else ""
+    else:
+        img = (f'<img class="lead" src="{escape(r["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+               if r.get("image") else "")
     body = f"""<main class="doc" data-pagefind-body>
 <h1>{escape(r["title"])}</h1>
 <div hidden data-pagefind-ignore>{"".join(f'<span data-pagefind-filter="{k}">{escape(v)}</span>' for k, v in filters)}<span data-pagefind-meta="date">{escape(r["date"] or "")}</span><span data-pagefind-sort="date">{escape(r["date"] or "0000")}</span></div>
@@ -280,17 +296,101 @@ def articles_page(articles: list[dict], base: str, beacon: str) -> str:
     return list_page(base, beacon, f"{len(articles)} articles", "Articles", "articles", "Filter titles", selects, rows)
 
 
+def photo_src(base: str, r: dict) -> str:
+    return f"{base}products/img/{r['photo']}"
+
+
+def sure_matches(r: dict) -> list[dict]:
+    """Bulgarian shops selling the same product (a regional twin counts); a match still marked doubtful waits for review."""
+    return [m for m in r.get("bg") or [] if not m.get("doubt")]
+
+
+def shop_item(m: dict) -> str:
+    differs = f'<span class="differs">{escape(m["differs"])}</span>' if m.get("differs") else ""
+    meta = " · ".join(x for x in (m.get("size"), m.get("price"), "checked " + m["checked"]) if x)
+    return (f'<li><a href="{escape(m["url"])}" target="_blank" rel="noopener">{escape(m["shop"])}</a>'
+            f'<span>{escape(m["title"])}</span>{differs}<small>{escape(meta)}</small></li>')
+
+
+def look_for(r: dict) -> str:
+    """What kind of product Medical Medium recommends, so it can be found in any shop."""
+    if not r.get("look_for"):
+        return ""
+    terms = "".join(f'<span lang="bg">{escape(t)}</span>' for t in r.get("bg_terms") or [])
+    terms = f'<p class="terms">In Bulgarian shops, search for: {terms}</p>' if terms else ""
+    return f'<h2>What to look for</h2><p class="lookfor">{escape(r["look_for"])}</p>{terms}'
+
+
+def in_his_words(r: dict, base: str) -> str:
+    """Anthony's own words on this kind of product, each linked to its moment in the talk."""
+    items = []
+    for q in r.get("said_text") or []:
+        sec = int(q["t"]) // SECTION_S * SECTION_S
+        when = f', {escape(q["date"])}' if q.get("date") else ""
+        items.append(f'<li><p class="point">{escape(q["point"])}</p><blockquote>“{escape(q["text"])}”</blockquote>'
+                     f'<p class="src"><a href="{base}t/{q["talk"]}/#t{sec}">{escape(q["title"])}</a>{when}</p></li>')
+    return f'<h2>In his words</h2><ul class="said">{"".join(items)}</ul>' if items else ""
+
+
+def resolve_said(r: dict, build_dir: str, talk_ids: set, cache: dict) -> None:
+    """Fill in the transcript text behind a product's references (the text itself is never committed)."""
+    out = []
+    for q in r.get("said") or []:
+        if q["talk"] not in talk_ids:
+            continue
+        if q["talk"] not in cache:
+            with open(os.path.join(build_dir, "records", q["talk"] + ".json"), encoding="utf-8") as f:
+                cache[q["talk"]] = json.load(f)
+        t = cache[q["talk"]]
+        cues = t["cues"][q["cue_from"]:q["cue_to"] + 1]
+        if cues:
+            out.append({"talk": q["talk"], "t": cues[0]["t"], "text": " ".join(c["text"].strip() for c in cues),
+                        "point": q["point"], "title": t["title"], "date": t.get("date")})
+    r["said_text"] = out
+
+
+def where_to_buy(r: dict) -> str:
+    """The product page: what kind of product it is, medicalmedium.com's own link, then Bulgarian shops with the same product."""
+    found = ""
+    if r.get("shop_title"):
+        label = {"search": "Medical Medium's link searches the shop for",
+                 "gone": "Medical Medium's link pointed to a product the shop no longer lists"}.get(r.get("shop_via"), "Medical Medium's link opens")
+        found = f'<p class="found">{label}: {escape(r["shop_title"])}</p>'
+    sure = sure_matches(r)
+    bg = ""
+    if sure:
+        bg = (f'<h2>In Bulgarian shops</h2><ul class="bgshops">{"".join(map(shop_item, sure))}</ul>'
+              f'<p class="hint">The same brand and product, found in shops based in Bulgaria; the pack size can differ. '
+              f'Prices and stock change: check the shop.</p>')
+    return (f'{look_for(r)}{r.get("said_html", "")}<h2>Where to buy</h2>{found}'
+            f'<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Medical Medium\'s shop link</a></p>'
+            f'{bg}')
+
+
+def product_card(r: dict, base: str) -> str:
+    img = (f'<img src="{photo_src(base, r)}" alt="" loading="lazy" width="160" height="160">'
+           if r.get("photo") else '<span class="noimg"></span>')
+    brand = f'<small>{escape(r["brand"])}</small>' if r.get("brand") else ""
+    shops = "".join(f'<span>{escape(s)}</span>' for s in dict.fromkeys(m["shop"] for m in sure_matches(r)))
+    bg = f'<span class="bgtags" aria-label="In Bulgarian shops">{shops}</span>' if shops else ""
+    words = " ".join([r.get("shop_title") or "", r.get("look_for") or "", *(r.get("bg_terms") or []),
+                      *(q["point"] for q in r.get("said") or [])])
+    return (f'<li data-c="{escape(r["category"])}" data-w="{"bg" if shops else ""}">'
+            f'<a href="{doc_href(base, r)}">{img}<b>{escape(r["title"])}</b>{brand}</a>{bg}'
+            f'<span hidden>{escape(words)}</span></li>')
+
+
 def products_page(products: list[dict], base: str, beacon: str) -> str:
-    rows = [
-        f'<li data-c="{escape(r["category"])}"><a href="{doc_href(base, r)}">{escape(r["title"])}</a>'
-        f'<small>{escape(r["category"])} · <a class="inline" href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Shop</a></small></li>'
-        for r in sorted(products, key=lambda r: (r["category"], r["title"].lower()))
-    ]
+    rows = [product_card(r, base) for r in sorted(products, key=lambda r: (r["title"].lower(), r["category"]))]
     checked = max((r["checked"] for r in products), default="")
+    n_bg = sum(bool(sure_matches(r)) for r in products)
     intro = (f'<p class="hint">Medical Medium\'s preferred products, from the lists on medicalmedium.com as of {escape(checked)}. '
-             f'They change often; the shop links go where medicalmedium.com sends them.</p>\n')
-    selects = select("fc", "c", "category", "Categories", sorted({r["category"] for r in products}))
-    return list_page(base, beacon, f"{len(products)} products", "Products", "products", "Filter names", selects, rows, intro)
+             f'Each page says what kind of product it is, so you can find one in any shop, and has medicalmedium.com\'s '
+             f'shop link. {n_bg} are sold in Bulgarian shops.</p>\n')
+    selects = (select("fc", "c", "category", "Categories", sorted({r["category"] for r in products})) + "\n"
+               + select("fw", "w", "where", "Shops", [("bg", "Sold in Bulgarian shops", None)]))
+    return list_page(base, beacon, f"{len(products)} products", "Products", "products", "Product or brand, e.g. spirulina",
+                     selects, rows, intro, list_class="list products")
 
 
 def search_page(talks: list[dict], docs: list[dict], base: str, beacon: str) -> str:
@@ -356,10 +456,14 @@ def build(build_dir: str, dist: str, base: str, goatcounter: str) -> int:
     for t in talks:
         with open(os.path.join(build_dir, "records", t["id"] + ".json"), encoding="utf-8") as f:
             write(os.path.join(dist, "t", t["id"], "index.html"), talk_page(json.load(f), base, beacon))
-    docs = []
+    docs, talk_ids, cache = [], {t["id"] for t in talks}, {}
     for d in manifest.get("pages", []):
         with open(os.path.join(build_dir, "pages", d["id"] + ".json"), encoding="utf-8") as f:
             r = json.load(f)
+        copy_photo(r, dist)
+        if r["kind"] == "product":
+            resolve_said(r, build_dir, talk_ids, cache)
+            r["said_html"] = in_his_words(r, base)
         write(os.path.join(dist, "w", r["id"], "index.html"), doc_page(r, base, beacon))
         docs.append(r)
     write(os.path.join(dist, "browse", "index.html"), browse_page(talks, base, beacon))

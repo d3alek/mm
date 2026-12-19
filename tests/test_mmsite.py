@@ -3,6 +3,7 @@ import gzip
 import os
 import tempfile
 import unittest
+import unittest.mock
 
 from pipeline import mmsite
 
@@ -93,6 +94,28 @@ class Extract(unittest.TestCase):
         self.assertEqual(a["id"], b["id"])
         self.assertEqual(b["shop"], "https://geni.us/z")
 
+    def test_photos_are_stored_once_and_pruned(self):
+        class Fake:
+            def __init__(self):
+                self.calls = []
+
+            def image(self, url):
+                self.calls.append(url)
+                return (200, b"jpeg", "image/jpeg") if "good" in url else (200, b"<html>", "text/html")
+
+        with tempfile.TemporaryDirectory() as store, unittest.mock.patch.object(mmsite, "MIN_GAP_S", 0):
+            os.makedirs(mmsite.photo_dir(store))
+            old = os.path.join(mmsite.photo_dir(store), "0123456789abcdef.jpg")
+            open(old, "wb").close()
+            fake = Fake()
+            stats = mmsite.fetch_photos(store, ["https://x/good.jpg", "https://x/bad.jpg"], fake, 60)
+            self.assertEqual((stats["downloaded"], stats["failed"], stats["removed"]), (1, 1, 1))
+            self.assertFalse(os.path.exists(old))
+            self.assertEqual(mmsite.stored_photo(store, "https://x/good.jpg"), mmsite.photo_name("https://x/good.jpg"))
+            self.assertIsNone(mmsite.stored_photo(store, "https://x/bad.jpg"))
+            mmsite.fetch_photos(store, ["https://x/good.jpg"], fake, 60)
+            self.assertEqual(fake.calls.count("https://x/good.jpg"), 1)
+
     def test_category(self):
         self.assertEqual(mmsite.category("medical-medium-categories/desserts-cakes", CATEGORY),
                          ("Cakes and Cupcakes", "Desserts", ["blog/carrot-cake"]))
@@ -150,7 +173,7 @@ class Fetch(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_at(self, days, fake):
-        return mmsite.fetch(self.store, getter=fake, now=self.day + dt.timedelta(days=days))
+        return mmsite.fetch(self.store, getter=fake, now=self.day + dt.timedelta(days=days), shop_budget_s=0)
 
     def test_sitemap_filter(self):
         self.assertEqual(mmsite.parse_sitemap(SITEMAP),
@@ -195,6 +218,86 @@ class Fetch(unittest.TestCase):
         self.assertEqual(mmsite.fetch(self.store, getter=lambda url: (500, b""), now=self.day)["sitemap"], 500)
 
 
+AMAZON_PAGE = """<html><head><title>Amazon.com: Vimergy Glutathione, Vegan, 2 Month Supply : Everything Else</title></head>
+<body><a id="bylineInfo" class="a-link-normal" href="/stores/Vimergy">Visit the&nbsp;Vimergy Store</a></body></html>"""
+AMAZON_TABLE = """<title>Amazon.com: Dish Soap : Health</title><div id="bylineInfo_feature_div"><span>4.5 out of 5 stars</span></div>
+<tr class="a-spacing-small po-brand" role="listitem"> <td class="a-span3"><span class="a-text-bold">Brand</span> </td>
+<td class="a-span9"> <span class="a-size-base po-break-word">Biokleen</span> </td> </tr>"""
+
+
+class ShopClient:
+    """geni.us redirects and amazon.com pages, as a fake of Client.request."""
+
+    def __init__(self, routes):
+        self.routes, self.calls = routes, []
+
+    def request(self, url, user_agent=None):
+        self.calls.append(url)
+        return self.routes.get(url, (404, None, b""))
+
+
+class Shops(unittest.TestCase):
+    def setUp(self):
+        mmsite.SHOP_GAP_S, self._gap = 0, mmsite.SHOP_GAP_S
+        self.now = dt.datetime(2026, 12, 16, 5, tzinfo=dt.timezone.utc)
+
+    def tearDown(self):
+        mmsite.SHOP_GAP_S = self._gap
+
+    def test_locations(self):
+        self.assertEqual(mmsite.from_location(
+            "https://www.amazon.co.uk/s?tag=x-21&field-keywords=traditional medicinals organic echinacea plus elderberry&geniuslink=true"),
+            ("traditional medicinals organic echinacea plus elderberry", None))
+        self.assertEqual(mmsite.from_location("https://www.amazon.com/dp/B08GP72HJT?tag=x-20&th=1"), (None, "B08GP72HJT"))
+        self.assertEqual(mmsite.from_location("https://shop.wymans.com/products/x"), (None, None))
+
+    def test_amazon_page(self):
+        self.assertEqual(mmsite.amazon_title(AMAZON_PAGE), ("Vimergy Glutathione, Vegan, 2 Month Supply", "Vimergy"))
+        self.assertEqual(mmsite.amazon_title(AMAZON_TABLE), ("Dish Soap", "Biokleen"))
+        self.assertEqual(mmsite.amazon_title("<title>Amazon.com</title><form action='/errors/validateCaptcha'>"), (None, None))
+
+    def test_resolve(self):
+        client = ShopClient({
+            "https://geni.us/a": (302, "https://www.amazon.co.uk/s?field-keywords=kevala raw honey bear", b""),
+            "https://geni.us/b": (302, "https://www.amazon.co.uk/dp/B08L9L3KH9?tag=x", b""),
+            "https://www.amazon.com/dp/B08L9L3KH9": (200, None, AMAZON_PAGE.encode()),
+            "https://geni.us/b2": (302, "https://www.amazon.co.uk/dp/B000000009", b""),
+            "https://www.amazon.com/dp/B000000009": (404, None, b""),
+            "https://geni.us/c": (302, "https://www.amazon.co.uk/dp/B000000001", b""),
+            "https://www.amazon.com/dp/B000000001": (503, None, b"<title>Sorry</title>"),
+            "https://geni.us/d": (302, "https://www.amazon.co.uk/dp/B000000002", b""),
+        })
+        state = {"shops": {"https://geni.us/old": {"checked": "2026-12-01"}}}
+        links = ["https://geni.us/a", "https://geni.us/b", "https://geni.us/c", "https://geni.us/d", "https://geni.us/b2"]
+        stats = mmsite.resolve_shops(state, links, 60, client, self.now)
+        shops = state["shops"]
+        self.assertNotIn("https://geni.us/old", shops)
+        self.assertTrue(shops["https://geni.us/b2"]["gone"])  # a product Amazon no longer sells is not a refusal
+        self.assertEqual(shops["https://geni.us/a"]["title"], "kevala raw honey bear")
+        self.assertEqual((shops["https://geni.us/b"]["title"], shops["https://geni.us/b"]["brand"]),
+                         ("Vimergy Glutathione, Vegan, 2 Month Supply", "Vimergy"))
+        self.assertIsNone(shops["https://geni.us/c"]["title"])
+        self.assertTrue(stats["amazon_blocked"])
+        self.assertNotIn("https://www.amazon.com/dp/B000000002", client.calls)  # no more Amazon after a refusal
+        # Untitled product pages are retried the next day; a titled link is never looked up again.
+        later = self.now + dt.timedelta(days=1)
+        self.assertEqual([k for k in links if mmsite.shop_due(shops[k], later.date())], ["https://geni.us/c", "https://geni.us/d"])
+        much_later = self.now + dt.timedelta(days=400)
+        self.assertFalse(mmsite.shop_due(shops["https://geni.us/a"], much_later.date()))
+
+    def test_rate_limit_stops_the_run(self):
+        client = ShopClient({"https://geni.us/a": (429, None, b"")})
+        known = {"https://geni.us/b": {"checked": "2026-12-15", "target": "https://www.amazon.com/dp/B000000001",
+                                       "title": None, "brand": None, "asin": "B000000001", "gone": False}}
+        client.routes["https://www.amazon.com/dp/B000000001"] = (200, None, AMAZON_PAGE.encode())
+        state = {"shops": known}
+        stats = mmsite.resolve_shops(state, ["https://geni.us/a", "https://geni.us/b", "https://geni.us/c"], 60, client, self.now)
+        # After the 429 no more redirects, but a known Amazon product still gets its title.
+        self.assertEqual(stats["redirects_limited"], "geni.us")
+        self.assertEqual(client.calls, ["https://geni.us/a", "https://www.amazon.com/dp/B000000001"])
+        self.assertEqual(state["shops"]["https://geni.us/b"]["brand"], "Vimergy")
+
+
 class Records(unittest.TestCase):
     def test_store_to_records(self):
         with tempfile.TemporaryDirectory() as store:
@@ -207,8 +310,11 @@ class Records(unittest.TestCase):
                 with gzip.open(f, "wb") as out:
                     out.write(html.encode())
                 state["pages"][path] = {"lastmod": "", "fetched": "2026-12-16T05:00:00+00:00"}
+            state["shops"] = {"https://geni.us/a": {"checked": "2026-12-16", "title": "Ninja Air Fryer AF101", "brand": "Ninja"}}
             mmsite.save_state(store, state)
             docs, stats = mmsite.documents(store)
+            fryer = next(d for d in docs if d.get("shop") == "https://geni.us/a")
+            self.assertEqual((fryer["brand"], fryer["blocks"][-1][1]), ("Ninja", "Ninja: Ninja Air Fryer AF101"))
             self.assertEqual((stats["recipe"], stats["product"], stats["recipes_tagged"]), (1, 2, 1))
             recipe = next(d for d in docs if d["kind"] == "recipe")
             self.assertEqual((recipe["series"], recipe["categories"]), ("Recipes", ["Desserts › Cakes and Cupcakes"]))
