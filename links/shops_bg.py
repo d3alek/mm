@@ -12,7 +12,9 @@ entry, so the site can show the brand.
 shops-bg.json is keyed by the product's medicalmedium.com shop link, which names the exact
 product better than the tile, and is edited by hand after review: a removed match stays removed
 because `merge` skips the URLs listed in "rejected". Shape: {"products": {link: {product, brand,
-matches: [{shop, url, title, size, price, checked, kind?, differs?}]}}, "rejected": [url, ...]}.
+matches: [{shop, url, title, size, price, checked, kind?, differs?}], amazon_title?}}, "rejected": [url, ...]}.
+amazon_title names the product of a link whose Amazon page is gone (found from its ASIN); a line's "drop"
+lists match URLs to reject.
 A match without a kind is exact; matches are kept in the order exact, variant, alternative.
 """
 import argparse
@@ -79,6 +81,12 @@ def merge(outs: list[str], products_path: str):
                     continue
                 entry = data.setdefault(p["shop"], {"product": p["title"], "brand": r.get("brand"), "matches": []})
                 entry["brand"] = entry.get("brand") or r.get("brand")
+                if r.get("amazon_title"):  # identified from the ASIN of an Amazon page that is gone
+                    entry["amazon_title"] = r["amazon_title"]
+                for url in r.get("drop") or []:
+                    rejected.add(ascii_url(url))
+                    full["rejected"] = sorted(rejected)
+                entry["matches"] = [m for m in entry["matches"] if m["url"] not in rejected]
                 have = {m["url"] for m in entry["matches"]}
                 for m in ms:
                     if ascii_url(m["url"]) in have or ascii_url(m["url"]) in rejected or m.get("in_stock") is False:

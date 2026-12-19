@@ -322,7 +322,8 @@ def where_to_buy(r: dict) -> str:
     then Bulgarian shops with a similar one, each labelled with how it differs."""
     found = ""
     if r.get("shop_title"):
-        label = "Medical Medium's link searches the shop for" if r.get("shop_via") == "search" else "Medical Medium's link opens"
+        label = {"search": "Medical Medium's link searches the shop for",
+                 "gone": "Medical Medium's link pointed to a product the shop no longer lists"}.get(r.get("shop_via"), "Medical Medium's link opens")
         found = f'<p class="found">{label}: {escape(r["shop_title"])}</p>'
     exact, near = exact_and_near(r)
     bg = ""

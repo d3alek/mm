@@ -125,6 +125,8 @@ def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
             known = bg.get(d["shop"]) or {}
             d["bg"] = known.get("matches") or []
             d["brand"] = d.get("brand") or known.get("brand")
+            if not d.get("shop_title") and known.get("amazon_title"):  # the Amazon page is gone; identified by its ASIN
+                d["shop_title"], d["shop_via"] = known["amazon_title"], "gone"
             d["blocks"] += [("p", f"{m['shop']}: {m['title']}") for m in d["bg"]]
     stats["products_in_bg"] = sum(any(m.get("kind", "exact") == "exact" for m in d.get("bg") or []) for d in docs)
     stats["products_near_bg"] = sum(bool(d.get("bg")) for d in docs) - stats["products_in_bg"]
