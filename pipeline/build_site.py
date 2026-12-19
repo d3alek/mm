@@ -300,42 +300,41 @@ def photo_src(base: str, r: dict) -> str:
     return f"{base}products/img/{r['photo']}"
 
 
-NEAR = {"variant": "Same brand, other variant", "alternative": "Another brand"}
-
-
-def exact_and_near(r: dict) -> tuple[list[dict], list[dict]]:
-    """Bulgarian shop matches: the same product (regional twins included), then labelled near matches."""
-    ms = r.get("bg") or []
-    return [m for m in ms if m.get("kind", "exact") == "exact"], [m for m in ms if m.get("kind") in NEAR]
+def sure_matches(r: dict) -> list[dict]:
+    """Bulgarian shops selling the same product (a regional twin counts); a match still marked doubtful waits for review."""
+    return [m for m in r.get("bg") or [] if not m.get("doubt")]
 
 
 def shop_item(m: dict) -> str:
-    label = f'<em>{NEAR[m["kind"]]}</em>' if m.get("kind") in NEAR else ""
     differs = f'<span class="differs">{escape(m["differs"])}</span>' if m.get("differs") else ""
     meta = " · ".join(x for x in (m.get("size"), m.get("price"), "checked " + m["checked"]) if x)
-    return (f'<li>{label}<a href="{escape(m["url"])}" target="_blank" rel="noopener">{escape(m["shop"])}</a>'
+    return (f'<li><a href="{escape(m["url"])}" target="_blank" rel="noopener">{escape(m["shop"])}</a>'
             f'<span>{escape(m["title"])}</span>{differs}<small>{escape(meta)}</small></li>')
 
 
+def look_for(r: dict) -> str:
+    """What kind of product Medical Medium recommends, so it can be found in any shop."""
+    if not r.get("look_for"):
+        return ""
+    terms = "".join(f'<span lang="bg">{escape(t)}</span>' for t in r.get("bg_terms") or [])
+    terms = f'<p class="terms">In Bulgarian shops, search for: {terms}</p>' if terms else ""
+    return f'<h2>What to look for</h2><p class="lookfor">{escape(r["look_for"])}</p>{terms}'
+
+
 def where_to_buy(r: dict) -> str:
-    """The product page's shops: medicalmedium.com's own link, then Bulgarian shops with the same product,
-    then Bulgarian shops with a similar one, each labelled with how it differs."""
+    """The product page: what kind of product it is, medicalmedium.com's own link, then Bulgarian shops with the same product."""
     found = ""
     if r.get("shop_title"):
         label = {"search": "Medical Medium's link searches the shop for",
                  "gone": "Medical Medium's link pointed to a product the shop no longer lists"}.get(r.get("shop_via"), "Medical Medium's link opens")
         found = f'<p class="found">{label}: {escape(r["shop_title"])}</p>'
-    exact, near = exact_and_near(r)
+    sure = sure_matches(r)
     bg = ""
-    if exact:
-        bg += (f'<h2>In Bulgarian shops</h2><ul class="bgshops">{"".join(map(shop_item, exact))}</ul>'
-               f'<p class="hint">The same brand and product, found in shops based in Bulgaria; the pack size can differ. '
-               f'Prices and stock change: check the shop.</p>')
-    if near:
-        bg += (f'<h2>Similar, in Bulgarian shops</h2><ul class="bgshops near">{"".join(map(shop_item, near))}</ul>'
-               f'<p class="hint">Not the product Medical Medium links to: the same brand in another variant, or another '
-               f'brand\'s equivalent. Each says how it differs; read the label before you buy.</p>')
-    return (f'<h2>Where to buy</h2>{found}'
+    if sure:
+        bg = (f'<h2>In Bulgarian shops</h2><ul class="bgshops">{"".join(map(shop_item, sure))}</ul>'
+              f'<p class="hint">The same brand and product, found in shops based in Bulgaria; the pack size can differ. '
+              f'Prices and stock change: check the shop.</p>')
+    return (f'{look_for(r)}<h2>Where to buy</h2>{found}'
             f'<p class="shop"><a href="{escape(r["shop"])}" target="_blank" rel="noopener sponsored">Medical Medium\'s shop link</a></p>'
             f'{bg}')
 
@@ -344,29 +343,23 @@ def product_card(r: dict, base: str) -> str:
     img = (f'<img src="{photo_src(base, r)}" alt="" loading="lazy" width="160" height="160">'
            if r.get("photo") else '<span class="noimg"></span>')
     brand = f'<small>{escape(r["brand"])}</small>' if r.get("brand") else ""
-    exact, near = exact_and_near(r)
-    same = list(dict.fromkeys(m["shop"] for m in exact))
-    similar = [s for s in dict.fromkeys(m["shop"] for m in near) if s not in same]
-    shops = "".join(f'<span>{escape(s)}</span>' for s in same)
-    shops += "".join(f'<span class="near" title="Similar product">≈ {escape(s)}</span>' for s in similar)
+    shops = "".join(f'<span>{escape(s)}</span>' for s in dict.fromkeys(m["shop"] for m in sure_matches(r)))
     bg = f'<span class="bgtags" aria-label="In Bulgarian shops">{shops}</span>' if shops else ""
-    where = "bg|near" if exact else "near" if near else ""
-    return (f'<li data-c="{escape(r["category"])}" data-w="{where}">'
+    words = " ".join([r.get("shop_title") or "", r.get("look_for") or "", *(r.get("bg_terms") or [])])
+    return (f'<li data-c="{escape(r["category"])}" data-w="{"bg" if shops else ""}">'
             f'<a href="{doc_href(base, r)}">{img}<b>{escape(r["title"])}</b>{brand}</a>{bg}'
-            f'<span hidden>{escape(r.get("shop_title") or "")}</span></li>')
+            f'<span hidden>{escape(words)}</span></li>')
 
 
 def products_page(products: list[dict], base: str, beacon: str) -> str:
     rows = [product_card(r, base) for r in sorted(products, key=lambda r: (r["title"].lower(), r["category"]))]
     checked = max((r["checked"] for r in products), default="")
-    n_bg = sum(bool(exact_and_near(r)[0]) for r in products)
-    n_near = sum(bool(r.get("bg")) for r in products) - n_bg
+    n_bg = sum(bool(sure_matches(r)) for r in products)
     intro = (f'<p class="hint">Medical Medium\'s preferred products, from the lists on medicalmedium.com as of {escape(checked)}. '
-             f'Each page has medicalmedium.com\'s shop link. {n_bg} are sold in Bulgarian shops, and for {n_near} more '
-             f'a Bulgarian shop has something similar (marked ≈): the same brand in another variant, or another brand.</p>\n')
+             f'Each page says what kind of product it is, so you can find one in any shop, and has medicalmedium.com\'s '
+             f'shop link. {n_bg} are sold in Bulgarian shops.</p>\n')
     selects = (select("fc", "c", "category", "Categories", sorted({r["category"] for r in products})) + "\n"
-               + select("fw", "w", "where", "Shops", [("bg", "Same product in Bulgarian shops", None),
-                                                             ("near", "Same or similar in Bulgarian shops", None)]))
+               + select("fw", "w", "where", "Shops", [("bg", "Sold in Bulgarian shops", None)]))
     return list_page(base, beacon, f"{len(products)} products", "Products", "products", "Product or brand, e.g. spirulina",
                      selects, rows, intro, list_class="list products")
 

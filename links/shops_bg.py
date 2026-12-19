@@ -2,20 +2,21 @@
 
     python -m links.shops_bg merge OUT.jsonl... [--products products.json]   # add exact matches
     python -m links.shops_bg check                                          # reopen every shop page
+    python -m links.shops_bg types OUT.jsonl...                             # write links/product-types.json
 
 The research (an agent per category, see the PR) writes one JSON line per product: id, brand, product,
-status, matches [{kind, shop, url, title_at_shop, size, price, in_stock, differs, checked}]. A match's
-kind is "exact" (the same product; a regional twin such as an EU model code counts), "variant" (same
-brand, another size or variant) or "alternative" (another brand's equivalent); without a kind, a match
-counts only when the line's status is "exact". Every product whose brand the research named gets an
+status, matches [{kind, shop, url, title_at_shop, size, price, in_stock, differs, checked}]. Only
+matches of kind "exact" are kept: the same product, where a regional twin such as an EU model code
+counts (Alek, 2026-12-19: we describe the kind of product instead of pointing to brands Anthony didn't
+recommend); without a kind, a match counts when the line's status is "exact". Every product whose brand the research named gets an
 entry, so the site can show the brand.
 shops-bg.json is keyed by the product's medicalmedium.com shop link, which names the exact
 product better than the tile, and is edited by hand after review: a removed match stays removed
 because `merge` skips the URLs listed in "rejected". Shape: {"products": {link: {product, brand,
-matches: [{shop, url, title, size, price, checked, kind?, differs?}], amazon_title?}}, "rejected": [url, ...]}.
+matches: [{shop, url, title, size, price, checked, differs?, doubt?}], amazon_title?}}, "rejected": [url, ...]}.
+A match with a doubt (why it may not be the same product) stays off the site until reviewed.
 amazon_title names the product of a link whose Amazon page is gone (found from its ASIN); a line's "drop"
 lists match URLs to reject.
-A match without a kind is exact; matches are kept in the order exact, variant, alternative.
 """
 import argparse
 import json
@@ -28,7 +29,6 @@ import urllib.request
 from pipeline import mmsite, records
 
 UA = mmsite.USER_AGENT
-KINDS = ("exact", "variant", "alternative")
 
 
 def load() -> dict:
@@ -76,7 +76,7 @@ def merge(outs: list[str], products_path: str):
                 r = json.loads(line)
                 r["brand"] = clean_brand(r.get("brand"))
                 p = by_id.get(r["id"])
-                ms = [m for m in r.get("matches") or [] if m.get("kind", "exact" if r.get("status") == "exact" else None) in KINDS]
+                ms = [m for m in r.get("matches") or [] if m.get("kind", "exact" if r.get("status") == "exact" else None) == "exact"]
                 if not p or not (r.get("brand") or ms):
                     continue
                 entry = data.setdefault(p["shop"], {"product": p["title"], "brand": r.get("brand"), "matches": []})
@@ -93,14 +93,11 @@ def merge(outs: list[str], products_path: str):
                         continue
                     new = {"shop": m["shop"], "url": ascii_url(m["url"]), "title": m["title_at_shop"],
                            "size": m.get("size"), "price": euros(m.get("price")), "checked": m["checked"]}
-                    if m.get("kind", "exact") != "exact":
-                        new["kind"] = m["kind"]
                     if m.get("differs"):
                         new["differs"] = m["differs"]
                     entry["matches"].append(new)
                     have.add(new["url"])
                     added += 1
-                entry["matches"].sort(key=lambda m: KINDS.index(m.get("kind", "exact")))
     save(full)
     print(f"added {added} matches; {sum(bool(e['matches']) for e in data.values())} products have one")
 
@@ -120,11 +117,8 @@ def page(url: str, tries: int = 4) -> tuple[int, str]:
 
 
 def expected_words(entry: dict, m: dict) -> list[str]:
-    """Words the page must contain: MM's brand for the same brand, else the longest word of the shop's own title."""
-    if m.get("kind") != "alternative":
-        return re.findall(r"\w{3,}", (entry.get("brand") or "").lower())
-    words = re.findall(r"\w{4,}", m["title"].lower())
-    return [max(words, key=len)] if words else []
+    """Words the page must contain: MM's brand."""
+    return re.findall(r"\w{3,}", (entry.get("brand") or "").lower())
 
 
 def check(gap_s: float = 3):
@@ -143,14 +137,31 @@ def check(gap_s: float = 3):
     return bad
 
 
+def types(outs: list[str]):
+    """Research lines {link, look_for, bg} → links/product-types.json: what kind of product each link stands for."""
+    data = records.load_shops_bg(records.PRODUCT_TYPES)
+    for path in outs:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    r = json.loads(line)
+                    data[r["link"]] = {"look_for": r["look_for"], "bg": r.get("bg") or []}
+    with open(records.PRODUCT_TYPES, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    print(f"{len(data)} product types")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["merge", "check"])
+    ap.add_argument("cmd", choices=["merge", "check", "types"])
     ap.add_argument("outs", nargs="*")
     ap.add_argument("--products", help="merge: products.json with id, title, shop per product")
     a = ap.parse_args()
     if a.cmd == "merge":
         merge(a.outs, a.products)
+    elif a.cmd == "types":
+        types(a.outs)
     else:
         sys.exit(1 if check() else 0)
 

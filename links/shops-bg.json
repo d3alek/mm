@@ -35,81 +35,18 @@
   },
   "https://amzn.to/32ceCGB": {
    "brand": "Ecover",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder (sodium percarbonate) instead of liquid peroxide bleach.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "zelen.bg",
-     "size": "450 g",
-     "title": "Еко Кислородна Белина, 450g, Sodasan",
-     "url": "https://zelen.bg/products/eko-kislorodna-belina-450g-sodasan"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder (sodium percarbonate) instead of liquid peroxide bleach.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "prirodnik.com",
-     "size": "500 г",
-     "title": "Еко кислородна белина, 500 гр.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0-%D0%B1%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0-500%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Laundry Bleach Non Chlorine"
   },
   "https://amzn.to/33EYwWz": {
    "amazon_title": "Green Valley Organics Peas | Certified Organic | Non-GMO Project Verified | Deliciously Succulent, Creamy Sweet | 15 oz can (Pack of 4)",
    "brand": "Green Valley Organics",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Green, Germany): organic fine peas in water with sea salt, 350 g instead of 4 x 15 oz cans; the shop does not say whether it is a jar or a can.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "prirodnik.com",
-     "size": "350 гр.",
-     "title": "Био грах, фин, 350 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B3%D1%80%D0%B0%D1%85-%D1%84%D0%B8%D0%BD-350-%D0%B3%D1%80"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Green organic fine peas as at prirodnik.com, 350 g instead of 4 x 15 oz cans; jar or can not stated.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "zelen.bg",
-     "size": "350 g",
-     "title": "Био Грах Фин,  350g, Green",
-     "url": "https://zelen.bg/products/bio-grah-fin-green-350-g"
-    }
-   ],
+   "matches": [],
    "product": "Peas"
   },
   "https://amzn.to/3Dr4Csr": {
    "brand": "Solely",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic dried bananas, no added sugar or preservatives. MM's tile says banana bites, but his Amazon link is SOLELY mango.",
-     "kind": "alternative",
-     "price": "€2.65",
-     "shop": "prirodnik.com",
-     "size": "150 г",
-     "title": "Био сушени банани, 150 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B1%D0%B0%D0%BD%D0%B0%D0%BD%D0%B8-%D1%81%D1%83%D1%88%D0%B5%D0%BD%D0%B8-150%D0%B3"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic dried mango, no added sugar: matches the SOLELY mango that MM's Amazon link actually points to.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "zelen.bg",
-     "size": "100 g",
-     "title": "Био Манго, сушено, 100g, Био Класа",
-     "url": "https://zelen.bg/products/bio-mango-susheno-100g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Dried Banana Bites"
   },
   "https://amzn.to/3E9WWZc": {
@@ -152,94 +89,29 @@
   "https://amzn.to/3JKSoMX": {
    "amazon_title": "St. Dalfour, Cranberry, Deluxe Cranberry with Blueberry Fruit Spread, 10 oz(Pack of 2)",
    "brand": "St. Dalfour",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic mixed berries (blueberry, strawberry, raspberry, blackberry) sweetened with grape juice, no cranberry; 220 g instead of 10 oz.",
-     "kind": "alternative",
-     "price": "€6.04",
-     "shop": "zelen.bg",
-     "size": "220 g",
-     "title": "Био Конфитюр Горски плодове Без добавена захар, 220g, Probios",
-     "url": "https://zelen.bg/products/bio-konfityur-gorski-plodove-bez-dobavena-zahar-220g-probios"
-    }
-   ],
+   "matches": [],
    "product": "Cranberry with Blueberry Conserves"
   },
   "https://amzn.to/3mayLnw": {
    "brand": "St. Dalfour",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Probios), organic spread sweetened only with grape juice, but mixed berries (blueberry, strawberry, raspberry, blackberry) instead of black raspberry.",
-     "kind": "alternative",
-     "price": "€6.04",
-     "shop": "zelen.bg",
-     "size": "220 g",
-     "title": "Био Конфитюр Горски плодове Без добавена захар, 220g, Probios",
-     "url": "https://zelen.bg/products/bio-konfityur-gorski-plodove-bez-dobavena-zahar-220g-probios"
-    }
-   ],
+   "matches": [],
    "product": "Black Raspberry Conserves"
   },
   "https://amzn.to/3oZI0II": {
    "amazon_title": "Lakewood Organic Aloe Vera Gel with Lemon Juice - 32 oz - USDA Organic - Gluten Free - No Preservative",
    "brand": "Lakewood",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Medicura): 100% organic aloe vera juice with no lemon juice, 330 ml instead of 32 oz.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "zelen.bg",
-     "size": "330 ml",
-     "title": "Био Сок от Алое Вера, 330ml, Medicura",
-     "url": "https://zelen.bg/products/bio-sok-ot-aloe-vera-330ml-medicura"
-    }
-   ],
+   "matches": [],
    "product": "Aloe Gel Juice"
   },
   "https://amzn.to/3p6xJe8": {
    "brand": null,
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Probios), organic strawberry spread sweetened only with grape juice; MM's exact jar is not identified, so its sweetener may differ.",
-     "kind": "alternative",
-     "price": "€6.44",
-     "shop": "zelen.bg",
-     "size": "220 g",
-     "title": "Био Конфитюр Ягода Без добавена захар, 220g, Probios",
-     "url": "https://zelen.bg/products/bio-konfityur-yagoda-bez-dobavena-zahar-220g-probios"
-    }
-   ],
+   "matches": [],
    "product": "Strawberry Conserves"
   },
   "https://amzn.to/3sGocMV": {
    "amazon_title": "Natural Glass And Surface Cleaner, Free And Clear/Unscented, 23 Oz, 8/Carton",
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): alcohol-based glass cleaner (water, ethanol, citrate), no fragrance in the ingredients but the shop does not say 'unscented'; 500 ml instead of 23 oz.",
-     "kind": "alternative",
-     "price": "€5.47",
-     "shop": "zelen.bg",
-     "size": "500 ml",
-     "title": "Еко Препарат за Стъкла, 500ml, Sodasan",
-     "url": "https://zelen.bg/products/eko-preparat-za-stakla-sodasan-500-ml"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Sodasan glass cleaner as at zelen.bg; no fragrance in the ingredients, 'unscented' not stated; 500 ml instead of 23 oz.",
-     "kind": "alternative",
-     "price": "€5.47",
-     "shop": "prirodnik.com",
-     "size": "500 мл",
-     "title": "Еко почистващ препарат за стъкло, 500 мл.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BF%D0%BE%D1%87%D0%B8%D1%81%D1%82%D0%B2%D0%B0%D1%89-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%81%D1%82%D1%8A%D0%BA%D0%BB%D0%BE-500%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Natural Glass And Surface Cleaner"
   },
   "https://amzn.to/3u8yBjH": {
@@ -268,18 +140,7 @@
   "https://amzn.to/47L8FNu": {
    "amazon_title": "T TOVIA 1L Electric Plant Mister Spray Bottle for Indoor/Outdoor Plants, Electric Watering Can with Adjustable Copper Spout, Automatic Plant Watering (USB rechargeable)",
    "brand": "T TOVIA",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Gardena): 1 L automatic pump sprayer with adjustable brass mist-to-jet nozzle, but it runs on 2 AA batteries (not included) instead of a USB-rechargeable battery.",
-     "kind": "alternative",
-     "price": "€21.50",
-     "shop": "mashini.bg",
-     "size": "1 л",
-     "title": "Акумулаторна ръчна пръскачка Gardena EasyPump/ 1 л",
-     "url": "https://www.mashini.bg/akumulatornata-praskachka-s-pompa-gardena-easypump-1l"
-    }
-   ],
+   "matches": [],
    "product": "Automatic Spray Bottle"
   },
   "https://amzn.to/47Q4hwU": {
@@ -389,28 +250,7 @@
   },
   "https://geni.us/acrms": {
    "brand": "Crown Maple",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic Grade A amber maple syrup, 250 ml instead of 25 fl oz.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "zelen.bg",
-     "size": "250 ml",
-     "title": "Био Кленов Сироп Кехлибарен (качество А) 250ml, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-klenov-sirop-kehlibaren-250ml-dragon-superfoods"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic Grade A amber maple syrup, 250 ml instead of 25 fl oz.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "prirodnik.com",
-     "size": "250 мл",
-     "title": "Био кленов сироп кехлибарен градус А, Smart Organic, 250 мл.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BA%D0%BB%D0%B5%D0%BD%D0%BE%D0%B2-%D1%81%D0%B8%D1%80%D0%BE%D0%BF-%D0%B3%D1%80%D0%B0%D0%B4%D1%83%D1%81-%D0%B0-smart-organic-250%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Maple Syrup Amber"
   },
   "https://geni.us/afmcs": {
@@ -420,18 +260,7 @@
   },
   "https://geni.us/agscl": {
    "brand": "FineDine",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Glasslock set of 3 square glass containers with lids instead of FineDine's 12 (24 pieces); lid material not stated by the shop.",
-     "kind": "alternative",
-     "price": "€39.90",
-     "shop": "kitchenshop.bg",
-     "size": "3 контейнера",
-     "title": "Комплект от 3 контейнера за съхранение на храни, изработени от стъкло, квадратна форма - Glasslock",
-     "url": "https://www.kitchenshop.bg/komplekt-ot-3-gyuleta-napraveni-ot-stklo-kvadratna-forma-glasslock"
-    }
-   ],
+   "matches": [],
    "product": "Glass Storage with Lids"
   },
   "https://geni.us/ahcg": {
@@ -441,44 +270,12 @@
   },
   "https://geni.us/amorl": {
    "brand": "Arrowhead Mills",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic red lentils, 500 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€2.65",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Леща Червена, 500g, Био Класа",
-     "url": "https://zelen.bg/products/bio-leshta-chervena-500g-bio-klasa"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic red lentils, 1 kg instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€4.85",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Леща Червена, 1kg, ЗЕЛЕН",
-     "url": "https://zelen.bg/products/bio-leshta-chervena-1kg-zelen"
-    }
-   ],
+   "matches": [],
    "product": "Organic Red Lentils"
   },
   "https://geni.us/anfdfc": {
    "brand": "Brothers All Natural",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bett'r), organic apple chips with nothing added, but baked rather than freeze-dried.",
-     "kind": "alternative",
-     "price": "€2.04",
-     "shop": "zelen.bg",
-     "size": "50 g",
-     "title": "Био Ябълков Чипс, 50g, Bett'r",
-     "url": "https://zelen.bg/products/bio-yabalkov-chips-50g-bett-r"
-    }
-   ],
+   "matches": [],
    "product": "Freeze Dried Fruit Snack"
   },
   "https://geni.us/anks": {
@@ -488,18 +285,7 @@
   },
   "https://geni.us/aocs": {
    "brand": "Anthony's",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic coconut sugar, 1 kg instead of 5 lb.",
-     "kind": "alternative",
-     "price": "€9.71",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Кокосова Захар, 1kg, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-kokosova-zahar-1kg-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Coconut Sugar"
   },
   "https://geni.us/aomtt": {
@@ -509,34 +295,12 @@
   },
   "https://geni.us/aorab": {
    "brand": "Artisana",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bett'r), organic almond butter from whole almonds, but the almonds are roasted; MM's pick is raw.",
-     "kind": "alternative",
-     "price": "€8.18",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Бадемов Тахан, 250g, Bett'r",
-     "url": "https://zelen.bg/products/bio-bademov-tahan-250g-bett-r"
-    }
-   ],
+   "matches": [],
    "product": "Almond Butter"
   },
   "https://geni.us/aorcb": {
    "brand": "Artisana",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic coconut butter (dried coconut meat ground smooth, nothing added), 200 g instead of 14 oz; not stated as raw.",
-     "kind": "alternative",
-     "price": "€5.11",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Кокосов Крем, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-kokosov-krem-200g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Coconut Butter"
   },
   "https://geni.us/aorcrg": {
@@ -571,18 +335,7 @@
   },
   "https://geni.us/bbcaf": {
    "brand": "Bare",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic baked apple chips with no oil or sugar, one 50 g bag instead of 16 small packs.",
-     "kind": "alternative",
-     "price": "€2.04",
-     "shop": "zelen.bg",
-     "size": "50 g",
-     "title": "Био Ябълков Чипс, 50g, Bett'r",
-     "url": "https://zelen.bg/products/bio-yabalkov-chips-50g-bett-r"
-    }
-   ],
+   "matches": [],
    "product": "Apple Chips"
   },
   "https://geni.us/bbcb": {
@@ -612,80 +365,17 @@
   },
   "https://geni.us/bectc": {
    "brand": "Burma Spice",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Whole dried bird's eye chillies grown in Africa, not Burma.",
-     "kind": "alternative",
-     "price": "€7.90",
-     "shop": "zelen.bg",
-     "size": "60 g",
-     "title": "Люти Чушки Birdseye, Chilli Hills, 60 g",
-     "url": "https://zelen.bg/products/lyuti-chushki-birdseye-chilli-hills-60-g"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Chilli Hills whole dried bird's eye chillies, 45 g pack.",
-     "kind": "alternative",
-     "price": "€7.90",
-     "shop": "prirodnik.com",
-     "size": "45 гр.",
-     "title": "Люта чушка Бърдсай, 45 гр.",
-     "url": "https://prirodnik.com/products/%D0%BB%D1%8E%D1%82%D0%B0-%D1%87%D1%83%D1%88%D0%BA%D0%B0-%D0%B1%D1%8A%D1%80%D0%B4%D1%81%D0%B0%D0%B9-45-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Birds Eye Chili"
   },
   "https://geni.us/bevoo16": {
    "brand": "Bariani",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Green), organic extra virgin olive oil, cold mechanical first press; stone crushing not stated.",
-     "kind": "alternative",
-     "price": "€15.33",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Зехтин Екстра Върджин, 500g, Green",
-     "url": "https://zelen.bg/products/bio-zehtin-ekstra-vardzhin-green-500-g"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Terra Creta Grand Cru), cold-pressed Cretan Koroneiki extra virgin olive oil; stone crushing not stated.",
-     "kind": "alternative",
-     "price": "€22.49",
-     "shop": "zelen.bg",
-     "size": "500 ml",
-     "title": "Зехтин Екстра Върджин Grand Cru, 500ml, Terra Creta",
-     "url": "https://zelen.bg/products/zehtin-ekstra-vardzhin-grand-cru-500ml-terra-creta"
-    }
-   ],
+   "matches": [],
    "product": "Olive Oil (Stone Crushed)"
   },
   "https://geni.us/bfcds": {
    "brand": "Biokleen",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dish liquid for sensitive skin, 500 ml; the shop text does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€4.44",
-     "shop": "zelen.bg",
-     "size": "500 ml",
-     "title": "Еко Препарат за Съдове Sensitive, 500ml, Sodasan",
-     "url": "https://zelen.bg/products/eko-preparat-za-sadove-sensitive-sodasan-500-ml"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dish liquid for sensitive skin, 500 ml; the shop text does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€4.44",
-     "shop": "prirodnik.com",
-     "size": "500 мл",
-     "title": "Еко препарат за миене на съдове Sensitive, 500 мл.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D0%BC%D0%B8%D0%B5%D0%BD%D0%B5-%D0%BD%D0%B0-%D1%81%D1%8A%D0%B4%D0%BE%D0%B2%D0%B5-sensitive-500%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Dish Soap - Biokleen"
   },
   "https://geni.us/bfs10o": {
@@ -693,6 +383,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "vmv.bg calls it just боровинки: wild is not stated.",
      "price": "€4.45",
      "shop": "vmv.bg",
      "size": "284 g",
@@ -734,54 +425,12 @@
   },
   "https://geni.us/bkll": {
    "brand": "Biokleen",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "zelen.bg",
-     "size": "1.5 l",
-     "title": "Еко Перилен Препарат Течен за Цветно Пране Sensitive, 1,5l, Sodasan",
-     "url": "https://zelen.bg/products/eko-perilen-preparat-techen-za-tsvetno-prane-sensitive-sodasan-1-5-l"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "prirodnik.com",
-     "size": "1.5 l",
-     "title": "Еко течен перилен препарат за цветно пране Sensitive, 1.5 л.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%BF%D0%B5%D1%80%D0%B8%D0%BB%D0%B5%D0%BD-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%86%D0%B2%D0%B5%D1%82%D0%BD%D0%BE-%D0%BF%D1%80%D0%B0%D0%BD%D0%B5-sensitive-1-5%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Laundry - Bio Kleen"
   },
   "https://geni.us/bklobp": {
    "brand": "Biokleen",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder with no fragrance listed in the shop text.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "zelen.bg",
-     "size": "450 g",
-     "title": "Еко Кислородна Белина, 450g, Sodasan",
-     "url": "https://zelen.bg/products/eko-kislorodna-belina-450g-sodasan"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder with no fragrance listed in the shop text.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "prirodnik.com",
-     "size": "500 г",
-     "title": "Еко кислородна белина, 500 гр.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0-%D0%B1%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0-500%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Laundry Oxygen Bleach"
   },
   "https://geni.us/bknpw": {
@@ -791,28 +440,7 @@
   },
   "https://geni.us/bkobp": {
    "brand": "Biokleen",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder with no fragrance listed in the shop text.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "zelen.bg",
-     "size": "450 g",
-     "title": "Еко Кислородна Белина, 450g, Sodasan",
-     "url": "https://zelen.bg/products/eko-kislorodna-belina-450g-sodasan"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder with no fragrance listed in the shop text.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "prirodnik.com",
-     "size": "500 г",
-     "title": "Еко кислородна белина, 500 гр.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0-%D0%B1%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0-500%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Oxygen Bleach Plus"
   },
   "https://geni.us/bksoo": {
@@ -832,70 +460,17 @@
   },
   "https://geni.us/bofna": {
    "brand": "Braga Organic Farms",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Raw organic almonds, 1 kg instead of 2 lb.",
-     "kind": "alternative",
-     "price": "€23.92",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Бадеми, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-bademi-1kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Raw organic almonds, 200 g instead of 2 lb.",
-     "kind": "alternative",
-     "price": "€4.85",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Бадеми, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-bademi-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Almonds"
   },
   "https://geni.us/bofrc": {
    "brand": "Braga Organic Farms",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), organic raw cashews, 1 kg instead of 2 lb.",
-     "kind": "alternative",
-     "price": "€23.51",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Кашу, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-kashu-1kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic raw cashews, 200 g.",
-     "kind": "alternative",
-     "price": "€5.31",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Кашу, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-kashu-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Cashews"
   },
   "https://geni.us/bost": {
    "brand": "Bionaturae",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Green), organic strained tomatoes (passata) in a single jar; the shop text does not list ingredients, so check the label for salt.",
-     "kind": "alternative",
-     "price": "€3.57",
-     "shop": "zelen.bg",
-     "size": "660 ml",
-     "title": "Био Домати Пасирани, 660ml, Green",
-     "url": "https://zelen.bg/products/bio-domati-pasirani-660ml-green"
-    }
-   ],
+   "matches": [],
    "product": "Strained Tomatoes"
   },
   "https://geni.us/botpns": {
@@ -920,44 +495,12 @@
   },
   "https://geni.us/brfsm": {
    "brand": "Bear",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "100% fruit roll of apple and raspberry with no added sugar; no blueberry, one 30 g roll instead of mini rolls.",
-     "kind": "alternative",
-     "price": "€1.55",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Плодово руло - Ябълка и Малина, 30g, Bob Snail",
-     "url": "https://zelen.bg/products/plodovo-rulo-yabalka-i-malina-30g-bob-snail"
-    }
-   ],
+   "matches": [],
    "product": "Fruit Snack Minis"
   },
   "https://geni.us/brfyvp": {
    "brand": "Bear",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bob Snail), rolled fruit made only from apples and strawberries, no added sugar; single flavour, not a 4-flavour pack.",
-     "kind": "alternative",
-     "price": "€1.55",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Плодово руло - Ябълка и Ягода, 30g, Bob Snail",
-     "url": "https://zelen.bg/products/plodovo-rulo-yabalka-i-yagoda-30g-bob-snail"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bob Snail), rolled fruit made only from apples and raspberries, no added sugar; single flavour, not a 4-flavour pack.",
-     "kind": "alternative",
-     "price": "€1.55",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Плодово руло - Ябълка и Малина, 30g, Bob Snail",
-     "url": "https://zelen.bg/products/plodovo-rulo-yabalka-i-malina-30g-bob-snail"
-    }
-   ],
+   "matches": [],
    "product": "Fruit Yoyos - 4 Pack"
   },
   "https://geni.us/brlpp": {
@@ -997,34 +540,12 @@
   },
   "https://geni.us/bss2lb": {
    "brand": "Naturevibe Botanicals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic black sesame seeds, 200 g.",
-     "kind": "alternative",
-     "price": "€2.30",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Сусам Черен, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-susam-cheren-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Sesame Seed - Black"
   },
   "https://geni.us/btcob": {
    "brand": "Blendtec",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Classic 575 (1575 W, 4 preset cycles + 5 speeds and pulse) instead of the Total Blender Classic (10 speeds, 6 cycles); same FourSide jar, 2 L instead of 75 oz.",
-     "kind": "variant",
-     "price": "€646.00",
-     "shop": "kitchenshop.bg",
-     "size": "FourSide 2 л",
-     "title": "Блендер \"Classic 575\", 1575 W, черен - Blendtec",
-     "url": "https://www.kitchenshop.bg/blender-classic-575-1575-w-cheren-blendtec"
-    }
-   ],
+   "matches": [],
    "product": "Blendtec"
   },
   "https://geni.us/btfoca": {
@@ -1044,44 +565,12 @@
   },
   "https://geni.us/c11fp": {
    "brand": "Cuisinart",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Philips 1300 W food processor with a 2.4 L bowl instead of Cuisinart's 11-cup (2.6 L); includes a 1.5 L shaker jug; included discs not listed by the shop.",
-     "kind": "alternative",
-     "price": "€176.00",
-     "shop": "technopolis.bg",
-     "size": "2.4 л купа",
-     "title": "Кухненски робот PHILIPS SERIES 7000 HR7776/90 , 1300 W, XL КУПА ЧЕРЕН, 1300 W",
-     "url": "https://www.technopolis.bg/bg/Kuhnenski-roboti/Kuhnenski-robot-PHILIPS-SERIES-7000-HR7776-90---1300-W--XL-KUPA/p/823795"
-    }
-   ],
+   "matches": [],
    "product": "Cuisinart - 11 Cup"
   },
   "https://geni.us/c14fp": {
    "brand": "Cuisinart",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Bosch 1250 W food processor with a 3.9 L bowl instead of Cuisinart's 14-cup (3.3 L) bowl; included discs not listed by the shop.",
-     "kind": "alternative",
-     "price": "€189.90",
-     "shop": "technopolis.bg",
-     "size": "3.9 л купа",
-     "title": "Кухненски робот BOSCH MULTITALENT 8 MC812M844 , 1250 W, XXL КУПА 3.9 L СИВ, 1250 W",
-     "url": "https://www.technopolis.bg/bg/Kuhnenski-roboti/Kuhnenski-robot-BOSCH-MULTITALENT-8-MC812M844---1250-W--XXL-KUPA-3-9-L/p/826701"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Philips 1300 W food processor with a 3.4 L bowl (2 L working volume), plus blender jar and juicer extras the Cuisinart lacks.",
-     "kind": "alternative",
-     "price": "€317.99",
-     "shop": "zora.bg",
-     "size": "3.4 л купа",
-     "title": "Кухненски робот Philips HR7778/00 , 1300 W, Купа 3.4 л.",
-     "url": "https://zora.bg/product/hr777800-1"
-    }
-   ],
+   "matches": [],
    "product": "Cuisinart - 14 Cup"
   },
   "https://geni.us/cafto": {
@@ -1116,18 +605,7 @@
   },
   "https://geni.us/cfllt": {
    "brand": "Davidson's",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Chamomile in 20 tea bags (30 g), not a 16 oz bag of loose whole flowers.",
-     "kind": "alternative",
-     "price": "€3.06",
-     "shop": "zelen.bg",
-     "size": "20 пакетчета, 30 g",
-     "title": "Био Чай Лайка, 30g, Dennree",
-     "url": "https://zelen.bg/products/bio-chay-layka-30g-dennree"
-    }
-   ],
+   "matches": [],
    "product": "Chamomile Flowers Tea"
   },
   "https://geni.us/cghc4": {
@@ -1137,28 +615,7 @@
   },
   "https://geni.us/cglduc": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l, not ultra-concentrated.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "zelen.bg",
-     "size": "1.5 l",
-     "title": "Еко Перилен Препарат Течен за Цветно Пране Sensitive, 1,5l, Sodasan",
-     "url": "https://zelen.bg/products/eko-perilen-preparat-techen-za-tsvetno-prane-sensitive-sodasan-1-5-l"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l, not ultra-concentrated.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "prirodnik.com",
-     "size": "1.5 l",
-     "title": "Еко течен перилен препарат за цветно пране Sensitive, 1.5 л.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%BF%D0%B5%D1%80%D0%B8%D0%BB%D0%B5%D0%BD-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%86%D0%B2%D0%B5%D1%82%D0%BD%D0%BE-%D0%BF%D1%80%D0%B0%D0%BD%D0%B5-sensitive-1-5%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Laundry Detergent - Ultra Concentrated"
   },
   "https://geni.us/chbl": {
@@ -1188,34 +645,12 @@
   },
   "https://geni.us/chott": {
    "brand": "Celebration Herbals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Loose organic dried thyme (Thymus vulgaris) sold as a culinary herb (25 g), not tea bags.",
-     "kind": "alternative",
-     "price": "€1.58",
-     "shop": "prirodnik.com",
-     "size": "25 гр.",
-     "title": "Био мащерка, 25 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BC%D0%B0%D1%89%D0%B5%D1%80%D0%BA%D0%B0-25-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Thyme Tea"
   },
   "https://geni.us/chpl": {
    "brand": "Celebration Herbals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Loose organic dried parsley sold as a culinary herb (9 g), not tea bags.",
-     "kind": "alternative",
-     "price": "€1.39",
-     "shop": "prirodnik.com",
-     "size": "9 гр.",
-     "title": "Био магданоз, 9 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BC%D0%B0%D0%B3%D0%B4%D0%B0%D0%BD%D0%BE%D0%B7-9"
-    }
-   ],
+   "matches": [],
    "product": "Parsley Leaf Tea"
   },
   "https://geni.us/chseb": {
@@ -1235,28 +670,7 @@
   },
   "https://geni.us/cmsag": {
    "brand": "Escuminac",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic Grade A amber maple syrup, 250 ml instead of 16.9 fl oz; not marketed as extra rare.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "zelen.bg",
-     "size": "250 ml",
-     "title": "Био Кленов Сироп Кехлибарен (качество А) 250ml, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-klenov-sirop-kehlibaren-250ml-dragon-superfoods"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic Grade A amber maple syrup, 250 ml instead of 16.9 fl oz; not marketed as extra rare.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "prirodnik.com",
-     "size": "250 мл",
-     "title": "Био кленов сироп кехлибарен градус А, Smart Organic, 250 мл.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BA%D0%BB%D0%B5%D0%BD%D0%BE%D0%B2-%D1%81%D0%B8%D1%80%D0%BE%D0%BF-%D0%B3%D1%80%D0%B0%D0%B4%D1%83%D1%81-%D0%B0-smart-organic-250%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Maple Syrup Extra Rare"
   },
   "https://geni.us/cocpe": {
@@ -1271,18 +685,7 @@
   },
   "https://geni.us/cor8": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic raisins, 200 g instead of 8 lb; grape variety not stated, and the shop does not say oil-free.",
-     "kind": "alternative",
-     "price": "€2.09",
-     "shop": "prirodnik.com",
-     "size": "200 г",
-     "title": "Био стафиди, 200 гр.",
-     "url": "https://prirodnik.com/products/%D1%81%D1%82%D0%B0%D1%84%D0%B8%D0%B4%D0%B8-200g"
-    }
-   ],
+   "matches": [],
    "product": "Raisins"
   },
   "https://geni.us/cphpp": {
@@ -1312,28 +715,7 @@
   },
   "https://geni.us/cslp": {
    "brand": "Charlie's Soap",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Woopies): unscented laundry powder of Marseille soap and baking soda, no enzymes or optical brighteners; 1.5 kg instead of 150 loads.",
-     "kind": "alternative",
-     "price": "€12.76",
-     "shop": "zelen.bg",
-     "size": "1.5 kg",
-     "title": "Еко прах за пране с марсилски сапун без аромат, 1.5 kg, Woopies",
-     "url": "https://zelen.bg/products/eko-prah-za-prane-s-marsilski-sapun-bez-aromat-1-5-kg-woopies"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Amalina, Bulgarian): unscented soap-and-soda laundry powder; 800 g instead of 150 loads.",
-     "kind": "alternative",
-     "price": "€11.75",
-     "shop": "zelen.bg",
-     "size": "800 g",
-     "title": "Натурален универсален прах за пране, без аромат, 800g, Amalina",
-     "url": "https://zelen.bg/products/naturalen-universalen-prah-za-prane-bez-aromat-800g-amalina"
-    }
-   ],
+   "matches": [],
    "product": "Laundry Powder"
   },
   "https://geni.us/csocl": {
@@ -1368,18 +750,7 @@
   },
   "https://geni.us/dc11in": {
    "brand": "DaTerra Cucina",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Tefal Renew+ ceramic non-stick pan (same line as the 30 cm, page confirms ceramic), 24 cm instead of 28 cm, no lid; stock not shown in the search list.",
-     "kind": "alternative",
-     "price": "€46.01",
-     "shop": "zora.bg",
-     "size": "24 см",
-     "title": "Тиган Tefal C4240443 Renew+ 24cm",
-     "url": "https://zora.bg/product/c4240443-renew-24cm"
-    }
-   ],
+   "matches": [],
    "product": "Ceramic Nonstick Frying Pan 11inch"
   },
   "https://geni.us/dc13cw": {
@@ -1394,18 +765,7 @@
   },
   "https://geni.us/ddomd": {
    "brand": "Double Date",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic pitted dates, but the variety is not stated (not sold as Medjool) and it is a 200 g bag, not single snack packs.",
-     "kind": "alternative",
-     "price": "€2.14",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Фурми без костилка, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-furmi-bez-kostilka-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Medjool Date Snack Pack"
   },
   "https://geni.us/ddsw": {
@@ -1415,34 +775,12 @@
   },
   "https://geni.us/dlds": {
    "brand": "Date Lady",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic syrup made only from dates, one 470 g bottle instead of 2 × 12 oz.",
-     "kind": "alternative",
-     "price": "€4.85",
-     "shop": "prirodnik.com",
-     "size": "470 гр.",
-     "title": "Био сироп от фурми, 470 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D1%81%D0%B8%D1%80%D0%BE%D0%BF-%D0%BE%D1%82-%D1%84%D1%83%D1%80%D0%BC%D0%B8-470-%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Date Syrup"
   },
   "https://geni.us/dlpods": {
    "brand": "Date Lady",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic powder of whole dried dates (date sugar), 250 g instead of 12 oz.",
-     "kind": "alternative",
-     "price": "€3.73",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Фурми на Прах, 250g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-furmi-na-prah-250g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Date Sugar"
   },
   "https://geni.us/dlrot": {
@@ -1462,34 +800,12 @@
   },
   "https://geni.us/ds9pg": {
    "brand": "Duralex",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "One bowl from the same Lys range instead of the boxed 9-piece set; the shop sells every Lys size (9–26 cm) separately.",
-     "kind": "variant",
-     "price": "€4.00",
-     "shop": "kitchenshop.bg",
-     "size": "20 см / 1,6 л",
-     "title": "Купа за салата, стъклена, 20 см / 1,6 л, гама \"Lys\" - Duralex",
-     "url": "https://www.kitchenshop.bg/kupa-za-salata-stklena-20-sm-16-l-gama-lys-duralex"
-    }
-   ],
+   "matches": [],
    "product": "Stackable Bowl Set"
   },
   "https://geni.us/dscbs": {
    "brand": "Duralex",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Sold as a single bowl, MM's pick is a set of 6 of the same 9 cm Lys bowl.",
-     "kind": "variant",
-     "price": "€2.00",
-     "shop": "kitchenshop.bg",
-     "size": "9 см / 125 мл",
-     "title": "Стъклена купа, 9 см / 125 мл, \"Lys\" - Duralex",
-     "url": "https://www.kitchenshop.bg/stklena-kupa-9-sm-125-ml-lys-duralex"
-    }
-   ],
+   "matches": [],
    "product": "Stackable Clear Bowl"
   },
   "https://geni.us/dwu100": {
@@ -1504,18 +820,7 @@
   },
   "https://geni.us/ecjss": {
    "brand": "Tribest",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Ariete metal-body electric citrus juicer with a stainless steel cone (two cone sizes) instead of Tribest's stainless strainer and spout.",
-     "kind": "alternative",
-     "price": "€62.30",
-     "shop": "technopolis.bg",
-     "size": "",
-     "title": "Сокоизстисквачка и Цитруспреса ARIETE 413 85 W, СИН",
-     "url": "https://www.technopolis.bg/bg/Sokoizstiskvachki/Sokoizstiskvachka-i-Tzitruspresa-ARIETE-413/p/823357"
-    }
-   ],
+   "matches": [],
    "product": "Juicer - Citrus"
   },
   "https://geni.us/edcrb": {
@@ -1574,28 +879,7 @@
   },
   "https://geni.us/endl": {
    "brand": "Ecover",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Sodasan Sensitive instead of Ecover, 500 ml instead of 25 fl oz; its ingredient list has no fragrance, but the shop does not say 'fragrance-free' in words.",
-     "kind": "alternative",
-     "price": "€4.44",
-     "shop": "zelen.bg",
-     "size": "500 ml",
-     "title": "Еко Препарат за Съдове Sensitive, 500ml, Sodasan",
-     "url": "https://zelen.bg/products/eko-preparat-za-sadove-sensitive-sodasan-500-ml"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Sodasan Sensitive dish liquid as at zelen.bg: other brand, 500 ml; no fragrance in its ingredients, not labelled 'fragrance-free' in words.",
-     "kind": "alternative",
-     "price": "€4.44",
-     "shop": "prirodnik.com",
-     "size": "500 мл",
-     "title": "Еко препарат за миене на съдове Sensitive, 500 мл.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D0%BC%D0%B8%D0%B5%D0%BD%D0%B5-%D0%BD%D0%B0-%D1%81%D1%8A%D0%B4%D0%BE%D0%B2%D0%B5-sensitive-500%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Dishwashing Liquid"
   },
   "https://geni.us/enlhs": {
@@ -1659,18 +943,7 @@
   },
   "https://geni.us/fhto16": {
    "brand": "Traditional Medicinals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Whole organic fennel seeds sold as a spice (30 g loose), not crushed seed in tea bags.",
-     "kind": "alternative",
-     "price": "€1.17",
-     "shop": "prirodnik.com",
-     "size": "30 гр.",
-     "title": "Био фенел (копър), 30 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D1%84%D0%B5%D0%BD%D0%B5%D0%BB-%D0%BA%D0%BE%D0%BF%D1%8A%D1%80-30-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Fennel Tea"
   },
   "https://geni.us/frfs10": {
@@ -1695,18 +968,7 @@
   },
   "https://geni.us/ftlbs": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Dary Natury organic broccoli sprouting seeds, 30 g instead of 1 lb (MM's pick is not labelled organic).",
-     "kind": "alternative",
-     "price": "€2.96",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Био Семена за покълване от броколи 30g, Dary Natury",
-     "url": "https://zelen.bg/products/bio-semena-za-pokalvane-ot-brokoli-30g-dary-natury"
-    }
-   ],
+   "matches": [],
    "product": "Broccoli Sprout Seeds"
   },
   "https://geni.us/gbcpr": {
@@ -1721,18 +983,7 @@
   },
   "https://geni.us/gbp8oz": {
    "brand": "Gefen",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic, cornstarch-free (tapioca starch, lemon juice powder); a 17 g sachet instead of an 8 oz tub.",
-     "kind": "alternative",
-     "price": "€0.66",
-     "shop": "zelen.bg",
-     "size": "17 g",
-     "title": "Био Бакпулвер с Тапиока Нишесте, 17g, Bio Vegan",
-     "url": "https://zelen.bg/products/bio-bakpulver-s-tapioka-nisheste-17g-bio-vegan"
-    }
-   ],
+   "matches": [],
    "product": "Baking Powder"
   },
   "https://geni.us/gbrcp": {
@@ -1747,18 +998,7 @@
   },
   "https://geni.us/gcsp": {
    "brand": "HQOExpress",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic ground cardamom, 30 g.",
-     "kind": "alternative",
-     "price": "€3.99",
-     "shop": "prirodnik.com",
-     "size": "30 гр.",
-     "title": "Био млян кардамон, 30 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BA%D0%B0%D1%80%D0%B4%D0%B0%D0%BC%D0%BE%D0%BD-%D0%BC%D0%BB%D1%8F%D0%BD-30%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Cardamom - Ground"
   },
   "https://geni.us/gfcbc": {
@@ -1793,18 +1033,7 @@
   },
   "https://geni.us/gfptof": {
    "brand": "Gluten Free Prairie",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), gluten-free whole-grain oat flour, organic, 500 g instead of 3 lb, but not toasted.",
-     "kind": "alternative",
-     "price": "€3.42",
-     "shop": "prirodnik.com",
-     "size": "500 гр.",
-     "title": "Био брашно от овес, без глутен, пълнозърнесто, 500 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B1%D1%80%D0%B0%D1%88%D0%BD%D0%BE-%D0%BE%D1%82-%D0%BE%D0%B2%D0%B5%D1%81-%D0%B1%D0%B5%D0%B7-%D0%B3%D0%BB%D1%83%D1%82%D0%B5%D0%BD-%D0%BF%D1%8A%D0%BB%D0%BD%D0%BE%D0%B7%D1%8A%D1%80%D0%BD%D0%B5%D1%81%D1%82%D0%BE-500-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Oat Flour - Gluten Free"
   },
   "https://geni.us/gg6drs": {
@@ -1814,18 +1043,7 @@
   },
   "https://geni.us/gg6pmc": {
    "brand": "OXO",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "5 metric cups (60–250 ml) with magnetic nesting handles instead of 6 US cups with snap handles.",
-     "kind": "variant",
-     "price": "€10.00",
-     "shop": "kitchenshop.bg",
-     "size": "5 чаши (60–250 мл)",
-     "title": "Комплект от 5 мерителни чаши, пластмаса - OXO",
-     "url": "https://www.kitchenshop.bg/komplekt-ot-5-meritelni-chashi-oxo"
-    }
-   ],
+   "matches": [],
    "product": "Measuring Cups"
   },
   "https://geni.us/gg8drs": {
@@ -1849,18 +1067,7 @@
   },
   "https://geni.us/ggcics": {
    "brand": "OXO",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "OXO Good Grips stainless ice cream scoop (code 11295000); the page does not mention the Classic Swipe release mechanism.",
-     "kind": "variant",
-     "price": "€16.00",
-     "shop": "kitchenshop.bg",
-     "size": "26,5 см",
-     "title": "Лъжица за сладолед, неръждаема стомана, 26,5 см, \"Good Grips\" - OXO",
-     "url": "https://www.kitchenshop.bg/lzhica-za-sladoled-nerzhdaema-stomana-265-sm-good-grips-oxo"
-    }
-   ],
+   "matches": [],
    "product": "Ice Cream Scoop"
   },
   "https://geni.us/ggegg": {
@@ -1884,18 +1091,7 @@
   },
   "https://geni.us/gghdgp": {
    "brand": "OXO",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "OXO stainless-steel garlic press (code 11327300) instead of the black Good Grips press; built-in cleaner not mentioned.",
-     "kind": "variant",
-     "price": "€20.00",
-     "shop": "kitchenshop.bg",
-     "size": "26,6 см",
-     "title": "Преса за чесън, 26,6 см, неръждаема стомана - OXO",
-     "url": "https://www.kitchenshop.bg/presa-za-chesn-266-sm-nerzhdaema-stomana-oxo"
-    }
-   ],
+   "matches": [],
    "product": "Garlic Press"
   },
   "https://geni.us/ggjpp": {
@@ -1923,16 +1119,6 @@
      "size": "25 см",
      "title": "Универсална гумена шпатула, неръждаема стомана, 25 см, \"Good Grips\" - OXO",
      "url": "https://www.kitchenshop.bg/universalna-gumena-shpatula-nerzhdaema-stomana-25-sm-good-grips-oxo"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "OXO Good Grips all-purpose squeegee with a silicone blade and plastic body, not stainless steel.",
-     "kind": "variant",
-     "price": "€7.00",
-     "shop": "kitchenshop.bg",
-     "size": "25 см",
-     "title": "Универсална гумена шпатула за прозорци, силиконова, 25 см, \"Good Grips\" - OXO",
-     "url": "https://www.kitchenshop.bg/universalna-gumena-shpatula-za-prozorci-silikonova-25-sm-good-grips-oxo"
     }
    ],
    "product": "Stainless Steal Squeegee"
@@ -2014,28 +1200,7 @@
   },
   "https://geni.us/ip7n1": {
    "brand": "Instant Pot",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Duo Crisp 8 L with an extra air-fryer lid; MM's pick is the plain Duo 8 qt (7.6 L). Inner pot is stainless steel in both.",
-     "kind": "variant",
-     "price": "€200.00",
-     "shop": "technopolis.bg",
-     "size": "8 л",
-     "title": "КОМБИНИРАН MULTICOOKER INSTANT POT DUO CRISP + AIR FRYER 8L ,ХЕРМЕТИЧЕН, 2 КАПАКА ТАЙМЕР, КОМБИНИРАН",
-     "url": "https://www.technopolis.bg/bg/Multikukari/KOMBINIRAN-MULTICOOKER-INSTANT-POT-DUO-CRISP---AIR-FRYER-8L--HERMETIChEN--2-KAPAKA/p/821267"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Duo Easy 5.7 L (6 qt) instead of the Duo 8 qt.",
-     "kind": "variant",
-     "price": "€138.00",
-     "shop": "technopolis.bg",
-     "size": "5.7 л",
-     "title": "MULTICOOKER INSTANT POT DUO EASY 5.7L , ХЕРМЕТИЧЕН",
-     "url": "https://www.technopolis.bg/bg/Multikukari/MULTICOOKER-INSTANT-POT-DUO-EASY-5-7L---HERMETIChEN/p/802330"
-    }
-   ],
+   "matches": [],
    "product": "Instant Pot"
   },
   "https://geni.us/iq3n1": {
@@ -2055,28 +1220,7 @@
   },
   "https://geni.us/irsb": {
    "brand": null,
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Single infrared ceramic-glass hot plate, 2000 W with an 18 cm zone instead of 1200 W with a 7-inch (18 cm) zone.",
-     "kind": "alternative",
-     "price": "€58.70",
-     "shop": "technopolis.bg",
-     "size": "1 зона, 18 см",
-     "title": "КОТЛОН КЕРАМИЧЕН DIPLOMAT CS-H2027T 2000 W",
-     "url": "https://www.technopolis.bg/bg/Kotloni/KOTLON-KERAMIChEN-DIPLOMAT-CS-H2027T/p/802258"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Single infrared ceramic-glass hot plate, 2000 W instead of 1200 W; zone size not stated.",
-     "kind": "alternative",
-     "price": "€56.20",
-     "shop": "technopolis.bg",
-     "size": "1 зона",
-     "title": "КЕРАМИЧЕН КОТЛОН DIPLOMAT CS-H2017T",
-     "url": "https://www.technopolis.bg/bg/Kotloni/KERAMIChEN-KOTLON-DIPLOMAT-CS-H2017T/p/829244"
-    }
-   ],
+   "matches": [],
    "product": "Infrared Single Burner"
   },
   "https://geni.us/jbrwmcb": {
@@ -2111,44 +1255,12 @@
   },
   "https://geni.us/kagfaf": {
    "brand": "King Arthur",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic finely ground blanched almond flour, 200 g instead of 16 oz packs.",
-     "kind": "alternative",
-     "price": "€6.39",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Брашно от Бадеми, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-brashno-ot-bademi-200g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Almond Flour"
   },
   "https://geni.us/kcss": {
    "brand": "Kitchen Crop",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Bio Natura 3-tier stacked sprouter instead of Kitchen Crop's 4 trays, no seed packet included; the shop does not state the plastic or BPA status.",
-     "kind": "alternative",
-     "price": "€18.40",
-     "shop": "zelen.bg",
-     "size": "3 нива",
-     "title": "Уред за покълване на семена, Bio Natura",
-     "url": "https://zelen.bg/products/ured-za-pokalvane-na-semena-bio-natura"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Bio Natura 3-tier stacked sprouter: 3 trays instead of 4, no seed packet; plastic/BPA status not stated (shop showed 1 left).",
-     "kind": "alternative",
-     "price": "€18.40",
-     "shop": "prirodnik.com",
-     "size": "3 съда за семена + съд за вода",
-     "title": "Уред за покълване",
-     "url": "https://prirodnik.com/products/%D1%83%D1%80%D0%B5%D0%B4-%D0%B7%D0%B0-%D0%BF%D0%BE%D0%BA%D1%8A%D0%BB%D0%B2%D0%B0%D0%BD%D0%B5"
-    }
-   ],
+   "matches": [],
    "product": "Sprout Trays"
   },
   "https://geni.us/kkgtp": {
@@ -2183,18 +1295,7 @@
   },
   "https://geni.us/kvbppn": {
    "brand": "Kiva",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic ground Madagascar bourbon vanilla beans, 15 g instead of 3 oz.",
-     "kind": "alternative",
-     "price": "€18.61",
-     "shop": "prirodnik.com",
-     "size": "15 гр.",
-     "title": "Био бурбонска ванилия на прах, 15 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B2%D0%B0%D0%BD%D0%B8%D0%BB%D0%B8%D1%8F-%D0%B1%D1%83%D1%80%D0%B1%D0%BE%D0%BD%D1%81%D0%BA%D0%B0-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-15-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Vanilla Bean Powder"
   },
   "https://geni.us/lbcpfnb": {
@@ -2209,44 +1310,12 @@
   },
   "https://geni.us/lbrlg": {
    "brand": "Lundberg",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic brown basmati (aromatic long grain), not regenerative-certified; 500 g instead of 32 oz.",
-     "kind": "alternative",
-     "price": "€2.55",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Ориз Кафяв Басмати, 500g, Био Класа",
-     "url": "https://zelen.bg/products/bio-oriz-kafyav-basmati-500g-bio-klasa"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic brown basmati (aromatic long grain), not regenerative-certified; 2 kg bag.",
-     "kind": "alternative",
-     "price": "€9.45",
-     "shop": "zelen.bg",
-     "size": "2 kg",
-     "title": "Био Ориз басмати кафяв, 2kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-oriz-basmati-kafyav-2kg-smart-organic"
-    }
-   ],
+   "matches": [],
    "product": "Brown Rice - Long Grain"
   },
   "https://geni.us/lbrsg": {
    "brand": "Lundberg",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic brown rice, but the shop does not say short grain; 500 g instead of 32 oz.",
-     "kind": "alternative",
-     "price": "€2.55",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Ориз Кафяв, 500g, Био Класа",
-     "url": "https://zelen.bg/products/bio-oriz-kafyav-bio-klasa-500-g"
-    }
-   ],
+   "matches": [],
    "product": "Brown Rice - Short Grain"
   },
   "https://geni.us/lehp": {
@@ -2351,60 +1420,17 @@
   },
   "https://geni.us/mhmdfs": {
    "brand": "Mavuno Harvest",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic dried mango with no added sugar or preservatives, 100 g bag instead of a 6-pack.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "zelen.bg",
-     "size": "100 g",
-     "title": "Био Манго, сушено, 100g, Био Класа",
-     "url": "https://zelen.bg/products/bio-mango-susheno-100g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Mango"
   },
   "https://geni.us/mhshp": {
    "brand": "Manitoba Harvest",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Shelled hemp seeds (hemp hearts), organic, 500 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€11.50",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Конопено Семе, белено, 500g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-konopeno-seme-beleno-500g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Hemp Seeds"
   },
   "https://geni.us/minoda": {
    "brand": "Made in Nature",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), organic sun-dried apricots not treated to keep their colour (unsulfured), 1 kg instead of 48 oz.",
-     "kind": "alternative",
-     "price": "€24.99",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Кайсии, сушени, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-kaysii-susheni-1kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic dried apricots, no added sugar or preservatives, 200 g.",
-     "kind": "alternative",
-     "price": "€4.99",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Кайсии, сушени, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-kaysii-susheni-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Apricots"
   },
   "https://geni.us/mopfr": {
@@ -2424,18 +1450,7 @@
   },
   "https://geni.us/mrcw": {
    "brand": "Zojirushi",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Midea rice cooker with automatic programs, timer and keep-warm, 1.2 L instead of 1.8 L; inner pot coating not stated.",
-     "kind": "alternative",
-     "price": "€44.90",
-     "shop": "technopolis.bg",
-     "size": "1.2 л",
-     "title": "ОРИЗОВАРКА MIDEA MRD121BBMWH БЯЛ, 375 W",
-     "url": "https://www.technopolis.bg/bg/Drugi-kuhnenski-uredi/ORIZOVARKA--MIDEA-MRD121BBMWH/p/803573"
-    }
-   ],
+   "matches": [],
    "product": "Rice Cooker"
   },
   "https://geni.us/mspcls": {
@@ -2481,28 +1496,7 @@
   },
   "https://geni.us/ncoe": {
    "brand": "Nutiva",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic cold-pressed unrefined (virgin) coconut oil, 1 l instead of 54 fl oz.",
-     "kind": "alternative",
-     "price": "€13.29",
-     "shop": "zelen.bg",
-     "size": "1 l",
-     "title": "Био Кокосово Масло, студено пресовано, Dragon Superfoods, 1l",
-     "url": "https://zelen.bg/products/bio-kokosovo-maslo-studeno-presovano-dragon-superfoods-1l"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic cold-pressed unrefined (virgin) coconut oil, 300 ml.",
-     "kind": "alternative",
-     "price": "€4.60",
-     "shop": "zelen.bg",
-     "size": "300 ml",
-     "title": "Био Кокосово Масло, студено пресовано, Dragon Superfoods, 300 ml",
-     "url": "https://zelen.bg/products/bio-kokosovo-maslo-studeno-presovano-dragon-superfoods-300-ml"
-    }
-   ],
+   "matches": [],
    "product": "Coconut Oil"
   },
   "https://geni.us/ndff": {
@@ -2557,18 +1551,7 @@
   },
   "https://geni.us/nomhs": {
    "brand": "Navitas Organics",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic dried white mulberries, 150 g; Turkish origin and sun-drying not stated.",
-     "kind": "alternative",
-     "price": "€3.99",
-     "shop": "zelen.bg",
-     "size": "150 g",
-     "title": "Био Черници Бели, 150g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-chernitsi-beli-150g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Mulberries"
   },
   "https://geni.us/nopb": {
@@ -2583,18 +1566,7 @@
   },
   "https://geni.us/npcsf": {
    "brand": "Ninja",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Philips 1500 W blender with a 1.8 L glass jug; no single-serve to-go cups like the Ninja BL660 (72 oz pitcher, 1100 W).",
-     "kind": "alternative",
-     "price": "€129.00",
-     "shop": "technopolis.bg",
-     "size": "1.8 л стъклена кана",
-     "title": "Блендер PHILIPS SERIES 7000 HR3760/00 1500 W, ИНОКС",
-     "url": "https://www.technopolis.bg/bg/Blenderi/Blender-PHILIPS-SERIES-7000-HR3760-00/p/813537"
-    }
-   ],
+   "matches": [],
    "product": "Ninja"
   },
   "https://geni.us/npnspu": {
@@ -2609,50 +1581,17 @@
   },
   "https://geni.us/oajfp": {
    "brand": "Lakewood",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Medicura organic aloe vera juice in 330 ml instead of Lakewood's 32 oz; zelen.bg's description does not list ingredients or say inner fillet vs whole leaf.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "zelen.bg",
-     "size": "330 ml",
-     "title": "Био Сок от Алое Вера, 330ml, Medicura",
-     "url": "https://zelen.bg/products/bio-sok-ot-aloe-vera-330ml-medicura"
-    }
-   ],
+   "matches": [],
    "product": "Aloe Juice"
   },
   "https://geni.us/oas25": {
    "brand": null,
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Green), organic apple sauce made only from apples, no added sugar, 700 g (about 25 oz).",
-     "kind": "alternative",
-     "price": "€4.49",
-     "shop": "zelen.bg",
-     "size": "700 g",
-     "title": "Био Ябълково Пюре, 700g, Green",
-     "url": "https://zelen.bg/products/bio-yabalkovo-pyure-700g-green"
-    }
-   ],
+   "matches": [],
    "product": "Apple Sauce"
   },
   "https://geni.us/ob64oz": {
    "brand": "Omega",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Blendtec Classic 575 (1575 W, 4 presets + 5 speeds) with a 2 L BPA-free jar instead of Omega's 1400 W, 10-speed blender; no plunger.",
-     "kind": "alternative",
-     "price": "€646.00",
-     "shop": "kitchenshop.bg",
-     "size": "FourSide 2 л",
-     "title": "Блендер \"Classic 575\", 1575 W, черен - Blendtec",
-     "url": "https://www.kitchenshop.bg/blender-classic-575-1575-w-cheren-blendtec"
-    }
-   ],
+   "matches": [],
    "product": "Omega Blender"
   },
   "https://geni.us/obrf10lb": {
@@ -2672,34 +1611,12 @@
   },
   "https://geni.us/ocpp": {
    "brand": "Starwest Botanicals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic ground hot chilli, but not named as cayenne and heat units not stated; 45 g instead of 1 lb.",
-     "kind": "alternative",
-     "price": "€2.99",
-     "shop": "prirodnik.com",
-     "size": "45 гр.",
-     "title": "Био чили, мляно, 45 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D1%87%D0%B8%D0%BB%D0%B8-%D0%BC%D0%BB%D1%8F%D0%BD%D0%BE-45-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Cayenne Pepper Powder"
   },
   "https://geni.us/ocscp": {
    "brand": "Navitas Organics",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic chia seeds, 500 g.",
-     "kind": "alternative",
-     "price": "€7.00",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Чиа Семена, 500g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-chia-semena-500g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Chia Seeds"
   },
   "https://geni.us/odtpp": {
@@ -2724,54 +1641,12 @@
   },
   "https://geni.us/ofgl": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic green lentils, not named as French (Puy-type); 500 g instead of 3 lb.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Леща Зелена, 500g, Био Класа",
-     "url": "https://zelen.bg/products/bio-leshta-zelena-500g-bio-klasa"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic green lentils, not named as French (Puy-type); 1 kg instead of 3 lb.",
-     "kind": "alternative",
-     "price": "€6.13",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Леща Зелена,1kg, ЗЕЛЕН",
-     "url": "https://zelen.bg/products/bio-leshta-zelena-1kg-zelen"
-    }
-   ],
+   "matches": [],
    "product": "French Green Lentils"
   },
   "https://geni.us/ogcpgf": {
    "brand": "HQOExpress",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic ground cinnamon, 50 g bag instead of a 14 oz chef jar.",
-     "kind": "alternative",
-     "price": "€1.89",
-     "shop": "zelen.bg",
-     "size": "50 g",
-     "title": "Био Канела, 50g, Био Класа",
-     "url": "https://zelen.bg/products/bio-kanela-50g-bio-klasa"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic ground Ceylon (true) cinnamon, 150 g instead of 14 oz; MM's pick does not name the cinnamon type.",
-     "kind": "alternative",
-     "price": "€5.62",
-     "shop": "zelen.bg",
-     "size": "150 g",
-     "title": "Био Цейлонска Канела на прах, 150g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-tseylonska-kanela-na-prah-150g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Cinnamon - Ground"
   },
   "https://geni.us/ogfbrv": {
@@ -2781,70 +1656,17 @@
   },
   "https://geni.us/ogfs": {
    "brand": "NOW Foods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic whole golden flax seeds, 200 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€1.38",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Ленено семе, Златно, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-leneno-seme-zlatno-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Flax Seeds"
   },
   "https://geni.us/ogfs15": {
    "brand": "Viva Naturals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic ground brown flaxseed, 250 g instead of 15 oz.",
-     "kind": "alternative",
-     "price": "€1.84",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Ленено семе, счукано, 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-leneno-seme-schukano-250g-bio-klasa"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic ground flaxseed, 1 kg instead of 15 oz.",
-     "kind": "alternative",
-     "price": "€6.95",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Семе Ленено, счукано, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-seme-leneno-schukano-1kg-smart-organic"
-    }
-   ],
+   "matches": [],
    "product": "Flaxseed - Ground"
   },
   "https://geni.us/ogl2": {
    "brand": "Yupik",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Зелен), organic green lentils, 1 kg (same as 2.2 lb).",
-     "kind": "alternative",
-     "price": "€6.13",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Леща Зелена,1kg, ЗЕЛЕН",
-     "url": "https://zelen.bg/products/bio-leshta-zelena-1kg-zelen"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic green lentils, 500 g.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Леща Зелена, 500g, Био Класа",
-     "url": "https://zelen.bg/products/bio-leshta-zelena-500g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Organic Green Lentils"
   },
   "https://geni.us/ogn12p": {
@@ -2864,28 +1686,7 @@
   },
   "https://geni.us/ohm3lb": {
    "brand": "Anthony's",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), organic millet grain, 2 kg instead of 3 lb; grown outside the USA.",
-     "kind": "alternative",
-     "price": "€7.13",
-     "shop": "zelen.bg",
-     "size": "2 kg",
-     "title": "Био Просо, 2kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-proso-2kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic millet grain, 500 g.",
-     "kind": "alternative",
-     "price": "€2.04",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Био Просо, 500g, Био Класа",
-     "url": "https://zelen.bg/products/bio-proso-500g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Millet - Organic Hulled"
   },
   "https://geni.us/ohpft": {
@@ -2895,70 +1696,17 @@
   },
   "https://geni.us/ohps32": {
    "brand": "Wilderness Poets",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic raw hulled pumpkin seeds, 250 g; variety (MM's pick is Styrian hull-less) and origin not stated.",
-     "kind": "alternative",
-     "price": "€3.32",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Тиквено семе , 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-tikveno-seme-250g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Pumpkin Seeds"
   },
   "https://geni.us/ohss": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), organic white sesame, 1 kg instead of 2 lb; the shop does not say hulled.",
-     "kind": "alternative",
-     "price": "€6.85",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Сусам, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-susam-1kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic white sesame, 250 g; the shop does not say hulled.",
-     "kind": "alternative",
-     "price": "€1.73",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Сусам, 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-susam-250g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Sesame Seeds - Hulled"
   },
   "https://geni.us/ohss2lb": {
    "brand": "Terrasoul Superfoods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic white sesame, 1 kg instead of 2 lb; the shop does not say hulled, though plain white sesame usually is.",
-     "kind": "alternative",
-     "price": "€6.85",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Сусам, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-susam-1kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic white sesame, 250 g; the shop does not say hulled, though plain white sesame usually is.",
-     "kind": "alternative",
-     "price": "€1.73",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Сусам, 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-susam-250g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Sesame Seeds - Hulled"
   },
   "https://geni.us/olwsb": {
@@ -2968,18 +1716,7 @@
   },
   "https://geni.us/ombrr": {
    "brand": "Lotus Foods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Brown rice only (brown rice flour and water), no millet; 280 g pack instead of 10 oz.",
-     "kind": "alternative",
-     "price": "€6.13",
-     "shop": "zelen.bg",
-     "size": "280 g",
-     "title": "Био Нудли Рамен от Кафяв Ориз без Глутен, 280g, Terrasana",
-     "url": "https://zelen.bg/products/bio-nudli-ramen-ot-kafyav-oriz-bez-gluten-280g-terrasana"
-    }
-   ],
+   "matches": [],
    "product": "Brown Rice Ramen"
   },
   "https://geni.us/omc1lb": {
@@ -2989,18 +1726,7 @@
   },
   "https://geni.us/omd5lb": {
    "brand": "Anna and Sarah",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), organic whole dried dates, but the Deglet Nour variety instead of Medjool, 1 kg instead of 5 lb.",
-     "kind": "alternative",
-     "price": "€8.99",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Фурми deglet nour, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-furmi-deglet-nour-1kg-smart-organic"
-    }
-   ],
+   "matches": [],
    "product": "Whole Medjool Dates"
   },
   "https://geni.us/ommht": {
@@ -3025,34 +1751,12 @@
   },
   "https://geni.us/onmpcf": {
    "brand": "Otto's Naturals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic whole-root cassava flour, 200 g instead of 5 lb.",
-     "kind": "alternative",
-     "price": "€1.99",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Брашно от Касава, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-brashno-ot-kasava-200g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Cassava Flour"
   },
   "https://geni.us/oomc": {
    "brand": "HQOExpress",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic dried oregano (Origanum vulgare), 15 g instead of 3.5 oz; cut size not stated.",
-     "kind": "alternative",
-     "price": "€1.53",
-     "shop": "zelen.bg",
-     "size": "15 g",
-     "title": "Био Риган, 15g, Био Класа",
-     "url": "https://zelen.bg/products/bio-rigan-15g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Oregano Medium Cut"
   },
   "https://geni.us/oosnp": {
@@ -3072,28 +1776,7 @@
   },
   "https://geni.us/opspp": {
    "brand": "Sprout Living",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Dragon Superfoods instead of Sprout Living: also organic, single-ingredient pumpkin seed protein with the oil removed by cold extraction; 200 g bag.",
-     "kind": "alternative",
-     "price": "€4.09",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Протеин от Тиквено Семе, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-protein-ot-tikveno-seme-200g-dragon-superfoods"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Dragon Superfoods powder at prirodnik.com, in 200 g (price shown) or 1.5 kg (€21.98; the 1.5 kg bag states 61% protein).",
-     "kind": "alternative",
-     "price": "€4.09",
-     "shop": "prirodnik.com",
-     "size": "200 гр.",
-     "title": "Био протеин от тиквено семе, 200 гр./1.5 кг.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD-%D0%BE%D1%82-%D1%82%D0%B8%D0%BA%D0%B2%D0%B5%D0%BD%D0%BE-%D1%81%D0%B5%D0%BC%D0%B5-200-%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Pumpkin Seed Protein"
   },
   "https://geni.us/oqbr8": {
@@ -3108,18 +1791,7 @@
   },
   "https://geni.us/orcp": {
    "brand": "HQOExpress",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic ground chilli instead of crushed flakes, 45 g bag instead of a 10 oz jar.",
-     "kind": "alternative",
-     "price": "€2.99",
-     "shop": "prirodnik.com",
-     "size": "45 гр.",
-     "title": "Био чили, мляно, 45 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D1%87%D0%B8%D0%BB%D0%B8-%D0%BC%D0%BB%D1%8F%D0%BD%D0%BE-45-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Organic Red Chili Pepper"
   },
   "https://geni.us/ordr": {
@@ -3154,50 +1826,17 @@
   },
   "https://geni.us/orss8": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Dary Natury organic radish sprouting seeds, 30 g instead of 8 oz.",
-     "kind": "alternative",
-     "price": "€3.83",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Био Семена за покълване от репички 30g, Dary Natury",
-     "url": "https://zelen.bg/products/bio-semena-za-pokalvane-ot-repichki-30g-dary-natury"
-    }
-   ],
+   "matches": [],
    "product": "Radish Sprout Seeds"
   },
   "https://geni.us/orwu": {
    "brand": null,
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic walnuts, 200 g instead of 3 lb; vacuum packing not stated.",
-     "kind": "alternative",
-     "price": "€4.75",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Орехи, Био Класа, 200 g",
-     "url": "https://zelen.bg/products/bio-orehi-bio-klasa-200-g"
-    }
-   ],
+   "matches": [],
    "product": "Raw Walnuts"
   },
   "https://geni.us/osdtss": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic sun-dried tomatoes with a little sea salt, 100 g instead of 8 oz.",
-     "kind": "alternative",
-     "price": "€1.94",
-     "shop": "zelen.bg",
-     "size": "100 g",
-     "title": "Био Домати, сушени, 100g, Био Класа",
-     "url": "https://zelen.bg/products/bio-domati-susheni-100g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Sun-Dried Tomatoes with Salt"
   },
   "https://geni.us/ospp15": {
@@ -3207,18 +1846,7 @@
   },
   "https://geni.us/osqf": {
    "brand": "Suncore Foods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic pressed quinoa flakes, 250 g instead of 8 oz; quinoa colour not stated.",
-     "kind": "alternative",
-     "price": "€3.73",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Ядки от Киноа, пресовани, 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-yadki-ot-kinoa-presovani-250g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Quinoa Flakes"
   },
   "https://geni.us/osrrp": {
@@ -3248,18 +1876,7 @@
   },
   "https://geni.us/oupbr": {
    "brand": "Edward & Sons",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Green), organic whole-grain brown rice with no salt, but puffed rice cakes instead of oven-baked crackers.",
-     "kind": "alternative",
-     "price": "€1.78",
-     "shop": "zelen.bg",
-     "size": "100 g",
-     "title": "Био Вафли Оризови без Сол, 100g, Green - Bio Tropic",
-     "url": "https://zelen.bg/products/bio-vafli-orizovi-bez-sol-100g-green-bio-tropic"
-    }
-   ],
+   "matches": [],
    "product": "Rice Crackers - Plain"
   },
   "https://geni.us/owdgk": {
@@ -3274,54 +1891,12 @@
   },
   "https://geni.us/owqprq": {
    "brand": "Cereausly",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic white quinoa, 2 kg instead of 10 lb; origin not stated as Bolivian royal.",
-     "kind": "alternative",
-     "price": "€18.40",
-     "shop": "zelen.bg",
-     "size": "2 kg",
-     "title": "Био Киноа Бяла, 2kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-kinoa-byala-2kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic white quinoa, 300 g instead of 10 lb.",
-     "kind": "alternative",
-     "price": "€3.06",
-     "shop": "zelen.bg",
-     "size": "300 g",
-     "title": "Био Киноа Бяла, 300g, Био Класа",
-     "url": "https://zelen.bg/products/bio-kinoa-byala-300g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Quinoa"
   },
   "https://geni.us/owss": {
    "brand": "Jiva Organics",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), organic white sesame, 1 kg instead of 2.5 lb; the shop does not say hulled.",
-     "kind": "alternative",
-     "price": "€6.85",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Сусам, 1kg, Smart Organic",
-     "url": "https://zelen.bg/products/bio-susam-1kg-smart-organic"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic white sesame, 250 g; the shop does not say hulled.",
-     "kind": "alternative",
-     "price": "€1.73",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Сусам, 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-susam-250g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "White Sesame Seeds"
   },
   "https://geni.us/owws": {
@@ -3439,6 +2014,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "The shop gives no mg per capsule.",
      "price": "€62.00",
      "shop": "hranitelnidobavki.bg",
      "size": "90 capsules",
@@ -3479,18 +2055,7 @@
   },
   "https://geni.us/pfafms": {
    "brand": "Anderson's Maple Syrup",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic pure amber maple syrup in a 250 ml bottle, not single-serve athletic fuel packets.",
-     "kind": "alternative",
-     "price": "€7.66",
-     "shop": "zelen.bg",
-     "size": "250 ml",
-     "title": "Био Кленов Сироп Кехлибарен (качество А) 250ml, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-klenov-sirop-kehlibaren-250ml-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Maple Syrup Athletic Fuel"
   },
   "https://geni.us/pfdbc": {
@@ -3506,18 +2071,7 @@
   "https://geni.us/phvc": {
    "amazon_title": "STARUMENT Portable Hand Vacuum Cleaner Handheld Cordless Cleaner for Dust Pet Hair Dirt, Home, Car Interior, Lightweight, Easy to Use, Compact Design Battery Rechargeable with USB-C Cable White",
    "brand": "Starument",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sencor): handheld cordless vacuum, but it charges from an adapter (7.2 V Ni-MH, 12 h charge) instead of USB-C, weighs 1.5 kg and also does wet suction.",
-     "kind": "alternative",
-     "price": "€28.10",
-     "shop": "technopolis.bg",
-     "size": "0.5 л, 1.5 kg",
-     "title": "Прахосмукачка SENCOR SVC 190B, ръчна акумулаторна, мокро и сухо изсмукване, 0,5 л",
-     "url": "https://www.technopolis.bg/bg/Vertikalni-prahosmukachki/Prahosmukachka-SENCOR-SVC-190B/p/834459"
-    }
-   ],
+   "matches": [],
    "product": "Portable Hand Vacuum"
   },
   "https://geni.us/pmssl": {
@@ -3587,18 +2141,7 @@
   },
   "https://geni.us/rrssm": {
    "brand": "Rainbow Heirloom Seed Co",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "One radish variety (organic, Dary Natury) instead of a red, purple and white daikon mix; 30 g instead of 1 lb.",
-     "kind": "alternative",
-     "price": "€3.83",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Био Семена за покълване от репички 30g, Dary Natury",
-     "url": "https://zelen.bg/products/bio-semena-za-pokalvane-ot-repichki-30g-dary-natury"
-    }
-   ],
+   "matches": [],
    "product": "Rainbow Radish Sprouting Seeds"
   },
   "https://geni.us/rsg12": {
@@ -3613,34 +2156,12 @@
   },
   "https://geni.us/rtcp5": {
    "brand": "Amazing Chiles & Spices",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Whole dried bird's eye chillies grown in Africa, not Thailand; 60 g instead of 5 oz.",
-     "kind": "alternative",
-     "price": "€7.90",
-     "shop": "zelen.bg",
-     "size": "60 g",
-     "title": "Люти Чушки Birdseye, Chilli Hills, 60 g",
-     "url": "https://zelen.bg/products/lyuti-chushki-birdseye-chilli-hills-60-g"
-    }
-   ],
+   "matches": [],
    "product": "Red Thai Chili Peppers"
   },
   "https://geni.us/sbhs39": {
    "brand": "Soeos",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Fine kala namak black salt, 250 g instead of 2.4 lb.",
-     "kind": "alternative",
-     "price": "€2.30",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Черна Хималайска Сол, фина, 250g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/cherna-himalayska-sol-fina-250g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Black Himalayan Salt"
   },
   "https://geni.us/sbolf": {
@@ -3660,18 +2181,7 @@
   },
   "https://geni.us/scics": {
    "brand": "Spring Chef",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "OXO Good Grips stainless scoop with a soft non-slip handle instead of Spring Chef's heavy-duty metal scoop.",
-     "kind": "alternative",
-     "price": "€16.00",
-     "shop": "kitchenshop.bg",
-     "size": "26,5 см",
-     "title": "Лъжица за сладолед, неръждаема стомана, 26,5 см, \"Good Grips\" - OXO",
-     "url": "https://www.kitchenshop.bg/lzhica-za-sladoled-nerzhdaema-stomana-265-sm-good-grips-oxo"
-    }
-   ],
+   "matches": [],
    "product": "Chef Ice Cream Scoop"
   },
   "https://geni.us/scssms": {
@@ -3700,18 +2210,7 @@
   },
   "https://geni.us/sdtof": {
    "brand": null,
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic dried figs, no added sugar; Turkish origin and sun-drying not stated.",
-     "kind": "alternative",
-     "price": "€3.69",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Смокини, сушени, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-smokini-susheni-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Figs"
   },
   "https://geni.us/sfrdfc": {
@@ -3731,158 +2230,32 @@
   },
   "https://geni.us/sgcld": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "zelen.bg",
-     "size": "1.5 l",
-     "title": "Еко Перилен Препарат Течен за Цветно Пране Sensitive, 1,5l, Sodasan",
-     "url": "https://zelen.bg/products/eko-perilen-preparat-techen-za-tsvetno-prane-sensitive-sodasan-1-5-l"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "prirodnik.com",
-     "size": "1.5 l",
-     "title": "Еко течен перилен препарат за цветно пране Sensitive, 1.5 л.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%BF%D0%B5%D1%80%D0%B8%D0%BB%D0%B5%D0%BD-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%86%D0%B2%D0%B5%D1%82%D0%BD%D0%BE-%D0%BF%D1%80%D0%B0%D0%BD%D0%B5-sensitive-1-5%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Concentrated Laundry Detergent"
   },
   "https://geni.us/sgcldfc": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "zelen.bg",
-     "size": "1.5 l",
-     "title": "Еко Перилен Препарат Течен за Цветно Пране Sensitive, 1,5l, Sodasan",
-     "url": "https://zelen.bg/products/eko-perilen-preparat-techen-za-tsvetno-prane-sensitive-sodasan-1-5-l"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "prirodnik.com",
-     "size": "1.5 l",
-     "title": "Еко течен перилен препарат за цветно пране Sensitive, 1.5 л.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%BF%D0%B5%D1%80%D0%B8%D0%BB%D0%B5%D0%BD-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%86%D0%B2%D0%B5%D1%82%D0%BD%D0%BE-%D0%BF%D1%80%D0%B0%D0%BD%D0%B5-sensitive-1-5%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Laundry Detergent - 2 Pack"
   },
   "https://geni.us/sgddp": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dishwasher tablets instead of packs; the shop text says no preservatives but does not say outright that they are fragrance-free.",
-     "kind": "alternative",
-     "price": "€7.92",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "ЕкоТаблетки за Съдомиялна, 500g, Sodasan",
-     "url": "https://zelen.bg/products/ekotabletki-za-sadomiyalna-sodasan-500-g"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dishwasher powder instead of packs. The shop text says it has no enzymes or phosphates and no harsh smell, but does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€13.80",
-     "shop": "zelen.bg",
-     "size": "1.5 kg",
-     "title": "Еко Прах за Съдомиялна Машина, 1,5kg, Sodasan",
-     "url": "https://zelen.bg/products/eko-prah-za-sadomiyalna-mashina-1-5kg-sodasan"
-    }
-   ],
+   "matches": [],
    "product": "Dishwasher Detergent Packs"
   },
   "https://geni.us/sgdls": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dish liquid for sensitive skin, 500 ml; the shop text does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€4.44",
-     "shop": "zelen.bg",
-     "size": "500 ml",
-     "title": "Еко Препарат за Съдове Sensitive, 500ml, Sodasan",
-     "url": "https://zelen.bg/products/eko-preparat-za-sadove-sensitive-sodasan-500-ml"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dish liquid for sensitive skin, 500 ml; the shop text does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€4.44",
-     "shop": "prirodnik.com",
-     "size": "500 мл",
-     "title": "Еко препарат за миене на съдове Sensitive, 500 мл.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D0%BC%D0%B8%D0%B5%D0%BD%D0%B5-%D0%BD%D0%B0-%D1%81%D1%8A%D0%B4%D0%BE%D0%B2%D0%B5-sensitive-500%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Dish Soap - Seventh Generation"
   },
   "https://geni.us/sgfcdd": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dishwasher powder instead of gel. The shop text says it has no enzymes or phosphates and no harsh smell, but does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€13.80",
-     "shop": "zelen.bg",
-     "size": "1.5 kg",
-     "title": "Еко Прах за Съдомиялна Машина, 1,5kg, Sodasan",
-     "url": "https://zelen.bg/products/eko-prah-za-sadomiyalna-mashina-1-5kg-sodasan"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dishwasher tablets instead of gel; the shop text says no preservatives but does not say outright that they are fragrance-free.",
-     "kind": "alternative",
-     "price": "€7.92",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "ЕкоТаблетки за Съдомиялна, 500g, Sodasan",
-     "url": "https://zelen.bg/products/ekotabletki-za-sadomiyalna-sodasan-500-g"
-    }
-   ],
+   "matches": [],
    "product": "Dishwasher Detergent"
   },
   "https://geni.us/sgfcddg": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dishwasher powder instead of gel. The shop text says it has no enzymes or phosphates and no harsh smell, but does not say outright that it is fragrance-free.",
-     "kind": "alternative",
-     "price": "€13.80",
-     "shop": "zelen.bg",
-     "size": "1.5 kg",
-     "title": "Еко Прах за Съдомиялна Машина, 1,5kg, Sodasan",
-     "url": "https://zelen.bg/products/eko-prah-za-sadomiyalna-mashina-1-5kg-sodasan"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): dishwasher tablets instead of gel; the shop text says no preservatives but does not say outright that they are fragrance-free.",
-     "kind": "alternative",
-     "price": "€7.92",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "ЕкоТаблетки за Съдомиялна, 500g, Sodasan",
-     "url": "https://zelen.bg/products/ekotabletki-za-sadomiyalna-sodasan-500-g"
-    }
-   ],
+   "matches": [],
    "product": "Dishwasher Detergent Gel"
   },
   "https://geni.us/sghs": {
@@ -3892,70 +2265,17 @@
   },
   "https://geni.us/sglld": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "zelen.bg",
-     "size": "1.5 l",
-     "title": "Еко Перилен Препарат Течен за Цветно Пране Sensitive, 1,5l, Sodasan",
-     "url": "https://zelen.bg/products/eko-perilen-preparat-techen-za-tsvetno-prane-sensitive-sodasan-1-5-l"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): liquid detergent without added fragrance, enzymes or dyes, made from plant-oil soap; 1.5 l.",
-     "kind": "alternative",
-     "price": "€9.56",
-     "shop": "prirodnik.com",
-     "size": "1.5 l",
-     "title": "Еко течен перилен препарат за цветно пране Sensitive, 1.5 л.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D1%82%D0%B5%D1%87%D0%B5%D0%BD-%D0%BF%D0%B5%D1%80%D0%B8%D0%BB%D0%B5%D0%BD-%D0%BF%D1%80%D0%B5%D0%BF%D0%B0%D1%80%D0%B0%D1%82-%D0%B7%D0%B0-%D1%86%D0%B2%D0%B5%D1%82%D0%BD%D0%BE-%D0%BF%D1%80%D0%B0%D0%BD%D0%B5-sensitive-1-5%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Liquid Laundry Detergent"
   },
   "https://geni.us/sgmbl": {
    "brand": "Superior Glass",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "One Pyrex heat-resistant glass bowl with lid instead of a nesting set of 4 with lids; lid material not stated by the shop.",
-     "kind": "alternative",
-     "price": "€12.00",
-     "shop": "kitchenshop.bg",
-     "size": "21 см / 2,3 л",
-     "title": "Купа с капак, изработена от термоустойчиво стъкло, 21 см / 2,3 л - PYREX",
-     "url": "https://www.kitchenshop.bg/stklena-kupa-s-kapak-ot-termoustojchivo-stklo-prep-store-2-l-pyrex"
-    }
-   ],
+   "matches": [],
    "product": "Glass Bowls with Lids"
   },
   "https://geni.us/sgpncb": {
    "brand": "Seventh Generation",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder (sodium percarbonate) instead of liquid peroxide bleach.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "zelen.bg",
-     "size": "450 g",
-     "title": "Еко Кислородна Белина, 450g, Sodasan",
-     "url": "https://zelen.bg/products/eko-kislorodna-belina-450g-sodasan"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Sodasan): oxygen bleach powder (sodium percarbonate) instead of liquid peroxide bleach.",
-     "kind": "alternative",
-     "price": "€4.65",
-     "shop": "prirodnik.com",
-     "size": "500 г",
-     "title": "Еко кислородна белина, 500 гр.",
-     "url": "https://prirodnik.com/products/%D0%B5%D0%BA%D0%BE-%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0-%D0%B1%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0-500%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Non Chlorine Bleach"
   },
   "https://geni.us/sgrpt": {
@@ -3970,18 +2290,7 @@
   },
   "https://geni.us/shbrskn": {
    "brand": "Sundhed",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Coarse kala namak black salt for a grinder, sold in a bag without the grinder; 250 g instead of 390 g.",
-     "kind": "alternative",
-     "price": "€2.14",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Черна Хималайска Сол, Едра, 250g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/cherna-himalayska-sol-edra-250g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Himalayan Black Rock Salt"
   },
   "https://geni.us/smafc": {
@@ -4021,44 +2330,12 @@
   },
   "https://geni.us/sphs2": {
    "brand": "Sherpa Pink",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Fine (not extra fine) pink Himalayan salt, 500 g instead of 2 lb.",
-     "kind": "alternative",
-     "price": "€1.32",
-     "shop": "zelen.bg",
-     "size": "500 g",
-     "title": "Хималайска сол фина, 500g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/himalayska-sol-fina-500g-dragon-superfoods"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Fine (not extra fine) pink Himalayan salt, 250 g instead of 2 lb.",
-     "kind": "alternative",
-     "price": "€0.66",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Хималайска сол фина, 250g, Гурме Класа",
-     "url": "https://zelen.bg/products/himalayska-sol-fina-250g-gurme-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Himalayan Sea Salt"
   },
   "https://geni.us/ss2s": {
    "brand": "Walfos",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "A single OXO silicone spatula, not a set of 2; one-piece steel-core build and 600°F rating not stated (title and price from the brand listing).",
-     "kind": "alternative",
-     "price": "€10.00",
-     "shop": "kitchenshop.bg",
-     "size": "29 см",
-     "title": "Силиконова шпатула, 29 см, \"Good Grips\" - OXO",
-     "url": "https://www.kitchenshop.bg/shpatula-za-gotvene-ot-silikon-29-sm-oxo"
-    }
-   ],
+   "matches": [],
    "product": "Silicone Spatula Set of 2"
   },
   "https://geni.us/ss3s": {
@@ -4073,18 +2350,7 @@
   },
   "https://geni.us/ssejs": {
    "brand": "Eurolux",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Ariete metal-body citrus press with a stainless steel cone, 85 W instead of 300 W; the shop does not say whether it has a lever.",
-     "kind": "alternative",
-     "price": "€62.30",
-     "shop": "technopolis.bg",
-     "size": "",
-     "title": "Сокоизстисквачка и Цитруспреса ARIETE 413 85 W, СИН",
-     "url": "https://www.technopolis.bg/bg/Sokoizstiskvachki/Sokoizstiskvachka-i-Tzitruspresa-ARIETE-413/p/823357"
-    }
-   ],
+   "matches": [],
    "product": "Electric Citrus Juicer Squeezer"
   },
   "https://geni.us/ssis": {
@@ -4114,18 +2380,7 @@
   },
   "https://geni.us/stlcb": {
    "brand": "Spread the Love",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bett'r), organic cashew butter, cashews only (pre-roasted), no added oil, salt or sugar; 250 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€6.90",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Тахан от Кашу, 250g, Bett'r",
-     "url": "https://zelen.bg/products/bio-tahan-ot-kashu-250g-bett-r"
-    }
-   ],
+   "matches": [],
    "product": "Cashew Butter"
   },
   "https://geni.us/tbrus": {
@@ -4135,54 +2390,12 @@
   },
   "https://geni.us/tifbas": {
    "brand": "That's it",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bob Snail), apples and strawberries only, no added sugar, but a dried fruit roll instead of a pressed bar; not organic-labelled.",
-     "kind": "alternative",
-     "price": "€1.55",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Плодово руло - Ябълка и Ягода, 30g, Bob Snail",
-     "url": "https://zelen.bg/products/plodovo-rulo-yabalka-i-yagoda-30g-bob-snail"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bob Snail), apples and strawberries only, no added sugar, but a thin fruit strip instead of a pressed bar.",
-     "kind": "alternative",
-     "price": "€0.95",
-     "shop": "zelen.bg",
-     "size": "14 g",
-     "title": "Плодов страйп - Ябълка и Ягода, 14g, Bob Snail",
-     "url": "https://zelen.bg/products/plodov-strayp-yabalka-i-yagoda-14g-bob-snail"
-    }
-   ],
+   "matches": [],
    "product": "Apple Plus Strawberry Bars"
   },
   "https://geni.us/tifbv": {
    "brand": "That's it",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "100% fruit (apple and strawberry) with no added sugar, but a thin fruit strip and one flavour instead of a 5-flavour bar pack.",
-     "kind": "alternative",
-     "price": "€0.95",
-     "shop": "zelen.bg",
-     "size": "14 g",
-     "title": "Плодов страйп - Ябълка и Ягода, 14g, Bob Snail",
-     "url": "https://zelen.bg/products/plodov-strayp-yabalka-i-yagoda-14g-bob-snail"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "100% fruit (apple and raspberry) with no added sugar, but a thin fruit strip and one flavour instead of a 5-flavour bar pack.",
-     "kind": "alternative",
-     "price": "€0.95",
-     "shop": "zelen.bg",
-     "size": "14 g",
-     "title": "Плодов страйп - Ябълка и Малина, 14g, Bob Snail",
-     "url": "https://zelen.bg/products/plodov-strayp-yabalka-i-malina-14g-bob-snail"
-    }
-   ],
+   "matches": [],
    "product": "Mini Fruit Bars"
   },
   "https://geni.us/tkcfc": {
@@ -4222,18 +2435,7 @@
   },
   "https://geni.us/tmtoc": {
    "brand": "Traditional Medicinals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Dennree organic chamomile, 20 tea bags instead of MM's 16.",
-     "kind": "alternative",
-     "price": "€3.06",
-     "shop": "zelen.bg",
-     "size": "20 пакетчета, 30 g",
-     "title": "Био Чай Лайка, 30g, Dennree",
-     "url": "https://zelen.bg/products/bio-chay-layka-30g-dennree"
-    }
-   ],
+   "matches": [],
    "product": "Chamomile Tea"
   },
   "https://geni.us/tmtog": {
@@ -4253,18 +2455,7 @@
   },
   "https://geni.us/tmtop": {
    "brand": "Traditional Medicinals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Dennree organic mint-leaf tea, a 30 g box instead of MM's 96 bags.",
-     "kind": "alternative",
-     "price": "€3.06",
-     "shop": "zelen.bg",
-     "size": "30 g",
-     "title": "Био Чай Мента, 30g, Dennree",
-     "url": "https://zelen.bg/products/bio-chay-menta-30g-dennree"
-    }
-   ],
+   "matches": [],
    "product": "Peppermint Tea"
   },
   "https://geni.us/tmtos": {
@@ -4299,34 +2490,12 @@
   },
   "https://geni.us/ts10o": {
    "brand": "Unpretentious Baker",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), tapioca starch, organic, 200 g instead of 10 oz.",
-     "kind": "alternative",
-     "price": "€1.78",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био нишесте от тапиока, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-nisheste-ot-tapioka-200g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Tapioca Starch"
   },
   "https://geni.us/tsfb": {
    "brand": "Kate Naturals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Dragon Superfoods), organic tapioca starch, 200 g.",
-     "kind": "alternative",
-     "price": "€1.78",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био нишесте от тапиока, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-nisheste-ot-tapioka-200g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Tapioca Starch Flour"
   },
   "https://geni.us/tskvtt": {
@@ -4334,6 +2503,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Colour differs and the shop's stock is unclear.",
      "price": "€45.50",
      "shop": "gorgona.bg",
      "size": "470 ml",
@@ -4345,60 +2515,17 @@
   },
   "https://geni.us/tsoabp": {
    "brand": "Terrasoul Superfoods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Dragon Superfoods organic amla powder, single ingredient, in 90 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€4.60",
-     "shop": "zelen.bg",
-     "size": "90 g",
-     "title": "Био Аюрведа Амалаки на прах, 90g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-ayurveda-amalaki-na-prah-dragon-superfoods-90-g"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Same Dragon Superfoods organic amla powder at prirodnik.com, 90 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€4.60",
-     "shop": "prirodnik.com",
-     "size": "90 гр.",
-     "title": "Био амалаки на прах, 90 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B0%D0%BC%D0%B0%D0%BB%D0%B0%D0%BA%D0%B8-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-90%D0%B3%D1%80"
-    }
-   ],
+   "matches": [],
    "product": "Amla Powder"
   },
   "https://geni.us/tsocf": {
    "brand": "Terrasoul Superfoods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), 200 g instead of 16 oz; organic desiccated coconut, cut size not stated.",
-     "kind": "alternative",
-     "price": "€2.39",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Кокосови Стърготини, 200g, Био Класа",
-     "url": "https://zelen.bg/products/bio-kokosovi-stargotini-200g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Coconut - Shredded"
   },
   "https://geni.us/tsohss": {
    "brand": "Terrasoul Superfoods",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic hulled sunflower seeds, 250 g instead of 2 lb.",
-     "kind": "alternative",
-     "price": "€1.53",
-     "shop": "prirodnik.com",
-     "size": "250 г",
-     "title": "Био слънчогледово семе, белено, 250 гр.",
-     "url": "https://prirodnik.com/products/%D1%81%D0%BB%D1%8A%D0%BD%D1%87%D0%BE%D0%B3%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE-%D1%81%D0%B5%D0%BC%D0%B5-%D0%B1%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE-250g"
-    }
-   ],
+   "matches": [],
    "product": "Sunflower Seeds"
   },
   "https://geni.us/ttgs": {
@@ -4413,34 +2540,12 @@
   },
   "https://geni.us/ubsps": {
    "brand": "Unpretentious Baker",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Smart Organic), sodium bicarbonate, 300 g instead of 1.5 lb.",
-     "kind": "alternative",
-     "price": "€1.32",
-     "shop": "zelen.bg",
-     "size": "300 g",
-     "title": "Сода Бикарбонат, Smart Organic, 300 g",
-     "url": "https://zelen.bg/products/soda-bikarbonat-smart-organic-300-g"
-    }
-   ],
+   "matches": [],
    "product": "Baking Soda"
   },
   "https://geni.us/unsab": {
    "brand": "Spread the Love",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic roasted whole-almond butter with nothing added, 250 g instead of 16 oz.",
-     "kind": "alternative",
-     "price": "€8.18",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Бадемов Тахан, 250g, Bett'r",
-     "url": "https://zelen.bg/products/bio-bademov-tahan-250g-bett-r"
-    }
-   ],
+   "matches": [],
    "product": "Almond Butter Spread"
   },
   "https://geni.us/upbpr": {
@@ -4497,28 +2602,7 @@
   },
   "https://geni.us/vbbrk": {
    "brand": "Vimergy",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Sold singly, not as a kit (the kit pairs it with Lemon Balm); EU 10:1 extract rather than the US 'Brain Body Relax' 250 mg formula.",
-     "kind": "variant",
-     "price": "€40.38",
-     "shop": "prirodnik.com",
-     "size": "115 мл",
-     "title": "Органична ашваганда, безалкохолен екстракт 10:1, 115 мл. на Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D0%B0%D1%88%D0%B2%D0%B0%D0%B3%D0%B0%D0%BD%D0%B4%D0%B0-%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-115-%D0%BC%D0%BB"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Sold singly, not as a kit (the kit pairs it with Ashwagandha).",
-     "kind": "variant",
-     "price": "€46.01",
-     "shop": "prirodnik.com",
-     "size": "115 мл",
-     "title": "Органична маточина,  безалкохолен екстракт 10:1, 115 мл, Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BC%D0%B0%D1%82%D0%BE%D1%87%D0%B8%D0%BD%D0%B0-10-1-115%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Brain Body Rescue Kit"
   },
   "https://geni.us/vbe120": {
@@ -4531,6 +2615,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs; check it is the barley grass juice capsules.",
      "price": "€47.49",
      "shop": "prirodnik.com",
      "size": "240 capsules",
@@ -4556,18 +2641,7 @@
   },
   "https://geni.us/vbppg": {
    "brand": "Native Vanilla",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic Madagascar bourbon vanilla powder, 15 g instead of 0.5 oz; MM's pick is not labelled organic.",
-     "kind": "alternative",
-     "price": "€18.61",
-     "shop": "prirodnik.com",
-     "size": "15 г",
-     "title": "Био бурбонска ванилия на прах, 15 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%B2%D0%B0%D0%BD%D0%B8%D0%BB%D0%B8%D1%8F-%D0%B1%D1%83%D1%80%D0%B1%D0%BE%D0%BD%D1%81%D0%BA%D0%B0-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-15-%D0%B3"
-    }
-   ],
+   "matches": [],
    "product": "Vanilla Powder"
   },
   "https://geni.us/vccs": {
@@ -4624,18 +2698,7 @@
   },
   "https://geni.us/vdmts": {
    "brand": "Vitamix",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Blendtec Classic 575 high-performance home blender (1575 W, presets, 2 L FourSide jar) instead of Vitamix's two-speed commercial drink machine; no tamper.",
-     "kind": "alternative",
-     "price": "€646.00",
-     "shop": "kitchenshop.bg",
-     "size": "FourSide 2 л",
-     "title": "Блендер \"Classic 575\", 1575 W, черен - Blendtec",
-     "url": "https://www.kitchenshop.bg/blender-classic-575-1575-w-cheren-blendtec"
-    }
-   ],
+   "matches": [],
    "product": "Vitamix"
   },
   "https://geni.us/vdnik": {
@@ -4692,28 +2755,7 @@
   },
   "https://geni.us/vglp1": {
    "brand": "Vimergy",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Sold singly, not as a kit (the kit pairs it with Licorice).",
-     "kind": "variant",
-     "price": "€46.01",
-     "shop": "prirodnik.com",
-     "size": "115 мл",
-     "title": "Органична маточина,  безалкохолен екстракт 10:1, 115 мл, Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BC%D0%B0%D1%82%D0%BE%D1%87%D0%B8%D0%BD%D0%B0-10-1-115%D0%BC%D0%BB"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Sold singly, not as a kit (the kit pairs it with Lemon Balm).",
-     "kind": "variant",
-     "price": "€46.01",
-     "shop": "prirodnik.com",
-     "size": "115 мл",
-     "title": "Органично женско биле, безалкохолен екстракт 10:1, 115 мл, Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-%D0%BE%D1%82-%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%BE-%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%BE-%D0%B1%D0%B8%D0%BB%D0%B5-10-1-115%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Digestive Kit"
   },
   "https://geni.us/vkb12": {
@@ -4721,6 +2763,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs from the US label; check it is the same B12 blend.",
      "price": "€72.53",
      "shop": "prirodnik.com",
      "size": "55 мл",
@@ -4787,6 +2830,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs from the US label; check it is the same B12 blend.",
      "price": "€39.35",
      "shop": "prirodnik.com",
      "size": "30 ml",
@@ -4801,6 +2845,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs; check it is Micro-C.",
      "price": "€46.15",
      "shop": "prirodnik.com",
      "size": "125 g",
@@ -4815,6 +2860,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs; check it is Micro-C.",
      "price": "€67.55",
      "shop": "prirodnik.com",
      "size": "180 capsules",
@@ -4829,6 +2875,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs; check it is Micro-C.",
      "price": "€67.55",
      "shop": "prirodnik.com",
      "size": "180 capsules",
@@ -4882,44 +2929,12 @@
   },
   "https://geni.us/vmtlf": {
    "brand": "Vimergy",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "20:1 extract instead of MM's 30:1.",
-     "kind": "variant",
-     "price": "€39.57",
-     "shop": "prirodnik.com",
-     "size": "115 мл",
-     "title": "Органичен бял трън, безалкохолен екстракт 20:1, 115 мл, Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD-%D0%B1%D1%8F%D0%BB-%D1%82%D1%80%D1%8A%D0%BD-%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-20-1-115-%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Milk Thistle - Liquid"
   },
   "https://geni.us/vndez": {
    "brand": "Vimergy",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "One of the two packs in MM's combo, sold singly; buy it with the Fruitylicious Turmeric pack to make the combo.",
-     "kind": "variant",
-     "price": "€48.75",
-     "shop": "prirodnik.com",
-     "size": null,
-     "title": "Желирани бонбони Berrylicious Immunity на Vimergy®",
-     "url": "https://prirodnik.com/products/vimergy-nutridense-berrylicious-immunity"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "The other pack in MM's combo, sold singly; buy it with the Berrylicious Immunity pack to make the combo.",
-     "kind": "variant",
-     "price": "€48.75",
-     "shop": "prirodnik.com",
-     "size": null,
-     "title": "Желирани бонбони Fruitylicious Turmeric на Vimergy®",
-     "url": "https://prirodnik.com/products/vimergy-nutridense-fruitylicious-turmeric"
-    }
-   ],
+   "matches": [],
    "product": "NutriDense Drop - Combo"
   },
   "https://geni.us/vnfk": {
@@ -4943,28 +2958,7 @@
   },
   "https://geni.us/vnocf": {
    "brand": "Viva Naturals",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic coconut flour, 1 kg instead of 4 lb.",
-     "kind": "alternative",
-     "price": "€6.33",
-     "shop": "zelen.bg",
-     "size": "1 kg",
-     "title": "Био Кокосово Брашно, 1kg, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-kokosovo-brashno-1kg-dragon-superfoods"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic coconut flour, 200 g instead of 4 lb.",
-     "kind": "alternative",
-     "price": "€1.58",
-     "shop": "zelen.bg",
-     "size": "200 g",
-     "title": "Био Кокосово Брашно, 200g, Dragon Superfoods",
-     "url": "https://zelen.bg/products/bio-kokosovo-brashno-200g-dragon-superfoods"
-    }
-   ],
+   "matches": [],
    "product": "Coconut Flour"
   },
   "https://geni.us/voadl": {
@@ -4983,18 +2977,7 @@
   },
   "https://geni.us/voale": {
    "brand": "Vimergy",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "The EU 10:1 alcohol-free extract, not the US 'Brain Body Relax' Clinical Strength 250 mg formula MM links.",
-     "kind": "variant",
-     "price": "€40.38",
-     "shop": "prirodnik.com",
-     "size": "115 мл",
-     "title": "Органична ашваганда, безалкохолен екстракт 10:1, 115 мл. на Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%B0-%D0%B0%D1%88%D0%B2%D0%B0%D0%B3%D0%B0%D0%BD%D0%B4%D0%B0-%D0%B1%D0%B5%D0%B7%D0%B0%D0%BB%D0%BA%D0%BE%D1%85%D0%BE%D0%BB%D0%B5%D0%BD-%D0%B5%D0%BA%D1%81%D1%82%D1%80%D0%B0%D0%BA%D1%82-115-%D0%BC%D0%BB"
-    }
-   ],
+   "matches": [],
    "product": "Ashwagandha Tincture"
   },
   "https://geni.us/voccl": {
@@ -5070,18 +3053,7 @@
   },
   "https://geni.us/vps750": {
    "brand": "Vitamix",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Blendtec Classic 575 high-performance blender (1575 W, 4 presets, 5 speeds) with a 2 L BPA-free FourSide jar instead of the Vitamix 750; no tamper.",
-     "kind": "alternative",
-     "price": "€646.00",
-     "shop": "kitchenshop.bg",
-     "size": "FourSide 2 л",
-     "title": "Блендер \"Classic 575\", 1575 W, черен - Blendtec",
-     "url": "https://www.kitchenshop.bg/blender-classic-575-1575-w-cheren-blendtec"
-    }
-   ],
+   "matches": [],
    "product": "Vitamix - Black"
   },
   "https://geni.us/vpsir": {
@@ -5169,6 +3141,7 @@
    "matches": [
     {
      "checked": "2026-12-18",
+     "doubt": "Vimergy's EU naming differs; check it is the elderberry syrup.",
      "price": "€55.10",
      "shop": "prirodnik.com",
      "size": "120 ml",
@@ -5223,28 +3196,7 @@
   },
   "https://geni.us/vwbsp": {
    "brand": "Vimergy",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Only the wild blueberry powder of the kit, sold on its own; buy the spirulina separately.",
-     "kind": "variant",
-     "price": "€49.47",
-     "shop": "prirodnik.com",
-     "size": "120 гр",
-     "title": "Диви боровинки на прах, 120 гр, Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%B4%D0%B8%D0%B2%D0%B8-%D0%B1%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D0%BD%D0%BA%D0%B8-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-120-%D0%B3%D1%80-vimergy%C2%AE"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Only the spirulina powder of the kit, sold on its own; buy the wild blueberry powder separately.",
-     "kind": "variant",
-     "price": "€32.72",
-     "shop": "prirodnik.com",
-     "size": "135 гр",
-     "title": "Отгледана в САЩ спирулина, 135 гр, Vimergy®",
-     "url": "https://prirodnik.com/products/%D0%BE%D1%82%D0%B3%D0%BB%D0%B5%D0%B4%D0%B0%D0%BD%D0%B0-%D0%B2-%D1%81%D0%B0%D1%89-%D1%81%D0%BF%D0%B8%D1%80%D1%83%D0%BB%D0%B8%D0%BD%D0%B0-135-%D0%B3%D1%80-vimergy%C2%AE"
-    }
-   ],
+   "matches": [],
    "product": "Wild Blueberry & Spirulina Kit"
   },
   "https://geni.us/vwcmp": {
@@ -5292,28 +3244,7 @@
   "https://geni.us/wbeafo": {
    "amazon_title": "West Bend AFWB12BK13 Electric Air Fryer Oven, 12.6 Qt, 1700 W",
    "brand": "West Bend",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Instant): oven-style air fryer with glass window, two tray levels and a rotisserie spit, 13 L instead of 12.6 qt (about 12 L).",
-     "kind": "alternative",
-     "price": "€158.50",
-     "shop": "technopolis.bg",
-     "size": "13 L",
-     "title": "Уред за здравословно готвене INSTANT VORTEX OVEN 13L , ФУРНА 13.00 L",
-     "url": "https://www.technopolis.bg/bg/Uredi-za-zdravoslovno-gotvene/Ured-za-zdravoslovno--gotvene-INSTANT-VORTEX-OVEN-13L---FURNA/p/803177"
-    },
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Ariete): oven-style air fryer with a glass door and a rotating drum basket but no rotisserie spit; 16 L, 1400 W instead of 12.6 qt, 1700 W.",
-     "kind": "alternative",
-     "price": "€140.00",
-     "shop": "technopolis.bg",
-     "size": "16 L",
-     "title": "Уред за здравословно готвене ARIETE VINTAGE BEIGE 16.00 L, ТАЙМЕР",
-     "url": "https://www.technopolis.bg/bg/Uredi-za-zdravoslovno-gotvene/Ured-za-zdravoslovno--gotvene-ARIETE-VINTAGE-BEIGE/p/802864"
-    }
-   ],
+   "matches": [],
    "product": "Air Fryer"
   },
   "https://geni.us/wc8ik": {
@@ -5352,18 +3283,7 @@
   },
   "https://geni.us/wgbrs": {
    "brand": "Jovial",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Same brown-rice-only recipe, but ramen noodle nests instead of spaghetti.",
-     "kind": "alternative",
-     "price": "€6.13",
-     "shop": "zelen.bg",
-     "size": "280 g",
-     "title": "Био Нудли Рамен от Кафяв Ориз без Глутен, 280g, Terrasana",
-     "url": "https://zelen.bg/products/bio-nudli-ramen-ot-kafyav-oriz-bez-gluten-280g-terrasana"
-    }
-   ],
+   "matches": [],
    "product": "Brown Rice Spaghetti"
   },
   "https://geni.us/wjfgdg": {
@@ -5413,18 +3333,7 @@
   },
   "https://geni.us/wqf4lb": {
    "brand": "Food to Live",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Bio Klasa), organic pressed quinoa flakes, 250 g instead of 4 lb; quinoa colour not stated.",
-     "kind": "alternative",
-     "price": "€3.73",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Ядки от Киноа, пресовани, 250g, Био Класа",
-     "url": "https://zelen.bg/products/bio-yadki-ot-kinoa-presovani-250g-bio-klasa"
-    }
-   ],
+   "matches": [],
    "product": "Quinoa Flakes"
   },
   "https://geni.us/wrpw": {
@@ -5444,18 +3353,7 @@
   },
   "https://geni.us/wstp": {
    "brand": "Pepperwood Organics",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic unhulled (whole) sesame tahini with nothing added, in a 250 g jar instead of 11.6 oz; roasted seeds, stone grinding not stated.",
-     "kind": "alternative",
-     "price": "€3.57",
-     "shop": "zelen.bg",
-     "size": "250 g",
-     "title": "Био Сусамов Тахан Пълнозърнест, 250g, Bett'r",
-     "url": "https://zelen.bg/products/bio-susamov-tahan-palnozarnest-250g-bett-r"
-    }
-   ],
+   "matches": [],
    "product": "Sesame Tahini Paste"
   },
   "https://geni.us/wwdwb": {
@@ -5465,35 +3363,13 @@
   },
   "https://geni.us/wwdwbs": {
    "brand": "Wyman's",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Bulgarian organic dried blueberries, 80 g; the shop text does not say wild or no added sugar.",
-     "kind": "alternative",
-     "price": "€4.60",
-     "shop": "zelen.bg",
-     "size": "80g",
-     "title": "Био Сушени боровинки, 80g, Белмекен",
-     "url": "https://zelen.bg/products/bio-susheni-borovinki-80g-belmeken"
-    }
-   ],
+   "matches": [],
    "product": "Wild Blueberries - Dried Whole"
   },
   "https://geni.us/xlehp": {
    "amazon_title": "Sunbeam XL Heating Pad for Back Neck and Shoulder Pain Relief Auto Shut Off 6 Heat Settings Extra Large 12 x 24 Green Ideal for Muscle Aches and Arthritis Pain",
    "brand": "Sunbeam",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Another brand (Beurer): 60 x 40 cm pad (larger than 30 x 61 cm), 6 heat settings and 90-minute auto shut-off like MM's pick, but no moist-heat option.",
-     "kind": "alternative",
-     "price": "€75.99",
-     "shop": "drugstore.bg",
-     "size": "60 x 40 cm",
-     "title": "ТЕРМОПОДЛОЖКА модел HK 125 р-р 60/40 см. / BEURER HEAT PAD model HK 125",
-     "url": "https://drugstore.bg/%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D0%BF%D0%BE%D0%B4%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB-hk-125-%D1%80-%D1%80-60-40-%D1%81%D0%BC-beurer-heat-pad-model-hk-125-10570"
-    }
-   ],
+   "matches": [],
    "product": "Heating Pad - XL"
   },
   "https://geni.us/ycdsp": {
@@ -5533,18 +3409,7 @@
   },
   "https://geni.us/zjfvp": {
    "brand": "Zyliss",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "OXO julienne peeler with a stainless blade instead of Zyliss's Y-shaped one; eye cutter and safety cover not mentioned (title and price from the brand listing).",
-     "kind": "alternative",
-     "price": "€9.00",
-     "shop": "kitchenshop.bg",
-     "size": "1 бр.",
-     "title": "Юлиен пилинг, неръждаема стомана, портокал - OXO",
-     "url": "https://www.kitchenshop.bg/yulien-piling-nerzhdaema-stomana-portokal-oxo"
-    }
-   ],
+   "matches": [],
    "product": "Veggie Spaghetti"
   },
   "https://geni.us/zole": {
@@ -5560,18 +3425,7 @@
   "https://geni.us/zskp": {
    "amazon_title": "Natural Zing Kelp Powder (organic, raw, Canadian kelp, 16 oz)",
    "brand": "Natural Zing",
-   "matches": [
-    {
-     "checked": "2026-12-19",
-     "differs": "Organic Ascophyllum nodosum (knotted kelp) powder; MM's link names no brand or species, so the exact seaweed may differ.",
-     "kind": "alternative",
-     "price": "€3.57",
-     "shop": "prirodnik.com",
-     "size": "100 г",
-     "title": "Био келп на прах, 100 гр.",
-     "url": "https://prirodnik.com/products/%D0%B1%D0%B8%D0%BE-%D0%BA%D0%B5%D0%BB%D0%BF-%D0%BD%D0%B0-%D0%BF%D1%80%D0%B0%D1%85-dragon-superfoods-100-g"
-    }
-   ],
+   "matches": [],
    "product": "Kelp Powder"
   },
   "https://shop.wymans.com": {
