@@ -9,6 +9,18 @@ import os
 from . import fix, mmsite, normalize, ours, parse
 
 LINKS_CSV = "links/links.csv"
+# Bulgarian shops selling the exact product behind a medicalmedium.com shop link (links/shops_bg.py).
+SHOPS_BG = "links/shops-bg.json"
+# What kind of product each medicalmedium.com shop link stands for, in plain words (links/product-types.json).
+PRODUCT_TYPES = "links/product-types.json"
+
+
+def load_shops_bg(path: str = SHOPS_BG) -> dict:
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
 
 
 def _dump(obj) -> str:
@@ -109,6 +121,22 @@ def site_records(site_store: str | None) -> tuple[list[dict], dict, dict]:
     if not site_store or not os.path.exists(os.path.join(site_store, "state.json")):
         return [], {}, {"url": mmsite.ORIGIN, "pages": 0, "sha256": None}
     docs, stats = mmsite.documents(site_store)
+    bg = load_shops_bg().get("products", {})
+    types = load_shops_bg(PRODUCT_TYPES)
+    for d in docs:
+        if d["kind"] == "product":
+            known = bg.get(d["shop"]) or {}
+            d["bg"] = known.get("matches") or []
+            d["brand"] = d.get("brand") or known.get("brand")
+            if not d.get("shop_title") and known.get("amazon_title"):  # the Amazon page is gone; identified by its ASIN
+                d["shop_title"], d["shop_via"] = known["amazon_title"], "gone"
+            t = types.get(d["shop"]) or {}
+            d["look_for"], d["bg_terms"] = t.get("look_for"), t.get("bg") or []
+            d["said"] = t.get("said") or []  # references into the talks; build_site fills in his words
+            d["blocks"] += [("p", d["look_for"])] if d["look_for"] else []
+            d["blocks"] += [("p", f"{m['shop']}: {m['title']}") for m in d["bg"] if not m.get("doubt")]
+    stats["products_in_bg"] = sum(any(not m.get("doubt") for m in d.get("bg") or []) for d in docs)
+    stats["products_described"] = sum(bool(d.get("look_for")) for d in docs)
     recs = [mmsite.as_record(d) for d in docs]
     return recs, stats, {"url": mmsite.ORIGIN, "pages": len(recs), "sha256": mmsite.digest(docs)}
 
