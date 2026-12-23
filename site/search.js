@@ -7,6 +7,7 @@ const KW_PAGES = 8; // Pagefind talks per batch; each costs one fragment fetch (
 const CANDIDATES = 500; // Hamming survivors re-ranked with int8 vectors
 const SEM_KEEP = 150; // re-ranked passages entering the fusion
 const RRF_K = 60;
+const TITLE_WEIGHT = 1 / RRF_K; // a title that says exactly the query counts like one more first place
 const PAGE_TALKS = 10;
 const PASSAGES_PER_TALK = 3;
 const SNIPPET_WORDS = 40;
@@ -132,7 +133,7 @@ function vectorSearch(ix, qv) {
   for (let d = 0; d < dims; d++) if (qv[d] > 0) qb[d >> 3] |= 128 >> (d & 7);
   const q32 = new Uint32Array(qb.buffer);
   const f = filters();
-  const allowed = ix.m.talks.map((t) => (!f.platform || t[3] === f.platform) && (!f.series || t[4] === f.series) && (!f.year || t[5] === f.year));
+  const allowed = ix.m.talks.map((t) => (!f.platform || t[3] === f.platform) && (!f.series || t[4] === f.series || t[9] === f.series) && (!f.year || t[5] === f.year));
   const dist = new Uint16Array(n);
   const hist = new Uint32Array(dims + 2);
   for (let i = 0; i < n; i++) {
@@ -163,15 +164,29 @@ function vectorSearch(ix, qv) {
   });
 }
 
+// How much the title is about the query, 0..1: shared words over the words of both.
+function titleMatch(query, title) {
+  const want = new Set(terms(query).map(stem)), has = new Set(terms(title).map(stem));
+  const both = Array.from(want).filter((w) => has.has(w)).length;
+  return both && (both * both) / (want.size * has.size);
+}
+
 // Reciprocal-rank fusion at talk+time level: a keyword section inside a semantic passage boosts that passage.
-function fuse(sem, kw) {
+// A page's keyword hit covers the whole page, so it boosts the page's best passage. Title matches add on top.
+function fuse(sem, kw, query, tm) {
   const items = sem.map((s, r) => ({ ...s, rrf: 1 / (RRF_K + r + 1) }));
   kw.forEach((k, r) => {
     const add = 1 / (RRF_K + r + 1);
-    const hit = k.start != null && items.find((s) => s.talk === k.talk && !s.kw && s.start != null && k.start < s.end && k.end > s.start);
-    if (hit) Object.assign(hit, { rrf: hit.rrf + add, kw: true, excerpt: k.excerpt, excerptAt: k.start, info: k.info });
+    const hit = items.find((s) => s.talk === k.talk && !s.kw && s.start != null && (k.doc || (k.start < s.end && k.end > s.start)));
+    if (hit && k.doc) Object.assign(hit, { rrf: hit.rrf + add, kw: true });
+    else if (hit) Object.assign(hit, { rrf: hit.rrf + add, kw: true, excerpt: k.excerpt, excerptAt: k.start, info: k.info });
     else items.push({ ...k, kw: true, rrf: add });
   });
+  const boost = new Map();
+  for (const it of items) {
+    if (!boost.has(it.talk)) boost.set(it.talk, TITLE_WEIGHT * titleMatch(query, tm.get(it.talk)?.[1] ?? it.info?.title ?? ""));
+    it.rrf += boost.get(it.talk);
+  }
   return items.sort((a, b) => b.rrf - a.rrf);
 }
 
@@ -270,7 +285,7 @@ function el(tag, attrs, ...kids) {
 function renderTalk(g, query, talkMeta) {
   const t = talkMeta && talkMeta.get(g.talk);
   const title = t ? t[1] : g.info?.title || g.talk;
-  const sub = t ? [t[2] || (g.doc ? "" : "Undated"), t[4]].filter(Boolean) : [g.info?.date || (g.doc ? "" : "Undated"), g.info?.series].filter(Boolean);
+  const sub = t ? [t[2] || (g.doc ? "" : "Undated"), t[4], t[9]].filter(Boolean) : [g.info?.date || (g.doc ? "" : "Undated"), g.info?.series].filter(Boolean);
   const li = el("li", { className: "hit" },
     el("a", { className: "hit-title", href: pageUrl(g.talk, g.doc) }, title),
     el("small", {}, sub.join(" · ")));
@@ -389,7 +404,7 @@ async function search() {
   const sem = vectorSearch(ix, out.data);
   const kw = await kwItems;
   if (!live()) return;
-  const groups = groupByTalk(fuse(sem, kw));
+  const groups = groupByTalk(fuse(sem, kw, query, tm));
   let n = PAGE_TALKS;
   const draw = () => paint(groups.slice(0, n), tm, query, `${groups.length} talks and pages match`);
   draw();

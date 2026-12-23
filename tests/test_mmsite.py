@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import unittest.mock
 
-from pipeline import mmsite
+from pipeline import build_site, mmsite
 
 NAV = '<nav><a href="/">Home</a><a href="/books">Books</a></nav>'
 DISCLAIMER = '<div class="blogdisx"><p>The information provided on this Site is general.</p></div>'
@@ -301,7 +301,7 @@ class Shops(unittest.TestCase):
 class Records(unittest.TestCase):
     def test_store_to_records(self):
         with tempfile.TemporaryDirectory() as store:
-            pages = {"blog/smashed-potatoes": RECIPE, "preferred/kitchen": PRODUCTS,
+            pages = {"blog/smashed-potatoes": RECIPE, "mm101/potatoes": RECIPE, "preferred/kitchen": PRODUCTS,
                      "medical-medium-categories/desserts-cakes": CATEGORY.replace("carrot-cake", "smashed-potatoes")}
             state = {"pages": {}}
             for path, html in pages.items():
@@ -315,8 +315,12 @@ class Records(unittest.TestCase):
             docs, stats = mmsite.documents(store)
             fryer = next(d for d in docs if d.get("shop") == "https://geni.us/a")
             self.assertEqual((fryer["brand"], fryer["blocks"][-1][1]), ("Ninja", "Ninja: Ninja Air Fryer AF101"))
-            self.assertEqual((stats["recipe"], stats["product"], stats["recipes_tagged"]), (1, 2, 1))
-            recipe = next(d for d in docs if d["kind"] == "recipe")
+            self.assertEqual((stats["recipe"], stats["product"], stats["recipes_tagged"]), (2, 2, 1))
+            recipe, mm101 = (next(d for d in docs if d["path"].endswith(p)) for p in ("blog/smashed-potatoes", "mm101/potatoes"))
+            self.assertEqual((recipe["section"], mm101["series"], mm101["section"]), (None, "Recipes", "MM101"))
+            page = build_site.doc_page(mmsite.as_record(mm101), "/", "")
+            for label in ("Recipes", "MM101"):
+                self.assertIn(f'<span data-pagefind-filter="series">{label}</span>', page)
             self.assertEqual((recipe["series"], recipe["categories"]), ("Recipes", ["Desserts › Cakes and Cupcakes"]))
             r = mmsite.as_record(recipe)
             self.assertEqual(r["cues"][0]["t"], 0)

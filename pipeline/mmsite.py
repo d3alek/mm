@@ -691,6 +691,7 @@ def article(path: str, html: str, series: str) -> dict | None:
         "title": title,
         "date": date,
         "series": series,
+        "section": None,
         "image": image,
         "blocks": kept,
         "ingredients": ings,
@@ -819,6 +820,8 @@ def documents(store: str) -> tuple[list[dict], dict]:
             d["ingredients"] = d["ingredients"] or first_list(d["blocks"])
     for d in docs:
         if d["kind"] == "recipe":
+            # The site section stays as a second label; almost every recipe is a blog post, so Blog would say nothing.
+            d["section"] = d["series"] if d["series"] != SECTIONS["blog"] else None
             d["series"] = RECIPES
     # Two tiles with the same name, category and picture are one product.
     by_id = {}
