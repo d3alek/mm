@@ -23,6 +23,11 @@ def platform_name(r: dict) -> str:
     return r["path"].split("/", 1)[0]
 
 
+def series_labels(r: dict) -> list[str]:
+    """A recipe outside the blog has two: Recipes and its section (MM101, Liver Rescue, ...)."""
+    return [r["series"]] + ([r["section"]] if r.get("section") else [])
+
+
 def year(r: dict) -> str:
     return r["date"][:4] if r["date"] else "Undated"
 
@@ -119,7 +124,7 @@ def select(id_: str, key: str, param: str, label: str, values, parent: str | Non
 
 def filter_selects(talks: list[dict]) -> str:
     platforms = sorted({platform_name(r) for r in talks})
-    series = sorted({(platform_name(r), r["series"]) for r in talks})
+    series = sorted({(platform_name(r), s) for r in talks for s in series_labels(r)})
     years = sorted({year(r) for r in talks}, reverse=True)
     series_opts = [(s, s if s == p else f"{p} · {s}", p) for p, s in series]
     return "\n".join([
@@ -205,9 +210,9 @@ def copy_photo(r: dict, dist: str):
 
 
 def doc_page(r: dict, base: str, beacon: str) -> str:
-    filters = [("platform", platform_name(r)), ("series", r["series"]), ("year", year(r))]
-    filters += [("category", c) for c in r["categories"]]
-    meta = [r["series"]] + ([r["date"]] if r["date"] else [])
+    filters = [("platform", platform_name(r)), ("year", year(r))]
+    filters += [("series", s) for s in series_labels(r)] + [("category", c) for c in r["categories"]]
+    meta = series_labels(r) + ([r["date"]] if r["date"] else [])
     if r["kind"] == "recipe" and r["categories"]:
         meta.append(", ".join(r["categories"]))
     source = f'<a href="{escape(r["url"])}" target="_blank" rel="noopener">medicalmedium.com</a>'

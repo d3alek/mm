@@ -8,7 +8,7 @@ medicalmedium.com pages (build/pages) are chunked the same way, their text block
 start and end are then block indices, and their table rows end with "w".
 
 Browser files (all row-aligned, N chunks):
-  meta.json   model, query prefix, talk table [id, title, date, platform, series, year, provider, url(, "w")]
+  meta.json   model, query prefix, talk table [id, title, date, platform, series, year, provider, url(, "w", section)]
   chunks.bin  Uint16 talk[N] | Uint16 start_s[N] | Uint16 end_s[N]
   bin.bin     N × 48 B sign bits (dim 8j+k → byte j, bit 7-k), for the Hamming scan
   i8.bin      N × 384 int8, each row scaled to max |127|, for re-ranking
@@ -127,7 +127,7 @@ def cache_key(r: dict) -> str:
 
 def talk_row(r: dict) -> list:
     if r.get("kind"):
-        return [r["id"], r["title"], r["date"] or "", platform_name(r), r["series"], year(r), None, None, "w"]
+        return [r["id"], r["title"], r["date"] or "", platform_name(r), r["series"], year(r), None, None, "w", r.get("section")]
     video = r["video"]
     provider = url = None
     if video and video.get("timestamps", True) and video.get("provider") in AT_TIME:
