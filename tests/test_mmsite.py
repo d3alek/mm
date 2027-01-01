@@ -119,6 +119,7 @@ class Extract(unittest.TestCase):
     def test_category(self):
         self.assertEqual(mmsite.category("medical-medium-categories/desserts-cakes", CATEGORY),
                          ("Cakes and Cupcakes", "Desserts", ["blog/carrot-cake"]))
+        self.assertEqual(mmsite.category("medical-medium-categories/desserts-donuts", CATEGORY)[0], "Donuts")
         top = CATEGORY.replace('href="/medical-medium-categories/desserts">Desserts', 'href="/medical-medium-categories/recipes">Categories')
         self.assertEqual(mmsite.category("medical-medium-categories/kid-friendly-recipes", top)[1], None)
 
@@ -229,7 +230,8 @@ class Fetch(unittest.TestCase):
         self.run_at(0, fake)
         posts = ["blog/carrot-cake", "blog/melon-salad", "blog/zucchini-soup"]
         self.assertEqual(mmsite.category(path, mmsite.read(self.store, path))[2], posts)
-        self.assertEqual(self.run_at(1, fake)["queued"], 0)
+        self.run_at(1, fake)  # reads the recipes the category links to, not the category again
+        self.assertEqual(fake.calls.count(path), 1)
 
         fake.pages[f"{path}?page=3&prop_ModuleId=7"] = (503, b"")  # one page failing keeps the full old list
         self.assertEqual(self.run_at(8, fake)["failed"], 1)
@@ -240,6 +242,16 @@ class Fetch(unittest.TestCase):
         mmsite.save_state(self.store, state)
         del fake.pages[f"{path}?page=3&prop_ModuleId=7"]
         self.assertEqual(self.run_at(1, fake)["fetched"], 1)
+
+    def test_pages_missing_from_the_sitemap(self):
+        diet, low_fat = "medical-medium-categories/by-diet", "medical-medium-categories/by-diet-low-fat"
+        sitemap = f"<urlset><url><loc>https://medicalmedium.com/{diet}</loc></url></urlset>"
+        fake = Fake(sitemap, {diet: (200, f'<a class="x" href="/{low_fat}">Low Fat</a>'.encode()),
+                              low_fat: (200, CATEGORY.encode())})
+        for day in range(4):
+            self.run_at(day, fake)
+        self.assertEqual(sorted(p for p in mmsite.load_state(self.store)["pages"] if "desserts" not in p),
+                         ["blog/carrot-cake", diet, low_fat])
 
 
 AMAZON_PAGE = """<html><head><title>Amazon.com: Vimergy Glutathione, Vegan, 2 Month Supply : Everything Else</title></head>

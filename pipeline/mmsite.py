@@ -134,6 +134,18 @@ def more_pages(html: str) -> list[str]:
     return [f"?page={n}{htmllib.unescape(links[0][1])}" for n in range(2, last + 1)]
 
 
+def linked_pages(store: str, state: dict) -> set[str]:
+    """Category pages and recipes the stored category pages link to. The sitemap leaves some out
+    (the Low Fat category, a recipe or two)."""
+    out = set()
+    for path in state["pages"]:
+        if path.split("/", 1)[0] == CATEGORIES and os.path.exists(html_file(store, path)):
+            html = read(store, path)
+            out.update(re.findall(r'<a\s[^>]*href="/(' + CATEGORIES + r'/[a-z0-9-]+)"', html))
+            out.update(category_posts(html))
+    return out
+
+
 def get_page(getter, path: str) -> tuple[int, bytes]:
     """One page; for a category, all of its pages joined. A later page that fails fails the whole category,
     so the store never swaps a complete list for a partial one."""
@@ -362,6 +374,8 @@ def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=N
         print(f"site-fetch: sitemap HTTP {status}; keeping the store as it is")
         return {"sitemap": status, "fetched": 0, "pages": len(pages)}
     listed = parse_sitemap(body.decode("utf-8-sig", "replace"))
+    for path in linked_pages(store, state):
+        listed.setdefault(path, "")
 
     removed = 0
     for path in [p for p in pages if p not in listed]:
@@ -794,6 +808,14 @@ def products(path: str, html: str) -> list[dict]:
     return out
 
 
+# Category pages whose heading on the site is wrong: the donuts page is headed "Cakes and Cupcakes".
+HEADING_FIXES = {CATEGORIES + "/desserts-donuts": "Donuts"}
+
+
+def category_posts(html: str) -> list[str]:
+    return sorted(set(re.findall(r'<a\s+href="/(blog/[^"?#]+)"\s*>\s*<h2', html)))
+
+
 def category(path: str, html: str) -> tuple[str, str | None, list[str]] | None:
     """(label, group label, blog paths) for a recipe category page; None for the "all …" lists.
     Labels repeat across groups (Breakfast › Potatoes, Lunch and Dinner › Potatoes), so tags carry both."""
@@ -802,13 +824,12 @@ def category(path: str, html: str) -> tuple[str, str | None, list[str]] | None:
     h1 = re.search(r"<h1[^>]*>\s*(?:Medical Medium:\s*)?(.*?)\s*</h1>", html[html.find('id="article"'):], re.S)
     if not h1:
         return None
-    label = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", h1.group(1)))).strip()
+    label = HEADING_FIXES.get(path) or re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", h1.group(1)))).strip()
     parent = re.search(r'<a class="btn-gold[^"]*"[^>]*href="/medical-medium-categories/([^"]+)"[^>]*>(.*?)</a>', html, re.S)
     group = htmllib.unescape(parent.group(2)).strip() if parent else None
     if not group or "<" in group or group.lower() in ("categories", "search the recipes") or group == label:
         group = None
-    posts = sorted(set(re.findall(r'<a\s+href="/(blog/[^"?#]+)"\s*>\s*<h2', html)))
-    return label, group, posts
+    return label, group, category_posts(html)
 
 
 def read(store: str, path: str) -> str:
