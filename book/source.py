@@ -36,6 +36,7 @@ CHAPTERS = [
 # Site categories shown on a recipe's page.
 TAGS = {
     "Diet › Fat Free": "Без мазнини",
+    "Diet › Low Fat": "С малко мазнини",
     "Diet › Grain Free": "Без зърнени",
     "Diet › Raw": "Сурово",
     "Diet › Nut & Seed Free": "Без ядки и семена",
