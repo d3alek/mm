@@ -217,6 +217,30 @@ class Fetch(unittest.TestCase):
         self.assertEqual(len(mmsite.load_state(self.store)["pages"]), 4)
         self.assertEqual(mmsite.fetch(self.store, getter=lambda url: (500, b""), now=self.day)["sitemap"], 500)
 
+    def test_category_reads_every_page(self):
+        path = "medical-medium-categories/kid-friendly-recipes"
+        sitemap = f"<urlset><url><loc>https://medicalmedium.com/{path}</loc></url></urlset>"
+        nav = '<div class="pagination"><a href="?page=1&prop_ModuleId=7">1</a><a href="?page=3&prop_ModuleId=7">3</a></div>'
+        first = CATEGORY.replace("</body>", nav + "</body>")
+        pages = {path: (200, first.encode())}
+        for n, slug in ((2, "melon-salad"), (3, "zucchini-soup")):
+            pages[f"{path}?page={n}&prop_ModuleId=7"] = (200, CATEGORY.replace("carrot-cake", slug).encode())
+        fake = Fake(sitemap, pages)
+        self.run_at(0, fake)
+        posts = ["blog/carrot-cake", "blog/melon-salad", "blog/zucchini-soup"]
+        self.assertEqual(mmsite.category(path, mmsite.read(self.store, path))[2], posts)
+        self.assertEqual(self.run_at(1, fake)["queued"], 0)
+
+        fake.pages[f"{path}?page=3&prop_ModuleId=7"] = (503, b"")  # one page failing keeps the full old list
+        self.assertEqual(self.run_at(8, fake)["failed"], 1)
+        self.assertEqual(mmsite.category(path, mmsite.read(self.store, path))[2], posts)
+
+        state = mmsite.load_state(self.store)  # a store from before pages were followed is read again at once
+        del state["pages"][path]["all_pages"]
+        mmsite.save_state(self.store, state)
+        del fake.pages[f"{path}?page=3&prop_ModuleId=7"]
+        self.assertEqual(self.run_at(1, fake)["fetched"], 1)
+
 
 AMAZON_PAGE = """<html><head><title>Amazon.com: Vimergy Glutathione, Vegan, 2 Month Supply : Everything Else</title></head>
 <body><a id="bylineInfo" class="a-link-normal" href="/stores/Vimergy">Visit the&nbsp;Vimergy Store</a></body></html>"""
