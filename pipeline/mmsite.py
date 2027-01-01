@@ -115,12 +115,48 @@ def save_state(store: str, state: dict):
     os.replace(tmp, os.path.join(store, "state.json"))
 
 
+def is_all_list(path: str) -> bool:
+    """The "all …" and search lists repeat what the single categories say; recipes get no tag from them."""
+    return path.rsplit("/", 1)[-1].startswith(("all-", "search-"))
+
+
+def is_category(path: str) -> bool:
+    return path.split("/", 1)[0] == CATEGORIES and not is_all_list(path)
+
+
+def more_pages(html: str) -> list[str]:
+    """Queries of pages 2..last of a category that shows 52 recipes a page. The site ignores ?page= without
+    the module id, so the query comes from the page's own links."""
+    links = re.findall(r'href="\?page=(\d+)(&[^"]*)"', html)
+    if not links:
+        return []
+    last = max(int(n) for n, _ in links)
+    return [f"?page={n}{htmllib.unescape(links[0][1])}" for n in range(2, last + 1)]
+
+
+def get_page(getter, path: str) -> tuple[int, bytes]:
+    """One page; for a category, all of its pages joined. A later page that fails fails the whole category,
+    so the store never swaps a complete list for a partial one."""
+    code, html = getter(f"{ORIGIN}/{path}")
+    if code != 200 or not is_category(path):
+        return code, html
+    for query in more_pages(html.decode("utf-8", "replace")):
+        time.sleep(MIN_GAP_S)
+        code, body = getter(f"{ORIGIN}/{path}{query}")
+        if code != 200 or not body:
+            return 0, b""
+        html += body
+    return 200, html
+
+
 def due(path: str, lastmod: str, entry: dict | None, today: dt.date) -> tuple[int, str] | None:
     """(priority, reason) when the page should be fetched now; lower priority goes first."""
     if not entry:
         return (0, "new")
     if lastmod and lastmod != entry.get("lastmod"):
         return (1, "changed")
+    if is_category(path) and not entry.get("all_pages"):
+        return (1, "changed")  # stored when only a category's first page was read
     age_days = MAX_AGE_DAYS.get(path.split("/", 1)[0], DEFAULT_MAX_AGE_DAYS)
     fetched = dt.date.fromisoformat(entry["fetched"][:10])
     if (today - fetched).days >= age_days:
@@ -359,7 +395,7 @@ def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=N
             time.sleep(wait)
         last = time.monotonic()
         try:
-            code, html = getter(f"{ORIGIN}/{path}")
+            code, html = get_page(getter, path)
         except Exception as e:  # network errors: keep the old copy, retry next run
             code, html = 0, b""
             print(f"site-fetch: {path}: {e}")
@@ -378,6 +414,8 @@ def fetch(store: str, budget_s: float = 3600, limit: int | None = None, getter=N
                 out.write(html)
             os.replace(f + ".tmp", f)
             pages[path] = {"lastmod": listed[path], "fetched": now.isoformat(timespec="seconds")}
+            if is_category(path):
+                pages[path]["all_pages"] = True
             stats["fetched"] += 1
             stats[reason] += 1
             failures = 0
@@ -759,8 +797,7 @@ def products(path: str, html: str) -> list[dict]:
 def category(path: str, html: str) -> tuple[str, str | None, list[str]] | None:
     """(label, group label, blog paths) for a recipe category page; None for the "all …" lists.
     Labels repeat across groups (Breakfast › Potatoes, Lunch and Dinner › Potatoes), so tags carry both."""
-    slug = path.rsplit("/", 1)[-1]
-    if slug.startswith(("all-", "search-")):
+    if is_all_list(path):
         return None
     h1 = re.search(r"<h1[^>]*>\s*(?:Medical Medium:\s*)?(.*?)\s*</h1>", html[html.find('id="article"'):], re.S)
     if not h1:
